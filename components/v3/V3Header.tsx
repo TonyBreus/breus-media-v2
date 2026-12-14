@@ -214,7 +214,7 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
   return (
     <>
       <header className="v3-glass-surface fixed inset-x-0 top-0 z-50 h-[52px] md:h-[68px]">
-        <div className="mx-auto flex h-full w-full max-w-[1360px] items-center justify-between gap-2 px-3 md:px-8">
+        <div className="mx-auto flex h-full w-full max-w-[1320px] items-center justify-between gap-2 px-6 lg:px-10">
           {/* Left: Brand + 28px gap + Tbilisi clock (desktop) */}
           <div className="flex min-w-0 items-center gap-7">
             <Link

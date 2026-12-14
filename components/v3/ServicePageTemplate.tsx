@@ -9,6 +9,7 @@ import {
 import type { ServicePageData } from "@/data/v3/services/types";
 import { AerialHeroCarousel } from "./AerialHeroCarousel";
 import { AerialRoiCalculator } from "./AerialRoiCalculator";
+import { RelatedServicesList } from "./RelatedServicesList";
 import {
   ServiceDetailsTabs,
   type ServiceDetailsTabItem,
@@ -232,10 +233,10 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
       className="pt-[52px] pb-20 text-base leading-relaxed md:pt-[68px] md:pb-20 md:text-[17px]"
     >
       {/* 1. Compact Intro Hero */}
-      <section className="mx-auto max-w-[1280px] px-4 pt-5 pb-8 md:px-8 md:pt-10 md:pb-10">
+      <section className="mx-auto w-full max-w-[1320px] px-6 pt-4 pb-5 lg:px-10 md:pt-4 md:pb-5">
         <nav
           aria-label="Хлебные крошки"
-          className="mb-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--v3-text-muted)]"
+          className="mb-2.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--v3-text-muted)]"
         >
           {data.breadcrumbs.map((crumb, idx) => (
             <React.Fragment key={crumb.label}>
@@ -254,46 +255,53 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           ))}
         </nav>
 
-        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col items-start gap-4 lg:col-span-6">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="flex flex-col items-start gap-3.5 lg:col-span-6">
             <h1 className="text-[32px] leading-[1.08] font-bold tracking-[-0.025em] sm:text-[42px] lg:text-[48px]">
               {data.hero.title}
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[var(--v3-text-muted)] md:text-[18px]">
               {data.hero.subtitle}
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              {data.hero.primaryCtaLabel ? (
-                <a
-                  href={buildWhatsAppHref(data.hero.primaryWhatsappTask)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="v3-btn-tactile v3-focus-ring inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--v3-btn-primary-bg)] px-6 py-2.5 text-sm font-semibold text-[var(--v3-btn-primary-text)] hover:opacity-90 md:text-base"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{data.hero.primaryCtaLabel}</span>
-                </a>
-              ) : null}
+            {data.hero.primaryCtaLabel || data.hero.anchorCtaLabel ? (
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                {data.hero.primaryCtaLabel ? (
+                  <a
+                    href={buildWhatsAppHref(data.hero.primaryWhatsappTask)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="v3-btn-tactile v3-focus-ring inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--v3-btn-primary-bg)] px-6 py-2.5 text-sm font-semibold text-[var(--v3-btn-primary-text)] hover:opacity-90 md:text-base"
+                  >
+                    <MessageCircle
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{data.hero.primaryCtaLabel}</span>
+                  </a>
+                ) : null}
 
-              <a
-                href="#tariffs"
-                data-testid="aerial-hero-tariffs-cta"
-                className={`v3-btn-tactile v3-focus-ring inline-flex min-h-[48px] items-center rounded-full px-6 py-3 text-sm font-semibold md:text-base ${
-                  data.hero.primaryCtaLabel
-                    ? "border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]"
-                    : "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)] shadow-sm hover:opacity-90"
-                }`}
-              >
-                {data.hero.anchorCtaLabel}
-              </a>
-            </div>
+                {data.hero.anchorCtaLabel ? (
+                  <a
+                    href="#tariffs"
+                    data-testid="aerial-hero-tariffs-cta"
+                    className={`v3-btn-tactile v3-focus-ring inline-flex min-h-[48px] items-center rounded-full px-6 py-3 text-sm font-semibold md:text-base ${
+                      data.hero.primaryCtaLabel
+                        ? "border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]"
+                        : "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)] shadow-sm hover:opacity-90"
+                    }`}
+                  >
+                    {data.hero.anchorCtaLabel}
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           <div className="lg:col-span-6">
             {data.heroSlides && data.heroSlides.length > 0 ? (
               <AerialHeroCarousel slides={data.heroSlides} />
             ) : (
-              <div className="aspect-[4/3] overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] shadow-[var(--v3-glass-shadow)]">
+              <div className="aspect-[16/9] overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] shadow-[var(--v3-glass-shadow)]">
                 <img
                   src={data.hero.image}
                   alt={data.hero.imageAlt}
@@ -315,7 +323,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           }}
           className="w-full py-3.5"
         >
-          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-5 gap-y-1.5 px-4 md:px-8">
+          <div className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-x-5 gap-y-1.5 px-6 lg:px-10">
             {data.facts.map((fact, idx) => (
               <React.Fragment key={fact.label}>
                 {idx > 0 ? (
@@ -332,21 +340,25 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
         </section>
       ) : null}
 
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-4 pt-8 md:gap-10 md:px-8 md:pt-10">
+      <div
+        className={`mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-6 md:gap-10 lg:px-10 ${
+          data.facts.length > 0 ? "pt-7 md:pt-8" : "pt-2 md:pt-2"
+        }`}
+      >
         {/* 3. Priority Tariffs & Add-ons — IMMEDIATELY after Hero + Fact Strip */}
         <section
           id="tariffs"
           aria-labelledby="v3-tariffs-heading"
-          className="flex scroll-mt-20 flex-col gap-4"
+          className="flex scroll-mt-20 flex-col gap-3"
         >
-          <div className="max-w-3xl">
+          <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
             <h2
               id="v3-tariffs-heading"
-              className="text-2xl font-bold tracking-tight md:text-[32px]"
+              className="shrink-0 text-2xl leading-tight font-bold tracking-tight md:text-[28px]"
             >
               {data.tariffs.heading}
             </h2>
-            <p className="mt-1.5 text-base leading-relaxed text-[var(--v3-text-muted)] md:text-[17px]">
+            <p className="text-sm leading-snug text-[var(--v3-text-muted)] md:text-[15px]">
               {data.tariffs.subheading}
             </p>
           </div>
@@ -355,18 +367,18 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
             {data.tariffs.plans.map((plan) => (
               <article
                 key={plan.id}
-                className={`v3-card-interactive flex h-full flex-col justify-between gap-4 rounded-[24px] p-5 md:p-6 ${
+                className={`v3-card-interactive flex h-full flex-col justify-between gap-3.5 rounded-[22px] p-5 ${
                   plan.featured ? "v3-featured-card" : "v3-glass-surface"
                 }`}
               >
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-lg font-bold tracking-tight md:text-xl">
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="text-lg font-bold tracking-tight md:text-[19px]">
                     {plan.title}
                   </h3>
-                  <p className="text-[28px] leading-none font-bold tracking-tight tabular-nums md:text-[34px]">
+                  <p className="text-[26px] leading-none font-bold tracking-tight tabular-nums md:text-[30px]">
                     {plan.price}
                   </p>
-                  <p className="mt-1 text-base leading-relaxed text-[var(--v3-text-muted)]">
+                  <p className="mt-1 text-[15px] leading-[1.48] text-[var(--v3-text-muted)]">
                     {plan.description}
                   </p>
                 </div>
@@ -376,7 +388,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`aerial-tariff-cta-${plan.id}`}
-                  className={`v3-btn-tactile v3-focus-ring mt-auto inline-flex min-h-[46px] items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold hover:opacity-90 md:text-base ${
+                  className={`v3-btn-tactile v3-focus-ring mt-auto inline-flex min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-sm font-semibold hover:opacity-90 md:text-[15px] ${
                     plan.featured
                       ? "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)]"
                       : "border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]"
@@ -388,7 +400,10 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
             ))}
           </div>
 
-          <p className="text-center text-sm font-medium text-[var(--v3-text-muted)] tabular-nums md:text-base">
+          <p
+            data-testid="aerial-tariffs-addons"
+            className="text-center text-sm font-medium text-[var(--v3-text-muted)] tabular-nums md:text-[15px]"
+          >
             {data.tariffs.addonsLine}
           </p>
         </section>
@@ -398,16 +413,18 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           aria-labelledby="v3-scenarios-heading"
           className="flex flex-col gap-4"
         >
-          <div className="max-w-3xl">
+          <div className="w-full">
             <h2
               id="v3-scenarios-heading"
-              className="text-2xl font-bold tracking-tight md:text-[32px]"
+              className="w-full text-2xl leading-tight font-bold tracking-[-0.02em] md:text-[26px] xl:text-[28px]"
             >
               {data.scenarios.heading}
             </h2>
-            <p className="mt-1.5 text-base leading-relaxed text-[var(--v3-text-muted)] md:text-[17px]">
-              {data.scenarios.subheading}
-            </p>
+            {data.scenarios.subheading ? (
+              <p className="mt-1.5 text-base leading-relaxed text-[var(--v3-text-muted)] md:text-[17px]">
+                {data.scenarios.subheading}
+              </p>
+            ) : null}
           </div>
 
           <div className={`grid gap-4 ${scenarioGridClass}`}>
@@ -475,12 +492,12 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           <ServiceDetailsTabs tabs={detailTabs} />
         </section>
 
-        {/* 6. Bottom Lead Form + 2 Related Service Cards */}
+        {/* 6. Bottom Lead Form + 4 Compact Related Service Cards */}
         <section
           aria-label="Заявка и смежные услуги"
-          className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12"
+          className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12"
         >
-          <div className="lg:col-span-7">
+          <div className="flex lg:col-span-7 [&>*]:w-full">
             <ServiceLeadForm
               heading={data.leadForm.heading}
               subheading={data.leadForm.subheading}
@@ -489,62 +506,11 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
             />
           </div>
 
-          <div className="flex flex-col gap-3.5 lg:col-span-5">
-            <h2 className="px-1 text-lg font-bold tracking-tight">
-              {data.related.heading}
-            </h2>
-            {data.related.items.map((rel) => {
-              const resolved = rel.serviceId
-                ? resolveServiceLink(rel.serviceId, rel.whatsappTask)
-                : {
-                    href: buildWhatsAppHref(rel.whatsappTask),
-                    isReady: false,
-                    isExternal: true,
-                  };
-              const cls =
-                "v3-glass-surface v3-card-interactive v3-focus-ring group flex items-center gap-4 rounded-[22px] p-3.5";
-              const inner = (
-                <>
-                  <div className="h-20 w-24 shrink-0 overflow-hidden rounded-2xl bg-[var(--v3-pill-bg)] sm:h-24 sm:w-28">
-                    <img
-                      src={rel.image}
-                      alt={rel.imageAlt}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-bold tracking-tight">
-                        {rel.title}
-                      </h3>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-[var(--v3-accent-gold-text)]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed text-[var(--v3-text-muted)]">
-                      {rel.description}
-                    </p>
-                  </div>
-                </>
-              );
-
-              return resolved.isExternal ? (
-                <a
-                  key={rel.id}
-                  href={resolved.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cls}
-                >
-                  {inner}
-                </a>
-              ) : (
-                <Link key={rel.id} href={resolved.href} className={cls}>
-                  {inner}
-                </Link>
-              );
-            })}
+          <div className="flex lg:col-span-5">
+            <RelatedServicesList
+              heading={data.related.heading}
+              items={data.related.items}
+            />
           </div>
         </section>
 

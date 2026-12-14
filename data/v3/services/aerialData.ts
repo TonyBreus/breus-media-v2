@@ -20,16 +20,16 @@ export const aerialData: ServicePageData = {
       "Снимаем снаружи с воздуха в 4K и пролетаем внутри помещений на манёвренном FPV-дроне. Оригиналы передаём за 24 часа, смонтированный ролик — от 24 часов.",
     primaryCtaLabel: "",
     primaryWhatsappTask: "Аэросъёмка 4K и FPV в Грузии",
-    anchorCtaLabel: "Смотреть тарифы ↓",
+    anchorCtaLabel: "",
     image: "/media/drone-service/hotels-resorts-5.png",
     imageAlt: "Горный отель в Грузии с высоты на рассвете",
   },
   heroSlides: AERIAL_HERO_SLIDES,
   facts: [],
   scenarios: {
-    heading: "Что снимаем",
-    subheading:
-      "Работаем с недвижимостью, отелями, ресторанами, стройками и земельными участками по всей Грузии.",
+    heading:
+      "Снимаем недвижимость, отели, рестораны, стройки и участки по всей Грузии",
+    subheading: "",
     columns: 4,
     items: [
       {
@@ -267,6 +267,24 @@ export const aerialData: ServicePageData = {
         imageAlt: "Сферическая панорама 360° в горах Грузии",
         serviceId: "tours-360",
         whatsappTask: "Съёмка и сборка 360°-тура для бизнеса",
+      },
+      {
+        id: "rel-3d-showcases",
+        title: "3D-витрины недвижимости",
+        description:
+          "Интерактивные 3D-макеты ЖК, вилл и планировок в браузере.",
+        image: "/media/drone-service/drone-facade-2.png",
+        imageAlt: "Интерактивная 3D-витрина жилого комплекса",
+        whatsappTask: "3D-витрина недвижимости и интерактивный макет",
+      },
+      {
+        id: "rel-ai-staging",
+        title: "AI-упаковка и стейджинг",
+        description:
+          "Интерьеры из бетона, меню ресторанов, вино и отели за 3–5 дней.",
+        image: "/media/gazeta/360-real-estate-1.png",
+        imageAlt: "Виртуальный стейджинг интерьера и AI-упаковка для бизнеса",
+        whatsappTask: "AI-упаковка и виртуальный стейджинг",
       },
     ],
   },

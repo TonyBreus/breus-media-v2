@@ -1,3 +1,9 @@
+✅ Release Stage 2.2 `/v3/aerial` — Сетка 1320px, первый экран 1440×900 (Hero 16:9 + Тарифы), компактный виджет связи и 4 смежные карточки (2026-12-14):
+- layout(v3-container): расширен рабочий контейнер в `ServicePageTemplate.tsx`, `V3Header.tsx` и `v3-theme.css` до `max-w-[1320px]` (`px-6 lg:px-10`).
+- layout(v3-aerial-fold): в `AerialHeroCarousel.tsx` возвращён `aspect-[16/9]`, из Hero на `/v3/aerial` убрана кнопка «Смотреть тарифы ↓», откалиброваны вертикальные отступы так, что на `1440×900` шапка + Hero 16:9 + все 3 тарифа + строка доп-опций полностью помещаются выше линии сгиба (`bottom = 828.5px`).
+- polish(v3-scenarios-dock-related): заголовок сценариев выведен полноширинным `<h2>` в 1 строку без пустого `subheading`; в `FloatingContactDock.tsx` убраны текстовые номера телефона рядом с «WhatsApp» и «Позвонить» (ширина облачка `180px`); создан `RelatedServicesList.tsx` на 4 компактные карточки вровень с `#contact-form` и авто-режимом вертикальной циклической прокрутки при `items.length > 4` (пауза по hover + `prefers-reduced-motion`).
+- data(v3-aerial): обновлены `scenarios` и 4 карточки `related.items` в `data/v3/services/aerialData.ts`.
+
 ✅ Release Stage 2.1 `/v3/tours-360` + `/v3-preview` + `/v3/aerial` — Чистка визуального шума, Коробчонок и выравнивание (2026-12-12):
 - polish(v3-tours-360): убрана фоновая сетка/линии (`.v3-ambient-halo` скрыт через `:has([data-v3-skin="optics-360"])`, удалён SVG-фон), светлая тема `#F5F7FA` / тёмная `#070C16` с мягкими световыми переливами.
 - polish(v3-tours-360-hero): удалён `SpatialCompassSlot` (оставлен закомментированный хук на будущее), центр-выравнивание H1, утверждённый подзаголовок и единственная кнопка `Смотреть тарифы ↓`.

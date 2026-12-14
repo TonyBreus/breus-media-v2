@@ -625,13 +625,59 @@ details > summary::-webkit-details-marker {
   --v3-grid-line: transparent;
 }
 
-/* ==========================================================================
-   Isolated Contrast & Background Tuning: /v3/aerial (Light Mode)
-   ========================================================================== */
-:root:not([data-v3-theme="dark"]) .v3-root:has([data-v3-skin="aerial"]),
-:root:not([data-v3-theme="dark"]) [data-v3-skin="aerial"] {
-  --v3-bg: #F7F6F3;
-  --v3-text: #111214;
-  --v3-text-muted: #45474D;
-  --v3-accent-gold-text: #7A540E;
+/* Shared 1320px container & cyclic vertical marquee for RelatedServicesList */
+.v3-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .v3-container {
+    padding-inline: 2.5rem;
+  }
+}
+
+@keyframes v3-related-scroll-y {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.v3-related-marquee-viewport {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+}
+
+.v3-related-marquee-track {
+  animation: v3-related-scroll-y var(--v3-related-duration, 24s) linear infinite;
+  will-change: transform;
+}
+
+.v3-related-marquee-viewport:hover .v3-related-marquee-track,
+.v3-related-marquee-viewport:focus-within .v3-related-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-related-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
 }

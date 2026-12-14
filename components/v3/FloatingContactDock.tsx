@@ -30,7 +30,10 @@ export function FloatingContactDock({
       const ce = e as CustomEvent<{ isOpen?: boolean }>;
       const open = Boolean(ce.detail?.isOpen);
       setIsMenuOpen(open);
-      if (open) setIsOpen(false);
+      if (open) {
+        setIsOpen(false);
+        setShowHint(false);
+      }
     };
     window.addEventListener("v3-menu-toggle", onMenuToggle);
     return () => window.removeEventListener("v3-menu-toggle", onMenuToggle);
@@ -39,7 +42,6 @@ export function FloatingContactDock({
   // Show gentle hint after 14s and fold it after 6s
   useEffect(() => {
     if (hintDone || isOpen || isMenuOpen) {
-      setShowHint(false);
       return;
     }
 
@@ -77,7 +79,7 @@ export function FloatingContactDock({
     };
   }, [isOpen]);
 
-  const isHintVisible = showHint && !isOpen && !isMenuOpen;
+  const isHintVisible = showHint && !hintDone && !isOpen && !isMenuOpen;
   const isPopoverVisible = isOpen && !isMenuOpen;
 
   return (
@@ -133,13 +135,13 @@ export function FloatingContactDock({
         role="dialog"
         aria-label={copy.floatingTitle[lang]}
         aria-hidden={!isPopoverVisible}
-        className={`v3-glass-strong absolute right-0 bottom-[54px] flex w-[256px] max-w-[calc(100vw-32px)] flex-col gap-2 rounded-[24px] p-3.5 transition-all duration-200 sm:bottom-[68px] ${
+        className={`v3-glass-strong absolute right-0 bottom-[54px] flex w-[180px] max-w-[calc(100vw-32px)] flex-col gap-1.5 rounded-[20px] p-2.5 transition-all duration-200 sm:bottom-[68px] ${
           isPopoverVisible
             ? "pointer-events-auto visible translate-y-0 scale-100 opacity-100"
             : "pointer-events-none invisible translate-y-2 scale-95 opacity-0"
         }`}
       >
-        <span className="px-1.5 text-[11px] font-semibold tracking-[0.12em] text-[var(--v3-text-muted)] uppercase">
+        <span className="px-1.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--v3-text-muted)] uppercase">
           {copy.floatingTitle[lang]}
         </span>
 
@@ -149,18 +151,13 @@ export function FloatingContactDock({
           rel="noopener noreferrer"
           tabIndex={isPopoverVisible ? 0 : -1}
           onClick={() => setIsOpen(false)}
-          className="v3-focus-ring v3-btn-tactile group flex items-center justify-between gap-2 rounded-2xl bg-[#25D366]/14 px-3.5 py-2.5 text-xs font-semibold text-[var(--v3-text)] hover:bg-[#25D366] hover:text-white"
+          className="v3-focus-ring v3-btn-tactile group flex items-center gap-2.5 rounded-xl bg-[#25D366]/14 px-3 py-2 text-[13px] font-semibold text-[var(--v3-text)] hover:bg-[#25D366] hover:text-white"
         >
-          <span className="flex items-center gap-2">
-            <MessageCircle
-              className="h-4 w-4 shrink-0 text-[#25D366] transition-colors group-hover:text-white"
-              aria-hidden="true"
-            />
-            <span>{copy.floatingWhatsapp}</span>
-          </span>
-          <span className="text-[11px] font-medium whitespace-nowrap opacity-75 tabular-nums">
-            {V3_CONTACTS.phoneDisplay}
-          </span>
+          <MessageCircle
+            className="h-4 w-4 shrink-0 text-[#25D366] transition-colors group-hover:text-white"
+            aria-hidden="true"
+          />
+          <span>{copy.floatingWhatsapp}</span>
         </a>
 
         <a
@@ -169,7 +166,7 @@ export function FloatingContactDock({
           rel="noopener noreferrer"
           tabIndex={isPopoverVisible ? 0 : -1}
           onClick={() => setIsOpen(false)}
-          className="v3-focus-ring v3-btn-tactile group flex items-center gap-2 rounded-2xl bg-[#229ED9]/12 px-3.5 py-2.5 text-xs font-semibold text-[var(--v3-text)] hover:bg-[#229ED9] hover:text-white"
+          className="v3-focus-ring v3-btn-tactile group flex items-center gap-2.5 rounded-xl bg-[#229ED9]/12 px-3 py-2 text-[13px] font-semibold text-[var(--v3-text)] hover:bg-[#229ED9] hover:text-white"
         >
           <Send
             className="h-4 w-4 shrink-0 text-[#229ED9] transition-colors group-hover:text-white"
@@ -182,18 +179,13 @@ export function FloatingContactDock({
           href={V3_CONTACTS.phoneHref}
           tabIndex={isPopoverVisible ? 0 : -1}
           onClick={() => setIsOpen(false)}
-          className="v3-focus-ring v3-btn-tactile group flex items-center justify-between gap-2 rounded-2xl bg-[var(--v3-pill-bg)] px-3.5 py-2.5 text-xs font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-accent-terracotta)] hover:text-white"
+          className="v3-focus-ring v3-btn-tactile group flex items-center gap-2.5 rounded-xl bg-[var(--v3-pill-bg)] px-3 py-2 text-[13px] font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-accent-terracotta)] hover:text-white"
         >
-          <span className="flex items-center gap-2">
-            <Phone
-              className="h-4 w-4 shrink-0 text-[var(--v3-accent-terracotta)] transition-colors group-hover:text-white"
-              aria-hidden="true"
-            />
-            <span>{copy.floatingCall[lang]}</span>
-          </span>
-          <span className="text-[11px] font-medium whitespace-nowrap opacity-75 tabular-nums">
-            {V3_CONTACTS.phoneDisplay}
-          </span>
+          <Phone
+            className="h-4 w-4 shrink-0 text-[var(--v3-accent-terracotta)] transition-colors group-hover:text-white"
+            aria-hidden="true"
+          />
+          <span>{copy.floatingCall[lang]}</span>
         </a>
       </div>
 

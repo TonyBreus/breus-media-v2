@@ -80,7 +80,7 @@ export function AerialHeroCarousel({
       }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)] select-none"
+      className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)] select-none"
     >
       {slides.map((slide, idx) => {
         const isActive = idx === activeIndex;
