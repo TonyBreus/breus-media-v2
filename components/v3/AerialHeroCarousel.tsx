@@ -12,12 +12,16 @@ export function AerialHeroCarousel({
 }: {
   slides: AerialHeroSlide[];
 }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [{ activeIndex, prevIndex }, setSlideState] = useState<{
+    activeIndex: number;
+    prevIndex: number | null;
+  }>({ activeIndex: 0, prevIndex: null });
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReduced, setPrefersReduced] = useState(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const count = slides.length;
+  const nextIndex = count > 1 ? (activeIndex + 1) % count : -1;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,7 +34,12 @@ export function AerialHeroCarousel({
   const goToIndex = useCallback(
     (next: number) => {
       if (count <= 0) return;
-      setActiveIndex(((next % count) + count) % count);
+      const normalized = ((next % count) + count) % count;
+      setSlideState((prev) =>
+        prev.activeIndex === normalized
+          ? prev
+          : { activeIndex: normalized, prevIndex: prev.activeIndex }
+      );
     },
     [count]
   );
@@ -38,7 +47,10 @@ export function AerialHeroCarousel({
   useEffect(() => {
     if (count <= 1 || isPaused || prefersReduced) return;
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % count);
+      setSlideState((prev) => ({
+        activeIndex: (prev.activeIndex + 1) % count,
+        prevIndex: prev.activeIndex,
+      }));
     }, AUTOPLAY_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [count, isPaused, prefersReduced]);
@@ -83,6 +95,9 @@ export function AerialHeroCarousel({
       className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)] select-none"
     >
       {slides.map((slide, idx) => {
+        const shouldMount =
+          idx === activeIndex || idx === prevIndex || idx === nextIndex;
+        if (!shouldMount) return null;
         const isActive = idx === activeIndex;
         return (
           <div

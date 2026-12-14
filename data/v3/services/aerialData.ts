@@ -17,11 +17,11 @@ export const aerialData: ServicePageData = {
   hero: {
     title: "Аэросъёмка для бизнеса в Грузии",
     subtitle:
-      "Снимаем снаружи с воздуха в 4K и пролетаем внутри помещений на манёвренном FPV-дроне. Оригиналы передаём за 24 часа, смонтированный ролик — от 24 часов.",
+      "4K-съёмка с воздуха и плавные FPV-пролёты внутри помещений. Исходники отдаём за 24 часа, готовый монтаж — от 1 дня.",
     primaryCtaLabel: "",
     primaryWhatsappTask: "Аэросъёмка 4K и FPV в Грузии",
     anchorCtaLabel: "",
-    image: "/media/drone-service/hotels-resorts-5.png",
+    image: "/media/drone-service/webp/hotels-resorts-5.webp",
     imageAlt: "Горный отель в Грузии с высоты на рассвете",
   },
   heroSlides: AERIAL_HERO_SLIDES,
@@ -37,7 +37,7 @@ export const aerialData: ServicePageData = {
         title: "Недвижимость и жилые комплексы",
         description:
           "Фасады, дворы, подъездные пути и реальные виды с уровня этажа для карточек объектов.",
-        image: "/media/drone-service/real-estate-1.png",
+        image: "/media/drone-service/webp/real-estate-1.webp",
         imageAlt: "Аэросъёмка комплекса вилл в горах Грузии на закате",
         serviceId: "aerial-real-estate",
         whatsappTask: "Аэросъёмка недвижимости и ЖК",
@@ -48,7 +48,7 @@ export const aerialData: ServicePageData = {
         title: "Отели и загородные комплексы",
         description:
           "Рассветные и закатные облёты территории, бассейнов, виноградников и горного окружения.",
-        image: "/media/drone-service/agro-wine-1.png",
+        image: "/media/drone-service/webp/agro-wine-1.webp",
         imageAlt: "Аэросъёмка виноградников и загородного шато на закате",
         serviceId: "aerial-hotels",
         whatsappTask: "Аэросъёмка отеля или загородного комплекса",
@@ -59,7 +59,7 @@ export const aerialData: ServicePageData = {
         title: "Рестораны, террасы и залы",
         description:
           "Видовые веранды с воздуха и плавные FPV-пролёты сквозь залы одним дублем.",
-        image: "/media/drone-service/restaurants-3.png",
+        image: "/media/drone-service/webp/restaurants-3.webp",
         imageAlt: "Видовая терраса ресторана над Тбилиси на закате",
         whatsappTask: "Аэросъёмка и FPV-пролёт для ресторана",
         actionLabel: "Обсудить в WhatsApp →",
@@ -69,7 +69,7 @@ export const aerialData: ServicePageData = {
         title: "Стройки, фасады и участки",
         description:
           "Фиксация этапов строительства, границ земли, кровли и рельефа без автовышек.",
-        image: "/media/drone-service/construction-monitoring-1.png",
+        image: "/media/drone-service/webp/construction-monitoring-1.webp",
         imageAlt: "Аэромониторинг строительной площадки жилого комплекса",
         whatsappTask: "Аэромониторинг стройки, фасада или участка",
         actionLabel: "Обсудить в WhatsApp →",
@@ -79,11 +79,11 @@ export const aerialData: ServicePageData = {
   tariffs: {
     heading: "Тарифы",
     subheading:
-      "Прозрачная сетка в лари для Тбилиси. Выезд по регионам Грузии рассчитывается заранее без скрытых доплат.",
+      "Фиксированные цены в лари по Тбилиси. Выезд в регионы считаем заранее — без скрытых доплат.",
     plans: [
       {
         id: "exterior",
-        title: "Полёт снаружи",
+        title: "Базовый вылет",
         price: "от 200 ₾",
         description:
           "Выезд по Тбилиси, до 45 минут полёта с воздуха в 4K, передача оригиналов видео и от 10 аэрофото высокого разрешения за 24 часа.",
@@ -95,14 +95,14 @@ export const aerialData: ServicePageData = {
         title: "Полёт и монтаж",
         price: "от 350 ₾",
         description:
-          "Съёмка по продуманному маршруту, монтаж готового ролика 30–60 секунд для сайта и соцсетей и от 15 обработанных фото.",
+          "Съёмка по продуманному маршруту, монтаж ролика 30–60 секунд для сайта и соцсетей, от 15 обработанных фото.",
         featured: true,
         whatsappTask: "Тариф «Полёт и монтаж» (от 350 ₾)",
         ctaLabel: "Выбрать тариф →",
       },
       {
         id: "full-result",
-        title: "С готовым результатом",
+        title: "Полный пакет: 4K + FPV",
         price: "от 700 ₾",
         description:
           "Утренний и закатный свет, съёмка снаружи с высоты и FPV-пролёт внутри помещений, главный ролик до 2 минут, вертикали, 20+ фото и видео для Google Карт.",
@@ -120,32 +120,32 @@ export const aerialData: ServicePageData = {
         num: "01",
         title: "Заявка и согласование локации",
         description:
-          "Проверка зоны полётов GCAA за 15 мин и утверждение технического задания.",
+          "Проверка зоны полётов GCAA за 15 минут и утверждение технического задания.",
       },
       {
         num: "02",
         title: "Выезд и съёмка на объекте",
         description:
-          "Отбор лучших точек и ракурсов с земли и с воздуха. Отрабатываем намеченный маршрут.",
+          "Снимаем объект с лучших точек по согласованному маршруту.",
       },
       {
         num: "03",
         title: "Монтаж",
         description:
-          "Стабилизируем кадр и готовим версии под сайт, карты и соцсети.",
+          "Монтаж и форматы под сайт, Google Карты и соцсети.",
       },
       {
         num: "04",
         title: "Передача файлов по ссылке",
         description:
-          "Отправляем структурированную папку с оригиналами за 24 часа и готовыми роликами — от 24 часов.",
+          "Передаём ссылку на облако: исходники за 24 часа, готовые ролики — от 1 дня.",
       },
     ],
   },
   underwater: {
     heading: "Регламент, форматы и ответы на вопросы",
     subheading:
-      "Вся справочная база для оценки сроков, ограничений воздушного пространства и форматов выдачи.",
+      "Правила полётов в Грузии, форматы файлов и частые вопросы.",
     references: [
       {
         id: "gcaa-rules",
@@ -163,7 +163,7 @@ export const aerialData: ServicePageData = {
         id: "gear-formats",
         title: "Параметры съёмки и форматы файлов",
         summary:
-          "Используем сертифицированный комплект оборудования без лишней громоздкости и с понятной передачей файлов.",
+          "Компактный комплект техники для быстрой работы на объекте.",
         bullets: [
           "Высотная съёмка снаружи: 4K HDR до 60 fps, 10-bit цветопередача, фото JPEG и DNG.",
           "FPV-пролёты внутри помещений: сверхширокий угол обзора, закрытая защита пропеллеров, плавное движение 4K 60 fps.",
@@ -234,7 +234,7 @@ export const aerialData: ServicePageData = {
       {
         question: "Можно ли заказать только аэрофото без видеомонтажа?",
         answer:
-          "Да. В рамках базового выезда от 200 ₾ мы делаем от 10 фотографий высокого разрешения с нужных высот и ракурсов. Напишите в WhatsApp, и мы подберём оптимальное время света.",
+          "Да. В рамках базового выезда от 200 ₾ мы делаем от 10 фотографий высокого разрешения с нужных высот и ракурсов. Оставьте заявку, и мы подберём лучшее время по свету.",
       },
     ],
   },
@@ -253,7 +253,7 @@ export const aerialData: ServicePageData = {
         title: "Аэросъёмка недвижимости",
         description:
           "Выделение карточек на MyHome.ge и SS.ge, калькулятор окупаемости и 3 пакета для риелторов и ЖК.",
-        image: "/media/drone-service/real-estate-1.png",
+        image: "/media/drone-service/webp/real-estate-1.webp",
         imageAlt: "Аэросъёмка недвижимости в Грузии",
         serviceId: "aerial-real-estate",
         whatsappTask: "Аэросъёмка недвижимости и ЖК",
@@ -273,7 +273,7 @@ export const aerialData: ServicePageData = {
         title: "3D-витрины недвижимости",
         description:
           "Интерактивные 3D-макеты ЖК, вилл и планировок в браузере.",
-        image: "/media/drone-service/drone-facade-2.png",
+        image: "/media/drone-service/webp/drone-facade-2.webp",
         imageAlt: "Интерактивная 3D-витрина жилого комплекса",
         whatsappTask: "3D-витрина недвижимости и интерактивный макет",
       },
