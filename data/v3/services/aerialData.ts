@@ -110,8 +110,7 @@ export const aerialData: ServicePageData = {
         ctaLabel: "Выбрать тариф →",
       },
     ],
-    addonsLine:
-      "Дополнительно: Reels от 150 ₾ · 4K-ролик от 250 ₾ · Аэропанорама от 100 ₾ · Срочность +50%",
+    addonsLine: "Дополнительно: Reels от 150 ₾ · Аэропанорама от 100 ₾",
   },
   process: {
     heading: "Как работаем",
