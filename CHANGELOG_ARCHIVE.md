@@ -1,3 +1,22 @@
+✅ Release Stage 2.1 `/v3/tours-360` + `/v3-preview` + `/v3/aerial` — Чистка, Коробчонок и выравнивание (2026-12-12):
+- polish(v3-tours-360): убрана сетка и видоискатель, центрирован первый экран с одной кнопкой `Смотреть тарифы ↓`, очищена панорама `PanoramaStage360.tsx` со стрелками `←`/`→`, обновлены 4 факта, кликабельные карточки тарифов, единая терминология (`Insta360 X5` 1 раз в `<details>`) и 1 кнопка в `ServiceLeadForm.tsx`.
+- fix(v3-preview-aerial): возвращён картонный `KorobchonokModule.tsx` без белого круга, обновлено светлое фото правой панели (`/media/drone-service/drone-facade-2.png`), H1 на `1440px` в 1 строку; на `/v3/aerial` выровнены кнопки тарифов (`mt-auto`) и проверен SSR DOM вкладок.
+- verify & preview: grep (0 нарушений), `tsc --noEmit` (0), `next build` (141 маршрут, 0), SSR `curl` + Playwright `light`/`dark` `1440×900`/`390×844` (PASS), Preview `https://breus-media-v2-escmrcyqh-tony-breus-projects.vercel.app/v3/tours-360`.
+
+✅ Release Stage 2 `/v3/tours-360` — Страница 2-го уровня «Архитектурная оптика 360°» (2026-12-12):
+- feat(v3-tours-360): созданы `app/v3/tours-360/page.tsx` (`robots: { index: false, follow: false }`), `data/v3/services/tours360Data.ts`, `components/v3/tours360/PanoramaStage360.tsx`, `SpatialCompassSlot.tsx` (`MascotSlot`), `Tours360View.tsx`, изолированные стили `[data-v3-skin="optics-360"]` (`light` + `dark`) в `components/v3/v3-theme.css`.
+- feat(v3-tours-360-data): перенесены 3 тарифа (200 ₾ / 450 ₾ / 900 ₾) и доп-опции из `/360-tours-service`, разграничены условия Google Карт и веб-тура на сайт, подключены `ServiceLeadForm` с выбором формата и `ServiceJsonLd` (`+995 501 103 183`).
+- feat(v3-sitemap): активирован узел `tours-360` (`isReady: true`) в `data/v3/siteMapConfig.ts`.
+- verify & preview: grep (0), `tsc --noEmit` (0), `NEXT_PUBLIC_DEBUG_MODE=false npm run build` (141 маршрут, 0), SSR `curl` + Playwright `1440×900`/`390×844` `light`/`dark` (PASS), Preview URL `https://breus-media-v2-56bjweh4j-tony-breus-projects.vercel.app/v3/tours-360`.
+
+✅ Release Stage 1 `/v3-preview` — Тестовая лаборатория верхней страницы-разводки и 3 вариантов меню (2026-12-08):
+- feat(v3-preview): создан изолированный маршрут `app/v3-preview/page.tsx` (`robots: { index: false, follow: false }`) и компоненты `components/v3-preview/` без изменения существующих страниц и корневого `/`.
+- feat(v3-lab-bar): верхний переключатель 3 вариантов поверхности (Студийный свет / Глубокий контраст / Воздушная витрина) и 3 вариантов меню (Два крыла / Вкладки направлений / Компактный список с ценами).
+- feat(v3-hero-wings): фон `#090B10` с тёплым янтарно-золотым `#E8BE5A` и стальным светом, часы Тбилиси, переход `BREUS MEDIA` в шапку, два крыла («Съёмка в Грузии» и «Цифровые решения и витрина»), полоса из 4 фактов.
+- feat(v3-menu-mascot): исправленные 3 варианта меню, изолированный прототип «Коробчонка» (включая режим 56px) и очищенная кнопка связи с подсказкой «Остались вопросы?».
+- fix(floating-wa): роут `/v3-preview` исключён в `components/gazeta/FloatingWhatsAppButton.tsx`.
+- verify & preview: `tsc --noEmit` (0), `NEXT_PUBLIC_DEBUG_MODE=false npm run build` (0), Playwright 390px/1440px (PASS), Preview URL `https://breus-media-v2-v6fae7enx-tony-breus-projects.vercel.app/v3-preview`.
+
 ✅ Release Drone Real Estate V4 (`/drone-services/drone-real-estate-v4`) — Visual Comparison, 4-Fact Trust Strip, 100% SSR Tabs, Native Details FAQ & Sticky CTA Fix (2026-10-14):
 - feat(drone-real-estate-v4): создан изолированный роут `app/drone-services/drone-real-estate-v4/page.tsx` с `robots: { index: false, follow: false }` для A/B тестирования.
 - feat(drone-real-estate-v4-trust): внедрён блок `DroneRealEstateTrustStripV4` (4 ключевых факта: 24ч сдача, официальный B2B договор, DJI Air 3S + Avata 2, полёты по всей Грузии).
