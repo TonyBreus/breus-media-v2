@@ -45,9 +45,13 @@ const UI_COPY = {
 export function ServicePageTemplate({
   data,
   locale = "ru",
+  heroVisualSlot,
+  afterTariffsSlot,
 }: {
   data: ServicePageData;
   locale?: "ru" | "en";
+  heroVisualSlot?: React.ReactNode;
+  afterTariffsSlot?: React.ReactNode;
 }) {
   const ui = UI_COPY[locale];
   const scenarioGridClass =
@@ -268,7 +272,9 @@ export function ServicePageTemplate({
 
   return (
     <main
-      data-v3-skin={data.id === "aerial" ? "aerial" : undefined}
+      data-v3-skin={
+        data.id === "aerial" || data.id === "tours-360" ? "aerial" : undefined
+      }
       className="pt-[52px] pb-20 text-base leading-relaxed md:pt-[68px] md:pb-20 md:text-[17px]"
     >
       {/* 1. Compact Intro Hero */}
@@ -337,7 +343,11 @@ export function ServicePageTemplate({
           </div>
 
           <div className="lg:col-span-6">
-            {data.heroSlides && data.heroSlides.length > 0 ? (
+            {heroVisualSlot ? (
+              <div className="aspect-[16/9] overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)]">
+                {heroVisualSlot}
+              </div>
+            ) : data.heroSlides && data.heroSlides.length > 0 ? (
               <AerialHeroCarousel slides={data.heroSlides} locale={locale} />
             ) : (
               <div className="aspect-[16/9] overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] shadow-[var(--v3-glass-shadow)]">
@@ -447,6 +457,8 @@ export function ServicePageTemplate({
           </p>
         </section>
 
+        {afterTariffsSlot ?? null}
+
         {/* 4. Compact Scenarios */}
         <section
           aria-labelledby="v3-scenarios-heading"
@@ -545,6 +557,8 @@ export function ServicePageTemplate({
               subheading={data.leadForm.subheading}
               defaultTask={data.leadForm.defaultTask}
               taskPlaceholder={data.leadForm.taskPlaceholder}
+              formatOptions={data.leadForm.formatOptions}
+              singleAction={data.leadForm.singleAction}
               locale={locale}
             />
           </div>

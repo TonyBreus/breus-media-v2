@@ -1,3 +1,7 @@
+import type {
+  ServiceLeadFormatOptions,
+  ServiceLeadSingleAction,
+} from "@/components/v3/ServiceLeadForm";
 import type { AerialHeroSlide } from "../aerialHeroSlides";
 
 export interface ServiceBreadcrumbItem {
@@ -120,6 +124,8 @@ export interface ServicePageData {
     subheading: string;
     defaultTask: string;
     taskPlaceholder: string;
+    formatOptions?: ServiceLeadFormatOptions;
+    singleAction?: ServiceLeadSingleAction;
   };
   related: {
     heading: string;
