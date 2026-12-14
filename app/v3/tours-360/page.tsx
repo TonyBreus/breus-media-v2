@@ -15,6 +15,10 @@ export const metadata: Metadata = {
   description: tours360Data.meta.description,
   alternates: {
     canonical: "/v3/tours-360",
+    languages: {
+      ru: "/v3/tours-360",
+      en: "/v3/en/tours-360",
+    },
   },
   openGraph: {
     type: "website",

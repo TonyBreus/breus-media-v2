@@ -17,10 +17,10 @@ const FORM_COPY = {
     } as Record<ContactChannelId, string>,
     nameLabel: "Имя",
     namePlaceholder: "Как к вам обращаться",
-    contactLabel: "Контакт",
+    contactLabel: "Телефон или @username",
     telegramPlaceholder: "@username или телефон",
     phonePlaceholder: "+995 ...",
-    preferredChannel: "Способ связи",
+    preferredChannel: "Где удобнее получить расчёт",
     taskLabel: "Коротко о задаче",
     submitIdle: "Отправить заявку",
     submitBusy: "Отправляем...",
@@ -50,10 +50,10 @@ const FORM_COPY = {
     } as Record<ContactChannelId, string>,
     nameLabel: "Name",
     namePlaceholder: "Your name",
-    contactLabel: "Contact",
+    contactLabel: "Phone or @username",
     telegramPlaceholder: "@username or phone",
     phonePlaceholder: "+995 ...",
-    preferredChannel: "Preferred channel",
+    preferredChannel: "Where to send your quote",
     taskLabel: "Brief project details",
     submitIdle: "Send Request",
     submitBusy: "Sending...",
@@ -260,7 +260,7 @@ export function ServiceLeadForm({
               htmlFor="v3-lead-contact"
               className="text-sm font-semibold text-[var(--v3-text-muted)]"
             >
-              {copy.contactLabel} ({channelLabel})
+              {copy.contactLabel}
             </label>
             <input
               id="v3-lead-contact"

@@ -28,6 +28,7 @@ export interface ServiceScenarioCard {
 export interface ServiceTariffPlan {
   id: string;
   title: string;
+  badge?: string;
   price: string;
   description: string;
   featured?: boolean;

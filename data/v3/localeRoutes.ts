@@ -1,6 +1,7 @@
 export const V3_LOCALIZED_ROUTES = [
   { ru: "/v3/aerial", en: "/v3/en/aerial" },
   { ru: "/v3/aerial/real-estate", en: "/v3/en/aerial/real-estate" },
+  { ru: "/v3/tours-360", en: "/v3/en/tours-360" },
 ] as const;
 
 export type V3RouteLocale = "ru" | "en";

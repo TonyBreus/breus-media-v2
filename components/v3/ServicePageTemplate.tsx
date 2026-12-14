@@ -421,9 +421,16 @@ export function ServicePageTemplate({
                 }`}
               >
                 <div className="flex flex-col gap-1.5">
-                  <h3 className="text-lg font-bold tracking-tight md:text-[19px]">
-                    {plan.title}
-                  </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-lg font-bold tracking-tight md:text-[19px]">
+                      {plan.title}
+                    </h3>
+                    {plan.badge ? (
+                      <span className="inline-flex items-center rounded-full border border-[var(--v3-surface-border-strong)] bg-[var(--v3-accent-gold-soft)]/35 px-2.5 py-0.5 text-xs font-semibold text-[var(--v3-accent-gold-text)]">
+                        {plan.badge}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="text-[26px] leading-none font-bold tracking-tight tabular-nums md:text-[30px]">
                     {plan.price}
                   </p>
