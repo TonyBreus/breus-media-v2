@@ -34,8 +34,14 @@ export const V3_CONTACTS = {
   timeZone: "Asia/Tbilisi",
 } as const;
 
-export function buildWhatsAppHref(taskTitle: string): string {
-  const text = `Здравствуйте! Интересует задача: ${taskTitle}. Подскажите условия и сроки.`;
+export function buildWhatsAppHref(
+  taskTitle: string,
+  locale: V3Lang = "ru"
+): string {
+  const text =
+    locale === "en"
+      ? `Hello! I'm interested in: ${taskTitle}. Please share pricing and availability.`
+      : `Здравствуйте! Интересует задача: ${taskTitle}. Подскажите условия и сроки.`;
   return `${V3_CONTACTS.whatsappBase}?text=${encodeURIComponent(text)}`;
 }
 
@@ -215,14 +221,19 @@ export function findSiteNode(idOrPath: string): SiteMapNode | undefined {
  */
 export function resolveServiceHref(
   idOrPath: string,
-  customTaskTitle?: string
+  customTaskTitle?: string,
+  locale: V3Lang = "ru"
 ): string {
   const node = findSiteNode(idOrPath);
   if (node?.isReady) {
     return node.path;
   }
-  const taskName = customTaskTitle ?? node?.whatsappTask ?? node?.title.ru ?? idOrPath;
-  return buildWhatsAppHref(taskName);
+  const taskName =
+    customTaskTitle ??
+    node?.whatsappTask ??
+    (locale === "en" ? node?.title.en : node?.title.ru) ??
+    idOrPath;
+  return buildWhatsAppHref(taskName, locale);
 }
 
 export interface ResolvedServiceLink {
@@ -233,7 +244,8 @@ export interface ResolvedServiceLink {
 
 export function resolveServiceLink(
   idOrPath: string,
-  customTaskTitle?: string
+  customTaskTitle?: string,
+  locale: V3Lang = "ru"
 ): ResolvedServiceLink {
   const node = findSiteNode(idOrPath);
   if (node?.isReady) {
@@ -244,7 +256,7 @@ export function resolveServiceLink(
     };
   }
   return {
-    href: resolveServiceHref(idOrPath, customTaskTitle),
+    href: resolveServiceHref(idOrPath, customTaskTitle, locale),
     isReady: false,
     isExternal: true,
   };

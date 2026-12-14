@@ -2,9 +2,18 @@ import React from "react";
 import { V3_CONTACTS } from "@/data/v3/siteMapConfig";
 import type { ServicePageData } from "@/data/v3/services/types";
 
-export function ServiceJsonLd({ data }: { data: ServicePageData }) {
-  const baseUrl = "https://breus.media";
+export function ServiceJsonLd({
+  data,
+  locale = "ru",
+}: {
+  data: ServicePageData;
+  locale?: "ru" | "en";
+}) {
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://breus.media"
+  ).replace(/\/$/, "");
   const pageUrl = `${baseUrl}${data.canonicalPath}`;
+  const inLanguage = locale === "en" ? "en" : "ru";
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
@@ -15,7 +24,7 @@ export function ServiceJsonLd({ data }: { data: ServicePageData }) {
     telephone: V3_CONTACTS.phoneDisplay,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Тбилиси",
+      addressLocality: locale === "en" ? "Tbilisi" : "Тбилиси",
       addressCountry: "GE",
     },
     areaServed: data.schema.areaServed,
@@ -29,6 +38,7 @@ export function ServiceJsonLd({ data }: { data: ServicePageData }) {
     name: data.schema.serviceName,
     serviceType: data.schema.serviceType,
     description: data.schema.description,
+    inLanguage,
     url: pageUrl,
     provider: {
       "@id": `${baseUrl}/#organization`,
@@ -53,6 +63,7 @@ export function ServiceJsonLd({ data }: { data: ServicePageData }) {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    inLanguage,
     mainEntity: data.underwater.faq.map((item) => ({
       "@type": "Question",
       name: item.question,

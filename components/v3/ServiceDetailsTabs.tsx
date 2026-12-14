@@ -11,9 +11,11 @@ export interface ServiceDetailsTabItem {
 export function ServiceDetailsTabs({
   tabs,
   defaultTabId,
+  locale = "ru",
 }: {
   tabs: ServiceDetailsTabItem[];
   defaultTabId?: string;
+  locale?: "ru" | "en";
 }) {
   const initialId = defaultTabId ?? tabs[0]?.id ?? "";
   const [activeId, setActiveId] = useState<string>(initialId);
@@ -52,7 +54,11 @@ export function ServiceDetailsTabs({
       <div>
         <div
           role="tablist"
-          aria-label="Дополнительная информация"
+          aria-label={
+            locale === "en"
+              ? "Additional information"
+              : "Дополнительная информация"
+          }
           className="v3-glass-surface flex flex-wrap gap-1.5 rounded-2xl p-1.5 sm:inline-flex sm:flex-nowrap sm:rounded-full"
         >
           {tabs.map((tab, index) => {

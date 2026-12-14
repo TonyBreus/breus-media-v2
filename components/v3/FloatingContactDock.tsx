@@ -14,10 +14,15 @@ export interface FloatingContactDockProps {
 }
 
 export function FloatingContactDock({
-  whatsappTask = "Консультация по задаче для бизнеса",
+  whatsappTask,
 }: FloatingContactDockProps) {
   const { lang } = useV3Theme();
   const copy = V3_HOME_COPY;
+  const resolvedWhatsappTask =
+    whatsappTask ??
+    (lang === "en"
+      ? "Business project consultation"
+      : "Консультация по задаче для бизнеса");
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
@@ -146,7 +151,7 @@ export function FloatingContactDock({
         </span>
 
         <a
-          href={buildWhatsAppHref(whatsappTask)}
+          href={buildWhatsAppHref(resolvedWhatsappTask, lang)}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={isPopoverVisible ? 0 : -1}

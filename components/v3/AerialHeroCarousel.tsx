@@ -9,8 +9,10 @@ const SWIPE_THRESHOLD_PX = 40;
 
 export function AerialHeroCarousel({
   slides,
+  locale = "ru",
 }: {
   slides: AerialHeroSlide[];
+  locale?: "ru" | "en";
 }) {
   const [{ activeIndex, prevIndex }, setSlideState] = useState<{
     activeIndex: number;
@@ -81,7 +83,11 @@ export function AerialHeroCarousel({
       data-testid="aerial-hero-carousel"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Примеры аэросъёмки в Грузии"
+      aria-label={
+        locale === "en"
+          ? "Aerial filming examples in Georgia"
+          : "Примеры аэросъёмки в Грузии"
+      }
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
@@ -128,7 +134,11 @@ export function AerialHeroCarousel({
           />
           <div
             role="tablist"
-            aria-label="Переключение кадров аэросъёмки"
+            aria-label={
+              locale === "en"
+                ? "Aerial filming slide controls"
+                : "Переключение кадров аэросъёмки"
+            }
             className="absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-1.5"
           >
             {slides.map((slide, idx) => {
@@ -139,7 +149,11 @@ export function AerialHeroCarousel({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  aria-label={`Слайд ${idx + 1}: ${slide.alt}`}
+                  aria-label={
+                    locale === "en"
+                      ? `Slide ${idx + 1}: ${slide.alt}`
+                      : `Слайд ${idx + 1}: ${slide.alt}`
+                  }
                   data-testid={`aerial-carousel-dot-${idx}`}
                   onClick={() => goToIndex(idx)}
                   className={`v3-focus-ring cursor-pointer rounded-full transition-all duration-300 ${

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { buildWhatsAppHref, resolveServiceLink } from "@/data/v3/siteMapConfig";
+import { getLocalizedPath } from "@/data/v3/localeRoutes";
 import type { ServiceRelatedCard } from "@/data/v3/services/types";
 
 function subscribeReducedMotion(callback: () => void): () => void {
@@ -27,18 +28,24 @@ function RelatedCardItem({
   item,
   isClone = false,
   fillHeight = false,
+  locale = "ru",
 }: {
   item: ServiceRelatedCard;
   isClone?: boolean;
   fillHeight?: boolean;
+  locale?: "ru" | "en";
 }) {
   const resolved = item.serviceId
-    ? resolveServiceLink(item.serviceId, item.whatsappTask)
+    ? resolveServiceLink(item.serviceId, item.whatsappTask, locale)
     : {
-        href: buildWhatsAppHref(item.whatsappTask),
+        href: buildWhatsAppHref(item.whatsappTask, locale),
         isReady: false,
         isExternal: true,
       };
+  const internalHref =
+    !resolved.isExternal && locale === "en"
+      ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
+      : resolved.href;
 
   const cls = `v3-glass-surface v3-card-interactive v3-focus-ring group flex items-center gap-3.5 rounded-[20px] px-3.5 py-3 ${
     fillHeight ? "lg:flex-1" : ""
@@ -90,7 +97,7 @@ function RelatedCardItem({
 
   return (
     <Link
-      href={resolved.href}
+      href={internalHref}
       tabIndex={isClone ? -1 : undefined}
       aria-hidden={isClone ? "true" : undefined}
       data-testid={isClone ? undefined : `v3-related-card-${item.id}`}
@@ -104,9 +111,11 @@ function RelatedCardItem({
 export function RelatedServicesList({
   heading,
   items,
+  locale = "ru",
 }: {
   heading: string;
   items: ServiceRelatedCard[];
+  locale?: "ru" | "en";
 }) {
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -141,7 +150,7 @@ export function RelatedServicesList({
           <div className="v3-related-marquee-track flex flex-col">
             <div className="flex flex-col gap-2.5 pb-2.5">
               {items.map((item) => (
-                <RelatedCardItem key={item.id} item={item} />
+                <RelatedCardItem key={item.id} item={item} locale={locale} />
               ))}
             </div>
             <div className="flex flex-col gap-2.5 pb-2.5" aria-hidden="true">
@@ -150,6 +159,7 @@ export function RelatedServicesList({
                   key={`${item.id}-clone`}
                   item={item}
                   isClone
+                  locale={locale}
                 />
               ))}
             </div>
@@ -162,6 +172,7 @@ export function RelatedServicesList({
               key={item.id}
               item={item}
               fillHeight={items.length <= 4}
+              locale={locale}
             />
           ))}
         </div>

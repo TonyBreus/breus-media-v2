@@ -6,6 +6,7 @@ import {
   buildWhatsAppHref,
   resolveServiceLink,
 } from "@/data/v3/siteMapConfig";
+import { getLocalizedPath } from "@/data/v3/localeRoutes";
 import type { ServicePageData } from "@/data/v3/services/types";
 import { AerialHeroCarousel } from "./AerialHeroCarousel";
 import { AerialRoiCalculator } from "./AerialRoiCalculator";
@@ -16,7 +17,39 @@ import {
 } from "./ServiceDetailsTabs";
 import { ServiceLeadForm } from "./ServiceLeadForm";
 
-export function ServicePageTemplate({ data }: { data: ServicePageData }) {
+const UI_COPY = {
+  ru: {
+    breadcrumbsAria: "Хлебные крошки",
+    factsAria: "Ключевые параметры",
+    detailsAria: "Подробности и ответы на вопросы",
+    leadSectionAria: "Заявка и смежные услуги",
+    tabRoi: "Калькулятор ROI",
+    tabProcess: "Этапы работы",
+    tabReferencesRealEstate: "Регламент и районы",
+    tabReferencesDefault: "Регламент и форматы",
+    footerLocation: "Тбилиси, Грузия",
+  },
+  en: {
+    breadcrumbsAria: "Breadcrumbs",
+    factsAria: "Key parameters",
+    detailsAria: "Details and FAQ",
+    leadSectionAria: "Request form and related services",
+    tabRoi: "ROI Calculator",
+    tabProcess: "Process",
+    tabReferencesRealEstate: "Regulations & Areas",
+    tabReferencesDefault: "Regulations & Formats",
+    footerLocation: "Tbilisi, Georgia",
+  },
+} as const;
+
+export function ServicePageTemplate({
+  data,
+  locale = "ru",
+}: {
+  data: ServicePageData;
+  locale?: "ru" | "en";
+}) {
+  const ui = UI_COPY[locale];
   const scenarioGridClass =
     data.scenarios.columns === 4
       ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
@@ -24,15 +57,15 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
 
   const referencesTabLabel =
     data.id === "aerial-real-estate"
-      ? "Регламент и районы"
-      : "Регламент и форматы";
+      ? ui.tabReferencesRealEstate
+      : ui.tabReferencesDefault;
 
   const detailTabs: ServiceDetailsTabItem[] = [
     ...(data.interactiveSlot?.kind === "roi-calculator"
       ? [
           {
             id: "roi",
-            label: "Калькулятор ROI",
+            label: ui.tabRoi,
             content: (
               <AerialRoiCalculator
                 heading={data.interactiveSlot.heading}
@@ -44,7 +77,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
       : []),
     {
       id: "process",
-      label: "Этапы работы",
+      label: ui.tabProcess,
       content: (
         <section
           aria-labelledby="v3-process-heading"
@@ -141,15 +174,21 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
                         const resolved = item.serviceId
                           ? resolveServiceLink(
                               item.serviceId,
-                              item.whatsappTask ?? item.label
+                              item.whatsappTask ?? item.label,
+                              locale
                             )
                           : {
                               href: buildWhatsAppHref(
-                                item.whatsappTask ?? item.label
+                                item.whatsappTask ?? item.label,
+                                locale
                               ),
                               isReady: false,
                               isExternal: true,
                             };
+                        const internalHref =
+                          !resolved.isExternal && locale === "en"
+                            ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
+                            : resolved.href;
                         const cls =
                           "v3-btn-tactile v3-focus-ring inline-flex items-center justify-between gap-2 rounded-xl bg-[var(--v3-pill-bg)] px-3 py-2 text-xs font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]";
                         return (
@@ -168,7 +207,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
                                 />
                               </a>
                             ) : (
-                              <Link href={resolved.href} className={cls}>
+                              <Link href={internalHref} className={cls}>
                                 <span>{item.label}</span>
                                 <ArrowUpRight
                                   className="h-3.5 w-3.5 shrink-0"
@@ -235,7 +274,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
       {/* 1. Compact Intro Hero */}
       <section className="mx-auto w-full max-w-[1320px] px-6 pt-4 pb-5 lg:px-10 md:pt-4 md:pb-5">
         <nav
-          aria-label="Хлебные крошки"
+          aria-label={ui.breadcrumbsAria}
           className="mb-2.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--v3-text-muted)]"
         >
           {data.breadcrumbs.map((crumb, idx) => (
@@ -267,7 +306,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 {data.hero.primaryCtaLabel ? (
                   <a
-                    href={buildWhatsAppHref(data.hero.primaryWhatsappTask)}
+                    href={buildWhatsAppHref(data.hero.primaryWhatsappTask, locale)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="v3-btn-tactile v3-focus-ring inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--v3-btn-primary-bg)] px-6 py-2.5 text-sm font-semibold text-[var(--v3-btn-primary-text)] hover:opacity-90 md:text-base"
@@ -299,7 +338,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
 
           <div className="lg:col-span-6">
             {data.heroSlides && data.heroSlides.length > 0 ? (
-              <AerialHeroCarousel slides={data.heroSlides} />
+              <AerialHeroCarousel slides={data.heroSlides} locale={locale} />
             ) : (
               <div className="aspect-[16/9] overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] shadow-[var(--v3-glass-shadow)]">
                 <img
@@ -316,7 +355,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
       {/* 2. Ultra-compact 4-Fact Trust Strip (omitted when facts array is empty) */}
       {data.facts.length > 0 ? (
         <section
-          aria-label="Ключевые параметры"
+          aria-label={ui.factsAria}
           style={{
             backgroundColor: "var(--v3-strip-bg)",
             color: "var(--v3-strip-text)",
@@ -384,7 +423,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
                 </div>
 
                 <a
-                  href={buildWhatsAppHref(plan.whatsappTask)}
+                  href={buildWhatsAppHref(plan.whatsappTask, locale)}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`aerial-tariff-cta-${plan.id}`}
@@ -430,12 +469,16 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
           <div className={`grid gap-4 ${scenarioGridClass}`}>
             {data.scenarios.items.map((card) => {
               const resolved = card.serviceId
-                ? resolveServiceLink(card.serviceId, card.whatsappTask)
+                ? resolveServiceLink(card.serviceId, card.whatsappTask, locale)
                 : {
-                    href: buildWhatsAppHref(card.whatsappTask),
+                    href: buildWhatsAppHref(card.whatsappTask, locale),
                     isReady: false,
                     isExternal: true,
                   };
+              const internalHref =
+                !resolved.isExternal && locale === "en"
+                  ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
+                  : resolved.href;
 
               const inner = (
                 <>
@@ -479,7 +522,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
                   {inner}
                 </a>
               ) : (
-                <Link key={card.id} href={resolved.href} className={cardClass}>
+                <Link key={card.id} href={internalHref} className={cardClass}>
                   {inner}
                 </Link>
               );
@@ -488,13 +531,13 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
         </section>
 
         {/* 5. Compact Tabbed Workspace (100% SSR HTML) */}
-        <section aria-label="Подробности и ответы на вопросы">
-          <ServiceDetailsTabs tabs={detailTabs} />
+        <section aria-label={ui.detailsAria}>
+          <ServiceDetailsTabs tabs={detailTabs} locale={locale} />
         </section>
 
         {/* 6. Bottom Lead Form + 4 Compact Related Service Cards */}
         <section
-          aria-label="Заявка и смежные услуги"
+          aria-label={ui.leadSectionAria}
           className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12"
         >
           <div className="flex lg:col-span-7 [&>*]:w-full">
@@ -503,6 +546,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               subheading={data.leadForm.subheading}
               defaultTask={data.leadForm.defaultTask}
               taskPlaceholder={data.leadForm.taskPlaceholder}
+              locale={locale}
             />
           </div>
 
@@ -510,6 +554,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
             <RelatedServicesList
               heading={data.related.heading}
               items={data.related.items}
+              locale={locale}
             />
           </div>
         </section>
@@ -524,7 +569,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               BREUS MEDIA
             </Link>
             <span aria-hidden="true">·</span>
-            <span>Тбилиси, Грузия</span>
+            <span>{ui.footerLocation}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 font-medium">
@@ -535,7 +580,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
               {V3_CONTACTS.phoneDisplay}
             </a>
             <a
-              href={buildWhatsAppHref(data.leadForm.defaultTask)}
+              href={buildWhatsAppHref(data.leadForm.defaultTask, locale)}
               target="_blank"
               rel="noopener noreferrer"
               className="v3-focus-ring transition-colors hover:text-[var(--v3-text)]"

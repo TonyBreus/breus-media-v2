@@ -2,8 +2,9 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Menu, MessageCircle, Moon, Phone, Send, Sun, X } from "lucide-react";
+import { getLocalizedPath, getRouteLocale } from "@/data/v3/localeRoutes";
 import {
   V3_CONTACTS,
   V3_HOME_COPY,
@@ -30,6 +31,7 @@ function formatTbilisiTime(): string {
 
 export function V3Header({ showDiscussButton }: V3HeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const isInternalPage =
     showDiscussButton ?? (pathname !== "/v3-preview" && pathname?.startsWith("/v3"));
 
@@ -39,6 +41,25 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
 
   const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  // Sync header language indicator with localized route pathnames without causing hydration mismatch
+  useEffect(() => {
+    const routeLocale = getRouteLocale(pathname);
+    if (routeLocale) {
+      setLang(routeLocale);
+    }
+  }, [pathname, setLang]);
+
+  const handleLangSwitch = useCallback(
+    (target: "ru" | "en") => {
+      setLang(target);
+      const targetPath = getLocalizedPath(pathname, target);
+      if (targetPath && targetPath !== pathname) {
+        router.push(targetPath);
+      }
+    },
+    [pathname, router, setLang]
+  );
 
   useEffect(() => {
     setTbilisiTime(formatTbilisiTime());
@@ -144,7 +165,7 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
   };
 
   const renderMenuEntry = (entry: V3MenuEntry) => {
-    const resolved = resolveServiceLink(entry.nodeId);
+    const resolved = resolveServiceLink(entry.nodeId, undefined, lang);
     const label = entry.label[lang];
     const description = entry.description[lang];
     const linkClass =
@@ -178,10 +199,14 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
     );
 
     if (!resolved.isExternal) {
+      const href =
+        lang === "en"
+          ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
+          : resolved.href;
       return (
         <li key={entry.nodeId}>
           <Link
-            href={resolved.href}
+            href={href}
             onClick={() => setIsMenuOpen(false)}
             tabIndex={isMenuOpen ? 0 : -1}
             className={linkClass}
@@ -208,8 +233,8 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
     );
   };
 
-  const portfolioLink = resolveServiceLink("portfolio");
-  const aboutLink = resolveServiceLink("about");
+  const portfolioLink = resolveServiceLink("portfolio", undefined, lang);
+  const aboutLink = resolveServiceLink("about", undefined, lang);
 
   return (
     <>
@@ -279,7 +304,7 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
             >
               <button
                 type="button"
-                onClick={() => setLang("ru")}
+                onClick={() => handleLangSwitch("ru")}
                 aria-pressed={lang === "ru"}
                 className={`v3-focus-ring v3-btn-tactile cursor-pointer rounded-full px-2 py-1 text-[11px] font-semibold tracking-[0.04em] md:px-2.5 md:text-[12px] ${
                   lang === "ru"
@@ -291,7 +316,7 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
               </button>
               <button
                 type="button"
-                onClick={() => setLang("en")}
+                onClick={() => handleLangSwitch("en")}
                 aria-pressed={lang === "en"}
                 className={`v3-focus-ring v3-btn-tactile cursor-pointer rounded-full px-2 py-1 text-[11px] font-semibold tracking-[0.04em] md:px-2.5 md:text-[12px] ${
                   lang === "en"
@@ -418,7 +443,12 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
               </a>
 
               <a
-                href={buildWhatsAppHref("Консультация по задаче для бизнеса")}
+                href={buildWhatsAppHref(
+                  lang === "en"
+                    ? "Business project consultation"
+                    : "Консультация по задаче для бизнеса",
+                  lang
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}

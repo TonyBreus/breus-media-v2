@@ -1,0 +1,38 @@
+export const V3_LOCALIZED_ROUTES = [
+  { ru: "/v3/aerial", en: "/v3/en/aerial" },
+] as const;
+
+export type V3RouteLocale = "ru" | "en";
+
+function normalizePath(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.slice(0, -1);
+  }
+  return pathname;
+}
+
+export function getLocalizedPath(
+  pathname: string | null | undefined,
+  targetLocale: V3RouteLocale
+): string | null {
+  if (!pathname) return null;
+  const normalized = normalizePath(pathname);
+  const match = V3_LOCALIZED_ROUTES.find(
+    (entry) => entry.ru === normalized || entry.en === normalized
+  );
+  return match ? match[targetLocale] : null;
+}
+
+export function getRouteLocale(
+  pathname: string | null | undefined
+): V3RouteLocale | null {
+  if (!pathname) return null;
+  const normalized = normalizePath(pathname);
+  if (normalized === "/v3/en" || normalized.startsWith("/v3/en/")) {
+    return "en";
+  }
+  if (V3_LOCALIZED_ROUTES.some((entry) => entry.ru === normalized)) {
+    return "ru";
+  }
+  return null;
+}

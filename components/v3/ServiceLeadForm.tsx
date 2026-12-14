@@ -4,9 +4,79 @@ import React, { useEffect, useRef, useState } from "react";
 import { AlertCircle, Check, MessageCircle, Send } from "lucide-react";
 import { buildWhatsAppHref } from "@/data/v3/siteMapConfig";
 
-const CHANNELS = ["Telegram", "WhatsApp", "Звонок"] as const;
-type ContactChannel = (typeof CHANNELS)[number];
+const CHANNEL_IDS = ["Telegram", "WhatsApp", "Call"] as const;
+type ContactChannelId = (typeof CHANNEL_IDS)[number];
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
+
+const FORM_COPY = {
+  ru: {
+    channelLabels: {
+      Telegram: "Telegram",
+      WhatsApp: "WhatsApp",
+      Call: "Звонок",
+    } as Record<ContactChannelId, string>,
+    nameLabel: "Имя",
+    namePlaceholder: "Как к вам обращаться",
+    contactLabel: "Контакт",
+    telegramPlaceholder: "@username или телефон",
+    phonePlaceholder: "+995 ...",
+    preferredChannel: "Способ связи",
+    taskLabel: "Коротко о задаче",
+    submitIdle: "Отправить заявку",
+    submitBusy: "Отправляем...",
+    consent: "Нажимая кнопку, вы соглашаетесь на обработку контактных данных.",
+    errContact: "Укажите телефон или @username для обратной связи.",
+    errSubmit:
+      "Не удалось отправить заявку. Вы можете написать или позвонить нам напрямую: +995 501 103 183.",
+    errNetwork:
+      "Сетевая ошибка при отправке. Вы можете связаться с нами напрямую: +995 501 103 183.",
+    successWhatsapp:
+      "Сообщение сформировано — если окно не открылось автоматически, перейдите по кнопке ниже.",
+    successOther:
+      "Заявка зафиксирована — мы свяжемся с вами по указанному контакту.",
+    successSubmitted:
+      "Заявка отправлена! Мы получили ваши контакты и свяжемся с вами в ближайшее время.",
+    openWhatsapp: "Открыть WhatsApp →",
+    waTask: "Задача",
+    waName: "Имя",
+    waChannel: "Способ связи",
+    waDetails: "Детали",
+  },
+  en: {
+    channelLabels: {
+      Telegram: "Telegram",
+      WhatsApp: "WhatsApp",
+      Call: "Call",
+    } as Record<ContactChannelId, string>,
+    nameLabel: "Name",
+    namePlaceholder: "Your name",
+    contactLabel: "Contact",
+    telegramPlaceholder: "@username or phone",
+    phonePlaceholder: "+995 ...",
+    preferredChannel: "Preferred channel",
+    taskLabel: "Brief project details",
+    submitIdle: "Send Request",
+    submitBusy: "Sending...",
+    consent:
+      "By clicking the button, you agree to the processing of your contact details.",
+    errContact: "Please enter a phone number or @username so we can reach you.",
+    errSubmit:
+      "Could not send the request. You can message or call us directly: +995 501 103 183.",
+    errNetwork:
+      "Network error while sending. You can contact us directly: +995 501 103 183.",
+    successWhatsapp:
+      "Message prepared — if the window did not open automatically, click the link below.",
+    successOther:
+      "Request saved — we will contact you via the channel you provided.",
+    successSubmitted:
+      "Request sent! We received your details and will get back to you shortly.",
+    openWhatsapp: "Open WhatsApp →",
+    waTask: "Task",
+    waName: "Name",
+    waChannel: "Preferred channel",
+    waDetails: "Details",
+  },
+} as const;
 
 export interface ServiceLeadFormatOptions {
   label: string;
@@ -26,6 +96,7 @@ export function ServiceLeadForm({
   taskPlaceholder,
   formatOptions,
   singleAction,
+  locale = "ru",
 }: {
   heading: string;
   subheading: string;
@@ -33,9 +104,11 @@ export function ServiceLeadForm({
   taskPlaceholder: string;
   formatOptions?: ServiceLeadFormatOptions;
   singleAction?: ServiceLeadSingleAction;
+  locale?: "ru" | "en";
 }) {
+  const copy = FORM_COPY[locale];
   const [name, setName] = useState("");
-  const [channel, setChannel] = useState<ContactChannel>("WhatsApp");
+  const [channel, setChannel] = useState<ContactChannelId>("WhatsApp");
   const [contactValue, setContactValue] = useState("");
   const [selectedFormat, setSelectedFormat] = useState(
     formatOptions?.defaultItem ?? formatOptions?.items[0] ?? ""
@@ -50,17 +123,19 @@ export function ServiceLeadForm({
     startedAtRef.current = Date.now();
   }, []);
 
+  const channelLabel = copy.channelLabels[channel];
+
   const composedMessage = [
-    `Задача: ${defaultTask}`,
+    `${copy.waTask}: ${defaultTask}`,
     formatOptions && selectedFormat ? `${formatOptions.label}: ${selectedFormat}` : null,
-    name ? `Имя: ${name}` : null,
-    `Способ связи: ${channel}${contactValue ? ` (${contactValue})` : ""}`,
-    taskNote ? `Детали: ${taskNote}` : null,
+    name ? `${copy.waName}: ${name}` : null,
+    `${copy.waChannel}: ${channelLabel}${contactValue ? ` (${contactValue})` : ""}`,
+    taskNote ? `${copy.waDetails}: ${taskNote}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
 
-  const whatsappUrl = buildWhatsAppHref(composedMessage);
+  const whatsappUrl = buildWhatsAppHref(composedMessage, locale);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,7 +150,7 @@ export function ServiceLeadForm({
 
     if (contactValue.trim().length < 3) {
       setStatus("error");
-      setErrorMessage("Укажите телефон или @username для обратной связи.");
+      setErrorMessage(copy.errContact);
       return;
     }
 
@@ -91,7 +166,7 @@ export function ServiceLeadForm({
         body: JSON.stringify({
           name: name.trim(),
           contact: contactValue.trim(),
-          channel,
+          channel: channelLabel,
           task: defaultTask,
           message: taskNote.trim(),
           website: honeypot,
@@ -106,8 +181,7 @@ export function ServiceLeadForm({
       if (!response.ok || !payload?.ok) {
         setStatus("error");
         setErrorMessage(
-          payload?.error ||
-            "Не удалось отправить заявку. Вы можете написать или позвонить нам напрямую: +995 501 103 183."
+          locale === "ru" && payload?.error ? payload.error : copy.errSubmit
         );
         return;
       }
@@ -119,9 +193,7 @@ export function ServiceLeadForm({
       startedAtRef.current = Date.now();
     } catch {
       setStatus("error");
-      setErrorMessage(
-        "Сетевая ошибка при отправке. Вы можете связаться с нами напрямую: +995 501 103 183."
-      );
+      setErrorMessage(copy.errNetwork);
     }
   };
 
@@ -158,7 +230,7 @@ export function ServiceLeadForm({
               htmlFor="v3-lead-name"
               className="text-sm font-semibold text-[var(--v3-text-muted)]"
             >
-              Имя
+              {copy.nameLabel}
             </label>
             <input
               id="v3-lead-name"
@@ -166,7 +238,7 @@ export function ServiceLeadForm({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Как к вам обращаться"
+              placeholder={copy.namePlaceholder}
               className="v3-focus-ring w-full rounded-2xl bg-[var(--v3-input-bg)] px-4 py-3 text-base text-[var(--v3-text)] placeholder:text-[var(--v3-text-muted)]/75"
             />
           </div>
@@ -176,7 +248,7 @@ export function ServiceLeadForm({
               htmlFor="v3-lead-contact"
               className="text-sm font-semibold text-[var(--v3-text-muted)]"
             >
-              Контакт ({channel})
+              {copy.contactLabel} ({channelLabel})
             </label>
             <input
               id="v3-lead-contact"
@@ -185,7 +257,9 @@ export function ServiceLeadForm({
               value={contactValue}
               onChange={(e) => setContactValue(e.target.value)}
               placeholder={
-                channel === "Telegram" ? "@username или телефон" : "+995 ..."
+                channel === "Telegram"
+                  ? copy.telegramPlaceholder
+                  : copy.phonePlaceholder
               }
               className="v3-focus-ring w-full rounded-2xl bg-[var(--v3-input-bg)] px-4 py-3 text-base text-[var(--v3-text)] placeholder:text-[var(--v3-text-muted)]/75"
             />
@@ -219,10 +293,14 @@ export function ServiceLeadForm({
 
         <div className="flex flex-col gap-1.5">
           <span className="text-sm font-semibold text-[var(--v3-text-muted)]">
-            Способ связи
+            {copy.preferredChannel}
           </span>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Способ связи">
-            {CHANNELS.map((item) => (
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label={copy.preferredChannel}
+          >
+            {CHANNEL_IDS.map((item) => (
               <button
                 key={item}
                 type="button"
@@ -234,7 +312,7 @@ export function ServiceLeadForm({
                     : "bg-[var(--v3-pill-bg)] text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]"
                 }`}
               >
-                {item}
+                {copy.channelLabels[item]}
               </button>
             ))}
           </div>
@@ -245,7 +323,7 @@ export function ServiceLeadForm({
             htmlFor="v3-lead-task"
             className="text-sm font-semibold text-[var(--v3-text-muted)]"
           >
-            Коротко о задаче
+            {copy.taskLabel}
           </label>
           <textarea
             id="v3-lead-task"
@@ -283,11 +361,11 @@ export function ServiceLeadForm({
               >
                 <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
-                  {status === "submitting" ? "Отправляем..." : "Отправить заявку"}
+                  {status === "submitting" ? copy.submitBusy : copy.submitIdle}
                 </span>
               </button>
               <p className="text-xs leading-relaxed text-[var(--v3-text-muted)] sm:text-sm">
-                Нажимая кнопку, вы соглашаетесь на обработку контактных данных.
+                {copy.consent}
               </p>
             </>
           )}
@@ -303,9 +381,9 @@ export function ServiceLeadForm({
               <Check className="h-4 w-4 shrink-0 text-[var(--v3-accent-gold)]" aria-hidden="true" />
               {singleAction
                 ? channel === "WhatsApp"
-                  ? "Сообщение сформировано — если окно не открылось автоматически, перейдите по кнопке ниже."
-                  : "Заявка зафиксирована — мы свяжемся с вами по указанному контакту."
-                : "Заявка отправлена! Мы получили ваши контакты и свяжемся с вами в ближайшее время."}
+                  ? copy.successWhatsapp
+                  : copy.successOther
+                : copy.successSubmitted}
             </span>
             {singleAction && channel === "WhatsApp" ? (
               <a
@@ -314,7 +392,7 @@ export function ServiceLeadForm({
                 rel="noopener noreferrer"
                 className="v3-focus-ring font-semibold text-[var(--v3-accent-gold-text)] underline underline-offset-4"
               >
-                Открыть WhatsApp →
+                {copy.openWhatsapp}
               </a>
             ) : null}
           </div>
