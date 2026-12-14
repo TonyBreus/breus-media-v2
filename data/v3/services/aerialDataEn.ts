@@ -115,7 +115,7 @@ export const aerialDataEn: ServicePageData = {
         ctaLabel: "Select package →",
       },
     ],
-    addonsLine: "Add-ons: Reels from 150 ₾ · Aerial panorama from 100 ₾",
+    addonsLine: "Add-ons: Reels from 150 ₾ · Aerial panorama from 80 ₾",
   },
   process: {
     heading: "How We Work",

@@ -123,6 +123,18 @@ export function ServiceLeadForm({
     startedAtRef.current = Date.now();
   }, []);
 
+  useEffect(() => {
+    const onPrefillTask = (event: Event) => {
+      const customEvent = event as CustomEvent<{ text?: string }>;
+      const text = customEvent.detail?.text?.trim();
+      if (text) {
+        setTaskNote(text);
+      }
+    };
+    window.addEventListener("v3-prefill-task", onPrefillTask);
+    return () => window.removeEventListener("v3-prefill-task", onPrefillTask);
+  }, []);
+
   const channelLabel = copy.channelLabels[channel];
 
   const composedMessage = [

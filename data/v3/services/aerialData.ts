@@ -110,7 +110,7 @@ export const aerialData: ServicePageData = {
         ctaLabel: "Выбрать тариф →",
       },
     ],
-    addonsLine: "Дополнительно: Reels от 150 ₾ · Аэропанорама от 100 ₾",
+    addonsLine: "Дополнительно: Reels от 150 ₾ · Аэропанорама от 80 ₾",
   },
   process: {
     heading: "Как работаем",
