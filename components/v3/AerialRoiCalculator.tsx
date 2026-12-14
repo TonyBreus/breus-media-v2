@@ -5,56 +5,164 @@ import { Calculator, Clock, TrendingUp, Users } from "lucide-react";
 
 type RoiPackageId = "basic" | "edit";
 
-const ROI_PACKAGES: {
-  id: RoiPackageId;
-  label: string;
-  pill: string;
-  price: number;
-}[] = [
-  {
-    id: "basic",
-    label: "Базовый вылет",
-    pill: "Базовый вылет · 200 ₾",
-    price: 200,
-  },
-  {
-    id: "edit",
-    label: "Полёт и монтаж",
-    pill: "Полёт и монтаж · 350 ₾",
-    price: 350,
-  },
-];
+const ROI_PACKAGES = {
+  ru: [
+    {
+      id: "basic" as RoiPackageId,
+      label: "Базовый вылет",
+      pill: "Базовый вылет · 200 ₾",
+      price: 200,
+    },
+    {
+      id: "edit" as RoiPackageId,
+      label: "Полёт и монтаж",
+      pill: "Полёт и монтаж · 350 ₾",
+      price: 350,
+    },
+  ],
+  en: [
+    {
+      id: "basic" as RoiPackageId,
+      label: "Essential Flight",
+      pill: "Essential Flight · 200 ₾",
+      price: 200,
+    },
+    {
+      id: "edit" as RoiPackageId,
+      label: "Flight & Edit",
+      pill: "Flight & Edit · 350 ₾",
+      price: 350,
+    },
+  ],
+} as const;
 
-function formatNumber(n: number): string {
-  return Math.round(n)
-    .toString()
-    .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-}
+const ROI_COPY = {
+  ru: {
+    badge: "Модель для риелторов и отделов продаж",
+    pkgGroupAria: "Выбор тарифа для расчёта",
+    unitsLabel: "Объектов в работе",
+    unitsValue: (n: number) => `${n} шт.`,
+    unitsHint: "Квартиры, виллы или участки, которые вы продаёте сейчас",
+    visitsLabel: "Пустых показов отсеет видео (на 1 объект)",
+    visitsValue: (count: number) => {
+      const mod10 = count % 10;
+      const mod100 = count % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${count} выезд`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+        return `${count} выезда`;
+      }
+      return `${count} выездов`;
+    },
+    visitsHint: "Покупатели, которым не подошли район, двор, вид или подъезд",
+    costLabel: "Стоимость 1 пустого выезда (дорога + время)",
+    costHint:
+      "~2 ч на выезд в Тбилиси: такси/бензин (~20 ₾) + время агента (~60 ₾)",
+    fewerTripsTitle: "Меньше поездок",
+    fewerTripsCaption: "пустых выездов снято",
+    timeSavedTitle: "Свободное время",
+    timeSavedValue: (h: number) => `~${h} ч`,
+    timeSavedCaption: "при 2 ч на выезд",
+    netPositiveTitle: "Чистая экономия бюджета",
+    netZeroTitle: "Экономия времени",
+    netPositiveNote: (
+      savedVisits: number,
+      costPerVisit: number,
+      gross: string,
+      units: number,
+      unitPrice: number,
+      shoot: string
+    ) =>
+      `Выезды: ${savedVisits} × ${costPerVisit} ₾ = ${gross} ₾ · Съёмка: ${units} × ${unitPrice} ₾ = ${shoot} ₾`,
+    netZeroNote: (
+      breakEven: number,
+      units: number,
+      unitPrice: number,
+      shoot: string
+    ) =>
+      `Съёмка окупается с ${breakEven}-го отсеянного показа на объект · Бюджет: ${units} × ${unitPrice} ₾ = ${shoot} ₾`,
+    ctaLabel: "Перенести расчёт в заявку ↓",
+    prefillText: (
+      pkgLabel: string,
+      units: number,
+      savedVisits: number,
+      savedHours: number,
+      shoot: string
+    ) =>
+      `Расчёт ROI: ${units} объект(ов), тариф «${pkgLabel}», бюджет ${shoot} ₾, экономия ~${savedHours} ч (${savedVisits} выездов).`,
+  },
+  en: {
+    badge: "Model for realtors & sales teams",
+    pkgGroupAria: "Select package for estimate",
+    unitsLabel: "Active listings",
+    unitsValue: (n: number) => (n === 1 ? "1 unit" : `${n} units`),
+    unitsHint: "Apartments, villas, or land plots you are currently selling",
+    visitsLabel: "Wasted viewings filtered out by video (per listing)",
+    visitsValue: (n: number) => (n === 1 ? "1 visit" : `${n} visits`),
+    visitsHint:
+      "Buyers who skip after seeing the street, courtyard, view, or access road",
+    costLabel: "Cost of 1 wasted site visit (travel + time)",
+    costHint:
+      "~2 h per Tbilisi visit: taxi/fuel (~20 ₾) + agent time (~60 ₾)",
+    fewerTripsTitle: "Fewer trips",
+    fewerTripsCaption: "wasted visits avoided",
+    timeSavedTitle: "Time saved",
+    timeSavedValue: (h: number) => `~${h} h`,
+    timeSavedCaption: "at 2 h per visit",
+    netPositiveTitle: "Net budget savings",
+    netZeroTitle: "Payback threshold",
+    netPositiveNote: (
+      savedVisits: number,
+      costPerVisit: number,
+      gross: string,
+      units: number,
+      unitPrice: number,
+      shoot: string
+    ) =>
+      `Visits: ${savedVisits} × ${costPerVisit} ₾ = ${gross} ₾ · Shoot: ${units} × ${unitPrice} ₾ = ${shoot} ₾`,
+    netZeroNote: (
+      breakEven: number,
+      units: number,
+      unitPrice: number,
+      shoot: string
+    ) =>
+      `Pays back from viewing #${breakEven} per listing · Budget: ${units} × ${unitPrice} ₾ = ${shoot} ₾`,
+    ctaLabel: "Add estimate to request ↓",
+    prefillText: (
+      pkgLabel: string,
+      units: number,
+      savedVisits: number,
+      _savedHours: number,
+      shoot: string
+    ) =>
+      `Real estate aerial filming (${pkgLabel}): ${units} listings, ~${savedVisits} filtered viewings, budget ~${shoot} ₾`,
+  },
+} as const;
 
-function formatVisits(count: number): string {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 === 1 && mod100 !== 11) return `${count} выезд`;
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-    return `${count} выезда`;
+function formatNumber(n: number, locale: "ru" | "en"): string {
+  const rounded = Math.round(n);
+  if (locale === "en") {
+    return rounded.toLocaleString("en-US");
   }
-  return `${count} выездов`;
+  return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
 export function AerialRoiCalculator({
   heading,
   subheading,
+  locale = "ru",
 }: {
   heading: string;
   subheading: string;
+  locale?: "ru" | "en";
 }) {
   const [pkgId, setPkgId] = useState<RoiPackageId>("basic");
   const [units, setUnits] = useState<number>(4);
   const [savedPerUnit, setSavedPerUnit] = useState<number>(4);
   const [costPerVisit, setCostPerVisit] = useState<number>(80);
 
-  const activePkg =
-    ROI_PACKAGES.find((item) => item.id === pkgId) ?? ROI_PACKAGES[0];
+  const copy = ROI_COPY[locale];
+  const packages = ROI_PACKAGES[locale];
+  const activePkg = packages.find((item) => item.id === pkgId) ?? packages[0];
   const unitPrice = activePkg.price;
   const pkgLabel = activePkg.label;
 
@@ -76,8 +184,18 @@ export function AerialRoiCalculator({
     };
   }, [units, savedPerUnit, costPerVisit, unitPrice]);
 
+  const grossFormatted = formatNumber(calc.grossSavings, locale);
+  const shootFormatted = formatNumber(calc.shootBudget, locale);
+  const netFormatted = formatNumber(calc.netEffect, locale);
+
   const handleTransferToForm = () => {
-    const text = `Расчёт ROI: ${units} объект(ов), тариф «${pkgLabel}», бюджет ${formatNumber(calc.shootBudget)} ₾, экономия ~${calc.savedHours} ч (${calc.savedVisits} выездов).`;
+    const text = copy.prefillText(
+      pkgLabel,
+      units,
+      calc.savedVisits,
+      calc.savedHours,
+      shootFormatted
+    );
 
     window.dispatchEvent(
       new CustomEvent("v3-prefill-task", {
@@ -106,7 +224,7 @@ export function AerialRoiCalculator({
         <div className="max-w-[660px]">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-3 py-1 text-xs font-semibold text-[var(--v3-accent-gold-text)]">
             <Calculator className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Модель для риелторов и отделов продаж</span>
+            <span>{copy.badge}</span>
           </span>
           <h2
             id="roi-calculator-heading"
@@ -126,10 +244,10 @@ export function AerialRoiCalculator({
           {/* Package 2-pill switcher */}
           <div
             role="group"
-            aria-label="Выбор тарифа для расчёта"
+            aria-label={copy.pkgGroupAria}
             className="flex flex-wrap gap-2"
           >
-            {ROI_PACKAGES.map((pkg) => {
+            {packages.map((pkg) => {
               const isActive = pkg.id === pkgId;
               return (
                 <button
@@ -156,14 +274,14 @@ export function AerialRoiCalculator({
                 htmlFor="v3-roi-units"
                 className="text-sm font-semibold text-[var(--v3-text)]"
               >
-                Объектов в работе
+                {copy.unitsLabel}
               </label>
               <span className="rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-3 py-0.5 text-xs font-bold tabular-nums text-[var(--v3-accent-gold-text)]">
-                {units} шт.
+                {copy.unitsValue(units)}
               </span>
             </div>
             <p className="mt-1 text-xs text-[var(--v3-text-muted)]">
-              Квартиры, виллы или участки, которые вы продаёте сейчас
+              {copy.unitsHint}
             </p>
             <input
               id="v3-roi-units"
@@ -189,14 +307,14 @@ export function AerialRoiCalculator({
                 htmlFor="v3-roi-visits"
                 className="text-sm font-semibold text-[var(--v3-text)]"
               >
-                Пустых показов отсеет видео (на 1 объект)
+                {copy.visitsLabel}
               </label>
               <span className="rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-3 py-0.5 text-xs font-bold tabular-nums text-[var(--v3-accent-gold-text)]">
-                {formatVisits(savedPerUnit)}
+                {copy.visitsValue(savedPerUnit)}
               </span>
             </div>
             <p className="mt-1 text-xs text-[var(--v3-text-muted)]">
-              Покупатели, которым не подошли район, двор, вид или подъезд
+              {copy.visitsHint}
             </p>
             <input
               id="v3-roi-visits"
@@ -222,14 +340,14 @@ export function AerialRoiCalculator({
                 htmlFor="v3-roi-cost"
                 className="text-sm font-semibold text-[var(--v3-text)]"
               >
-                Стоимость 1 пустого выезда (дорога + время)
+                {copy.costLabel}
               </label>
               <span className="rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-3 py-0.5 text-xs font-bold tabular-nums text-[var(--v3-accent-gold-text)]">
                 {costPerVisit} ₾
               </span>
             </div>
             <p className="mt-1 text-xs text-[var(--v3-text-muted)]">
-              ~2 ч на выезд в Тбилиси: такси/бензин (~20 ₾) + время агента (~60 ₾)
+              {copy.costHint}
             </p>
             <input
               id="v3-roi-cost"
@@ -254,7 +372,7 @@ export function AerialRoiCalculator({
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-[var(--v3-surface-border)] bg-[var(--v3-surface-card)] p-3.5">
               <div className="flex items-center justify-between text-xs font-semibold text-[var(--v3-text-muted)]">
-                <span>Меньше поездок</span>
+                <span>{copy.fewerTripsTitle}</span>
                 <Users
                   className="h-3.5 w-3.5 text-[var(--v3-accent-gold-text)]"
                   aria-hidden="true"
@@ -264,23 +382,23 @@ export function AerialRoiCalculator({
                 {calc.savedVisits}
               </p>
               <p className="mt-0.5 text-[11px] text-[var(--v3-text-muted)]">
-                пустых выездов снято
+                {copy.fewerTripsCaption}
               </p>
             </div>
 
             <div className="rounded-2xl border border-[var(--v3-surface-border)] bg-[var(--v3-surface-card)] p-3.5">
               <div className="flex items-center justify-between text-xs font-semibold text-[var(--v3-text-muted)]">
-                <span>Свободное время</span>
+                <span>{copy.timeSavedTitle}</span>
                 <Clock
                   className="h-3.5 w-3.5 text-[var(--v3-accent-gold-text)]"
                   aria-hidden="true"
                 />
               </div>
               <p className="mt-1.5 text-2xl font-bold tabular-nums text-[var(--v3-text)]">
-                ~{calc.savedHours} ч
+                {copy.timeSavedValue(calc.savedHours)}
               </p>
               <p className="mt-0.5 text-[11px] text-[var(--v3-text-muted)]">
-                при 2 ч на выезд
+                {copy.timeSavedCaption}
               </p>
             </div>
           </div>
@@ -291,21 +409,31 @@ export function AerialRoiCalculator({
           >
             <div className="flex items-center justify-between text-xs font-semibold text-[var(--v3-accent-gold-text)]">
               <span>
-                {calc.netEffect > 0
-                  ? "Чистая экономия бюджета"
-                  : "Экономия времени"}
+                {calc.netEffect > 0 ? copy.netPositiveTitle : copy.netZeroTitle}
               </span>
               <TrendingUp className="h-4 w-4" aria-hidden="true" />
             </div>
             <p className="mt-1.5 text-3xl font-bold tabular-nums text-[var(--v3-text)]">
               {calc.netEffect > 0
-                ? `+${formatNumber(calc.netEffect)} ₾`
-                : `~${calc.savedHours} ч`}
+                ? `+${netFormatted} ₾`
+                : copy.timeSavedValue(calc.savedHours)}
             </p>
             <p className="mt-1 text-xs leading-relaxed text-[var(--v3-text-muted)] tabular-nums">
               {calc.netEffect > 0
-                ? `Выезды: ${calc.savedVisits} × ${costPerVisit} ₾ = ${formatNumber(calc.grossSavings)} ₾ · Съёмка: ${units} × ${unitPrice} ₾ = ${formatNumber(calc.shootBudget)} ₾`
-                : `Съёмка окупается с ${calc.breakEvenPerUnit}-го отсеянного показа на объект · Бюджет: ${units} × ${unitPrice} ₾ = ${formatNumber(calc.shootBudget)} ₾`}
+                ? copy.netPositiveNote(
+                    calc.savedVisits,
+                    costPerVisit,
+                    grossFormatted,
+                    units,
+                    unitPrice,
+                    shootFormatted
+                  )
+                : copy.netZeroNote(
+                    calc.breakEvenPerUnit,
+                    units,
+                    unitPrice,
+                    shootFormatted
+                  )}
             </p>
           </div>
 
@@ -315,7 +443,7 @@ export function AerialRoiCalculator({
             onClick={handleTransferToForm}
             className="v3-btn-tactile v3-focus-ring inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--v3-btn-primary-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--v3-btn-primary-text)] hover:opacity-90"
           >
-            <span>Перенести расчёт в заявку ↓</span>
+            <span>{copy.ctaLabel}</span>
           </button>
         </div>
       </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { buildWhatsAppHref, resolveServiceLink } from "@/data/v3/siteMapConfig";
-import { getLocalizedPath } from "@/data/v3/localeRoutes";
+import { localizeInternalHref } from "@/data/v3/localeRoutes";
 import type { ServiceRelatedCard } from "@/data/v3/services/types";
 
 function subscribeReducedMotion(callback: () => void): () => void {
@@ -42,10 +42,9 @@ function RelatedCardItem({
         isReady: false,
         isExternal: true,
       };
-  const internalHref =
-    !resolved.isExternal && locale === "en"
-      ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
-      : resolved.href;
+  const internalHref = !resolved.isExternal
+    ? localizeInternalHref(resolved.href, locale)
+    : resolved.href;
 
   const cls = `v3-glass-surface v3-card-interactive v3-focus-ring group flex items-center gap-3.5 rounded-[20px] px-3.5 py-3 ${
     fillHeight ? "lg:flex-1" : ""

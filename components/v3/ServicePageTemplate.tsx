@@ -6,7 +6,7 @@ import {
   buildWhatsAppHref,
   resolveServiceLink,
 } from "@/data/v3/siteMapConfig";
-import { getLocalizedPath } from "@/data/v3/localeRoutes";
+import { localizeInternalHref } from "@/data/v3/localeRoutes";
 import type { ServicePageData } from "@/data/v3/services/types";
 import { AerialHeroCarousel } from "./AerialHeroCarousel";
 import { AerialRoiCalculator } from "./AerialRoiCalculator";
@@ -36,7 +36,7 @@ const UI_COPY = {
     leadSectionAria: "Request form and related services",
     tabRoi: "ROI Calculator",
     tabProcess: "Process",
-    tabReferencesRealEstate: "Regulations & Areas",
+    tabReferencesRealEstate: "Regulations & Districts",
     tabReferencesDefault: "Regulations & Formats",
     footerLocation: "Tbilisi, Georgia",
   },
@@ -70,6 +70,7 @@ export function ServicePageTemplate({
               <AerialRoiCalculator
                 heading={data.interactiveSlot.heading}
                 subheading={data.interactiveSlot.subheading}
+                locale={locale}
               />
             ),
           },
@@ -185,10 +186,9 @@ export function ServicePageTemplate({
                               isReady: false,
                               isExternal: true,
                             };
-                        const internalHref =
-                          !resolved.isExternal && locale === "en"
-                            ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
-                            : resolved.href;
+                        const internalHref = !resolved.isExternal
+                          ? localizeInternalHref(resolved.href, locale)
+                          : resolved.href;
                         const cls =
                           "v3-btn-tactile v3-focus-ring inline-flex items-center justify-between gap-2 rounded-xl bg-[var(--v3-pill-bg)] px-3 py-2 text-xs font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]";
                         return (
@@ -475,10 +475,9 @@ export function ServicePageTemplate({
                     isReady: false,
                     isExternal: true,
                   };
-              const internalHref =
-                !resolved.isExternal && locale === "en"
-                  ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
-                  : resolved.href;
+              const internalHref = !resolved.isExternal
+                ? localizeInternalHref(resolved.href, locale)
+                : resolved.href;
 
               const inner = (
                 <>

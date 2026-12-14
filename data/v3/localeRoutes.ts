@@ -1,5 +1,6 @@
 export const V3_LOCALIZED_ROUTES = [
   { ru: "/v3/aerial", en: "/v3/en/aerial" },
+  { ru: "/v3/aerial/real-estate", en: "/v3/en/aerial/real-estate" },
 ] as const;
 
 export type V3RouteLocale = "ru" | "en";
@@ -35,4 +36,12 @@ export function getRouteLocale(
     return "ru";
   }
   return null;
+}
+
+export function localizeInternalHref(
+  href: string,
+  locale: V3RouteLocale
+): string {
+  if (locale !== "en") return href;
+  return getLocalizedPath(href, "en") ?? href;
 }

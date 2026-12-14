@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   description: aerialRealEstateData.meta.description,
   alternates: {
     canonical: "/v3/aerial/real-estate",
+    languages: {
+      ru: "/v3/aerial/real-estate",
+      en: "/v3/en/aerial/real-estate",
+    },
   },
   openGraph: {
     type: "website",

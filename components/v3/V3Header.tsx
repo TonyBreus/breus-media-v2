@@ -4,7 +4,11 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Menu, MessageCircle, Moon, Phone, Send, Sun, X } from "lucide-react";
-import { getLocalizedPath, getRouteLocale } from "@/data/v3/localeRoutes";
+import {
+  getLocalizedPath,
+  getRouteLocale,
+  localizeInternalHref,
+} from "@/data/v3/localeRoutes";
 import {
   V3_CONTACTS,
   V3_HOME_COPY,
@@ -199,10 +203,7 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
     );
 
     if (!resolved.isExternal) {
-      const href =
-        lang === "en"
-          ? (getLocalizedPath(resolved.href, "en") ?? resolved.href)
-          : resolved.href;
+      const href = localizeInternalHref(resolved.href, lang);
       return (
         <li key={entry.nodeId}>
           <Link
