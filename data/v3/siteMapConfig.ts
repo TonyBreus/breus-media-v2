@@ -81,7 +81,7 @@ export const SITE_MAP_NODES: SiteMapNode[] = [
     level: 3,
     branch: "production",
     parentId: "aerial",
-    isReady: false,
+    isReady: true,
     title: { ru: "Аэросъёмка отелей и комплексов", en: "Hotels & Resorts Aerial Filming" },
     whatsappTask: "Аэросъёмка отеля или загородного комплекса",
   },

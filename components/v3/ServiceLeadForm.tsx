@@ -176,6 +176,15 @@ export function ServiceLeadForm({
     setStatus("submitting");
     setErrorMessage("");
 
+    const formatLine =
+      formatOptions && selectedFormat
+        ? `${formatOptions.label}: ${selectedFormat}`
+        : "";
+    const trimmedNote = taskNote.trim();
+    const submittedMessage = [formatLine, trimmedNote]
+      .filter(Boolean)
+      .join("\n");
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -187,7 +196,7 @@ export function ServiceLeadForm({
           contact: contactValue.trim(),
           channel: channelLabel,
           task: defaultTask,
-          message: taskNote.trim(),
+          message: submittedMessage,
           website: honeypot,
           startedAt: startedAtRef.current,
         }),
