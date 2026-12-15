@@ -11,6 +11,7 @@ import type { ServicePageData } from "@/data/v3/services/types";
 import { AerialHeroCarousel } from "./AerialHeroCarousel";
 import { AerialRoiCalculator } from "./AerialRoiCalculator";
 import { RelatedServicesList } from "./RelatedServicesList";
+import { ScenarioBeforeAfterCard } from "./ScenarioBeforeAfterCard";
 import {
   ServiceDetailsTabs,
   type ServiceDetailsTabItem,
@@ -318,7 +319,11 @@ export function ServicePageTemplate({
   return (
     <main
       data-v3-skin={
-        data.id === "aerial" || data.id === "tours-360" ? "aerial" : undefined
+        data.id === "aerial" ||
+        data.id === "tours-360" ||
+        data.id === "ai-studio"
+          ? "aerial"
+          : undefined
       }
       className="pt-[52px] pb-20 text-base leading-relaxed md:pt-[68px] md:pb-20 md:text-[17px]"
     >
@@ -633,6 +638,16 @@ export function ServicePageTemplate({
 
           <div className={`grid gap-4 ${scenarioGridClass}`}>
             {data.scenarios.items.map((card) => {
+              if (card.beforeImage) {
+                return (
+                  <ScenarioBeforeAfterCard
+                    key={card.id}
+                    card={card}
+                    locale={locale}
+                  />
+                );
+              }
+
               const resolved = card.serviceId
                 ? resolveServiceLink(card.serviceId, card.whatsappTask, locale)
                 : {

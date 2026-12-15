@@ -20,6 +20,8 @@ export interface ServiceScenarioCard {
   resultNote?: string;
   image: string;
   imageAlt: string;
+  beforeImage?: string;
+  beforeImageAlt?: string;
   serviceId?: string;
   whatsappTask: string;
   actionLabel: string;

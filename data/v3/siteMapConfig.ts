@@ -137,7 +137,7 @@ export const SITE_MAP_NODES: SiteMapNode[] = [
     path: "/v3/ai-studio",
     level: 2,
     branch: "digital",
-    isReady: false,
+    isReady: true,
     title: { ru: "ИИ-упаковка и меблировка", en: "AI Packaging & Staging" },
     whatsappTask: "ИИ-упаковка карточек и интерьерная меблировка",
   },
@@ -187,6 +187,24 @@ export const SITE_MAP_NODES: SiteMapNode[] = [
     isReady: false,
     title: { ru: "Витрина прототипов", en: "Prototype Showcase" },
     whatsappTask: "Демонстрация веб-решений и витрины прототипов",
+  },
+  {
+    id: "real-estate",
+    path: "/v3/real-estate",
+    level: 2,
+    branch: "production",
+    isReady: false,
+    title: { ru: "Упаковка недвижимости", en: "Real Estate Media" },
+    whatsappTask: "Комплексная упаковка недвижимости и ЖК в Грузии",
+  },
+  {
+    id: "web",
+    path: "/v3/web",
+    level: 2,
+    branch: "digital",
+    isReady: false,
+    title: { ru: "Сайты и 3D-витрины", en: "Websites & 3D Showcases" },
+    whatsappTask: "Разработка сайта и интерактивной 3D-витрины",
   },
   // Общие разделы
   {
