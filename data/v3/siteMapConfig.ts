@@ -86,6 +86,19 @@ export const SITE_MAP_NODES: SiteMapNode[] = [
     whatsappTask: "Аэросъёмка отеля или загородного комплекса",
   },
   {
+    id: "aerial-restaurants",
+    path: "/v3/aerial/restaurants",
+    level: 3,
+    branch: "production",
+    parentId: "aerial",
+    isReady: true,
+    title: {
+      ru: "Аэросъёмка ресторанов и виноделен",
+      en: "Restaurant & Winery Aerial Filming",
+    },
+    whatsappTask: "Аэросъёмка и FPV-пролёт для ресторана в Тбилиси",
+  },
+  {
     id: "tours-360",
     path: "/v3/tours-360",
     level: 2,
@@ -113,6 +126,19 @@ export const SITE_MAP_NODES: SiteMapNode[] = [
     isReady: true,
     title: { ru: "360°-туры для отелей и глэмпингов", en: "360° Tours for Hotels & Glamping" },
     whatsappTask: "360°-тур для отеля или глэмпинга в Грузии",
+  },
+  {
+    id: "tours-360-restaurants",
+    path: "/v3/tours-360/restaurants",
+    level: 3,
+    branch: "production",
+    parentId: "tours-360",
+    isReady: false,
+    title: {
+      ru: "360°-туры для ресторанов и баров",
+      en: "360° Tours for Restaurants & Bars",
+    },
+    whatsappTask: "360°-тур для ресторана или бара в Тбилиси",
   },
   {
     id: "video",

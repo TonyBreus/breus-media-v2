@@ -1,6 +1,7 @@
 export const V3_LOCALIZED_ROUTES = [
   { ru: "/v3/aerial", en: "/v3/en/aerial" },
   { ru: "/v3/aerial/real-estate", en: "/v3/en/aerial/real-estate" },
+  { ru: "/v3/aerial/restaurants", en: "/v3/en/aerial/restaurants" },
   { ru: "/v3/tours-360", en: "/v3/en/tours-360" },
   { ru: "/v3/tours-360/hotels", en: "/v3/en/tours-360/hotels" },
   { ru: "/v3/ai-studio", en: "/v3/en/ai-studio" },

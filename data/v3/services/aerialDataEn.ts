@@ -64,9 +64,10 @@ export const aerialDataEn: ServicePageData = {
           "Panoramic verandas from above and smooth single-take indoor FPV fly-throughs across dining spaces.",
         image: "/media/drone-service/webp/restaurants-3.webp",
         imageAlt: "Panoramic restaurant terrace overlooking Tbilisi at sunset",
+        serviceId: "aerial-restaurants",
         whatsappTask:
           "Aerial and indoor FPV filming for a restaurant in Georgia",
-        actionLabel: "Discuss on WhatsApp →",
+        actionLabel: "Explore section →",
       },
       {
         id: "construction",

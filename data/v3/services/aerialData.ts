@@ -61,8 +61,9 @@ export const aerialData: ServicePageData = {
           "Видовые веранды с воздуха и плавные FPV-пролёты сквозь залы одним дублем.",
         image: "/media/drone-service/webp/restaurants-3.webp",
         imageAlt: "Видовая терраса ресторана над Тбилиси на закате",
+        serviceId: "aerial-restaurants",
         whatsappTask: "Аэросъёмка и FPV-пролёт для ресторана",
-        actionLabel: "Обсудить в WhatsApp →",
+        actionLabel: "Открыть раздел →",
       },
       {
         id: "construction",
