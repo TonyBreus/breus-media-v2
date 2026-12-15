@@ -468,6 +468,41 @@ export function HeroPanorama360({
     };
   }, [scenesKey, initialYawDeg]);
 
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if ((e.target as HTMLElement | null)?.closest("[data-panorama-control]")) {
+        return;
+      }
+      if (e.touches.length === 1 && e.cancelable) {
+        e.preventDefault();
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if ((e.target as HTMLElement | null)?.closest("[data-panorama-control]")) {
+        return;
+      }
+      if (e.touches.length === 1 && e.cancelable) {
+        e.preventDefault();
+      }
+    };
+
+    container.addEventListener("touchstart", handleTouchStart, {
+      passive: false,
+    });
+    container.addEventListener("touchmove", handleTouchMove, {
+      passive: false,
+    });
+
+    return () => {
+      container.removeEventListener("touchstart", handleTouchStart);
+      container.removeEventListener("touchmove", handleTouchMove);
+    };
+  }, []);
+
   const handleSelectScene = (scene: HeroPanorama360Scene) => {
     if (scene.id === activeScene?.id) return;
     setActiveSceneId(scene.id);
@@ -549,7 +584,12 @@ export function HeroPanorama360({
       role="application"
       tabIndex={0}
       aria-label={alt}
-      style={{ touchAction: "pan-y" }}
+      style={{
+        touchAction: "none",
+        overscrollBehavior: "none",
+        WebkitUserSelect: "none",
+        WebkitTouchCallout: "none",
+      }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={endDrag}

@@ -44,6 +44,17 @@ const UI_COPY = {
   },
 } as const;
 
+function splitProofMetric(metric: string): {
+  badge: string | null;
+  rest: string;
+} {
+  const match = metric.trim().match(/^([+×]?\d+%?[×x]?|[×x]\d+)\s+(.+)$/);
+  if (!match) {
+    return { badge: null, rest: metric };
+  }
+  return { badge: match[1], rest: match[2] };
+}
+
 export function ServicePageTemplate({
   data,
   locale = "ru",
@@ -90,25 +101,24 @@ export function ServicePageTemplate({
           aria-labelledby="v3-process-heading"
           className="flex flex-col gap-4"
         >
-          <h2
-            id="v3-process-heading"
-            className="text-xl font-bold tracking-tight md:text-2xl"
-          >
+          <h2 id="v3-process-heading" className="sr-only">
             {data.process.heading}
           </h2>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:gap-3.5 lg:grid-cols-4">
             {data.process.steps.map((step) => (
               <div
                 key={step.num}
-                className="v3-glass-surface v3-card-interactive flex flex-col gap-2 rounded-[22px] p-5"
+                className="v3-glass-surface v3-card-interactive flex flex-col gap-1.5 rounded-[22px] p-3.5 md:gap-2 md:p-5"
               >
-                <span className="text-sm font-bold tabular-nums text-[var(--v3-accent-gold-text)]">
-                  {step.num}
-                </span>
-                <h3 className="text-base font-bold tracking-tight md:text-lg">
-                  {step.title}
-                </h3>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--v3-accent-gold-soft)]/35 px-2 py-0.5 text-xs font-bold tabular-nums text-[var(--v3-accent-gold-text)]">
+                    {step.num}
+                  </span>
+                  <h3 className="text-[15px] leading-snug font-bold tracking-tight md:text-base">
+                    {step.title}
+                  </h3>
+                </div>
                 <p className="text-sm leading-relaxed text-[var(--v3-text-muted)] md:text-base">
                   {step.description}
                 </p>
@@ -451,24 +461,26 @@ export function ServicePageTemplate({
             {data.tariffs.plans.map((plan) => (
               <article
                 key={plan.id}
-                className={`v3-card-interactive flex h-full flex-col justify-between gap-3.5 rounded-[22px] p-5 ${
+                className={`v3-card-interactive flex h-full flex-col justify-between gap-3 rounded-[22px] p-4 md:gap-3.5 md:p-5 ${
                   plan.featured ? "v3-featured-card" : "v3-glass-surface"
                 }`}
               >
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-lg font-bold tracking-tight md:text-[19px]">
-                      {plan.title}
-                    </h3>
-                    {plan.badge ? (
-                      <span className="inline-flex items-center rounded-full border border-[var(--v3-surface-border-strong)] bg-[var(--v3-accent-gold-soft)]/35 px-2.5 py-0.5 text-xs font-semibold text-[var(--v3-accent-gold-text)]">
-                        {plan.badge}
-                      </span>
-                    ) : null}
+                  <div className="flex items-baseline justify-between gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                      <h3 className="text-lg font-bold tracking-tight md:text-[19px]">
+                        {plan.title}
+                      </h3>
+                      {plan.badge ? (
+                        <span className="inline-flex items-center rounded-full border border-[var(--v3-surface-border-strong)] bg-[var(--v3-accent-gold-soft)]/35 px-2 py-0.5 text-[11px] font-semibold text-[var(--v3-accent-gold-text)]">
+                          {plan.badge}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="shrink-0 whitespace-nowrap text-[22px] leading-none font-bold tracking-tight tabular-nums sm:text-[26px]">
+                      {plan.price}
+                    </p>
                   </div>
-                  <p className="text-[26px] leading-none font-bold tracking-tight tabular-nums md:text-[30px]">
-                    {plan.price}
-                  </p>
                   {plan.features && plan.features.length > 0 ? (
                     <>
                       <p className="mt-1 text-sm leading-snug font-medium text-[var(--v3-text-muted)]">
@@ -533,27 +545,70 @@ export function ServicePageTemplate({
           <section
             data-testid="service-proof-stats"
             aria-label={ui.proofStatsAria}
-            className="grid grid-cols-1 gap-4 md:grid-cols-3"
+            className="grid grid-cols-1 gap-2.5 md:grid-cols-3 md:gap-4"
           >
-            {data.proofStats.map((stat) => (
-              <article
-                key={stat.category}
-                className="flex flex-col gap-2 rounded-[20px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-5"
-              >
-                <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
-                  {stat.category}
-                </span>
-                <p className="text-xl leading-snug font-bold tracking-tight tabular-nums text-[var(--v3-text)] md:text-[22px]">
-                  {stat.metric}
-                </p>
-                <p className="text-sm leading-relaxed text-[var(--v3-text-muted)]">
-                  {stat.description}
-                </p>
-                <p className="mt-auto pt-1 text-xs italic text-[var(--v3-text-muted)]/85">
-                  {stat.source}
-                </p>
-              </article>
-            ))}
+            {data.proofStats.map((stat) => {
+              const { badge, rest } = splitProofMetric(stat.metric);
+              return (
+                <article
+                  key={stat.category}
+                  className="flex items-start gap-3 rounded-[18px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-3.5 md:flex-col md:gap-2 md:rounded-[20px] md:p-5"
+                >
+                  {badge ? (
+                    <>
+                      <div className="min-w-[66px] shrink-0 rounded-xl border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-2.5 py-2 text-center text-lg leading-none font-bold tabular-nums text-[var(--v3-text)] md:hidden">
+                        {badge}
+                      </div>
+                      <div className="flex min-w-0 flex-1 flex-col gap-1 md:hidden">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
+                            {stat.category}
+                          </span>
+                          <span className="shrink-0 text-right text-[11px] italic text-[var(--v3-text-muted)]/85">
+                            {stat.source}
+                          </span>
+                        </div>
+                        <p className="text-[15px] leading-snug font-bold tracking-tight text-[var(--v3-text)]">
+                          {rest}
+                        </p>
+                        <p className="text-[13px] leading-snug text-[var(--v3-text-muted)]">
+                          {stat.description}
+                        </p>
+                      </div>
+                      <div className="hidden md:flex md:h-full md:flex-col md:gap-2">
+                        <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
+                          {stat.category}
+                        </span>
+                        <p className="text-xl leading-snug font-bold tracking-tight tabular-nums text-[var(--v3-text)] md:text-[22px]">
+                          {stat.metric}
+                        </p>
+                        <p className="text-sm leading-relaxed text-[var(--v3-text-muted)]">
+                          {stat.description}
+                        </p>
+                        <p className="mt-auto pt-1 text-xs italic text-[var(--v3-text-muted)]/85">
+                          {stat.source}
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex h-full flex-col gap-2">
+                      <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
+                        {stat.category}
+                      </span>
+                      <p className="text-xl leading-snug font-bold tracking-tight tabular-nums text-[var(--v3-text)] md:text-[22px]">
+                        {stat.metric}
+                      </p>
+                      <p className="text-sm leading-relaxed text-[var(--v3-text-muted)]">
+                        {stat.description}
+                      </p>
+                      <p className="mt-auto pt-1 text-xs italic text-[var(--v3-text-muted)]/85">
+                        {stat.source}
+                      </p>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
           </section>
         ) : null}
 

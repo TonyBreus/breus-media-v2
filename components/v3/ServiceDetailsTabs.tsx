@@ -38,7 +38,7 @@ export function ServiceDetailsTabs({
             id={`v3-panel-${tab.id}`}
             name="service-deep-dive"
             open={isDefaultOpen ? true : undefined}
-            className="v3-glass-surface group/accordion rounded-[22px] px-5 py-4 md:px-6 md:py-5"
+            className="v3-glass-surface group/accordion rounded-[22px] px-4 py-3.5 md:px-6 md:py-5"
           >
             <summary className="v3-focus-ring flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-bold tracking-tight text-[var(--v3-text)] md:text-xl">
               <span>{tab.label}</span>
@@ -47,7 +47,7 @@ export function ServiceDetailsTabs({
                 aria-hidden="true"
               />
             </summary>
-            <div className="mt-4 border-t border-[var(--v3-surface-border)] pt-4">
+            <div className="mt-3 border-t border-[var(--v3-surface-border)] pt-3 md:mt-4 md:pt-4">
               {tab.content}
             </div>
           </details>
