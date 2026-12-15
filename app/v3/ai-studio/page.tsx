@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
-import { aiStudioData, aiStudioHeroItems, AI_STUDIO_MEDIA } from "@/data/v3/services/aiStudioData";
+import {
+  aiStudioData,
+  aiStudioHeroItems,
+  aiStudioIndustryHubs,
+  AI_STUDIO_MEDIA,
+} from "@/data/v3/services/aiStudioData";
 import { ServicePageTemplate } from "@/components/v3/ServicePageTemplate";
 import { ServiceJsonLd } from "@/components/v3/ServiceJsonLd";
 import { HeroBeforeAfterShowcase } from "@/components/v3/HeroBeforeAfterShowcase";
+import { AiStudioBenchmarks } from "@/components/v3/AiStudioBenchmarks";
+import { AiStudioIndustryHub } from "@/components/v3/AiStudioIndustryHub";
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://breus.media"
@@ -62,6 +69,14 @@ export default function V3AiStudioPage() {
             hintText="Потяните шторку До / После"
             switcherAriaLabel="Выбор примера До и После"
             sliderAriaLabel="Сравнение До и После"
+          />
+        }
+        tariffsSlot={<AiStudioBenchmarks locale="ru" />}
+        scenariosSlot={
+          <AiStudioIndustryHub
+            heading={aiStudioData.scenarios.heading}
+            hubs={aiStudioIndustryHubs}
+            locale="ru"
           />
         }
       />

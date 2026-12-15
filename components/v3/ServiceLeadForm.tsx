@@ -125,15 +125,22 @@ export function ServiceLeadForm({
 
   useEffect(() => {
     const onPrefillTask = (event: Event) => {
-      const customEvent = event as CustomEvent<{ text?: string }>;
+      const customEvent = event as CustomEvent<{
+        text?: string;
+        format?: string;
+      }>;
       const text = customEvent.detail?.text?.trim();
+      const format = customEvent.detail?.format?.trim();
+      if (format && formatOptions?.items.includes(format)) {
+        setSelectedFormat(format);
+      }
       if (text) {
         setTaskNote(text);
       }
     };
     window.addEventListener("v3-prefill-task", onPrefillTask);
     return () => window.removeEventListener("v3-prefill-task", onPrefillTask);
-  }, []);
+  }, [formatOptions]);
 
   const channelLabel = copy.channelLabels[channel];
 
@@ -368,17 +375,29 @@ export function ServiceLeadForm({
             </button>
           ) : (
             <>
-              <button
-                type="submit"
-                disabled={status === "submitting"}
-                data-testid="v3-lead-email-submit"
-                className="v3-btn-tactile v3-focus-ring inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--v3-btn-primary-bg)] px-7 py-2.5 text-base font-semibold text-[var(--v3-btn-primary-text)] shadow-sm transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70 sm:w-auto md:min-h-[48px] md:py-3"
-              >
-                <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>
-                  {status === "submitting" ? copy.submitBusy : copy.submitIdle}
-                </span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  data-testid="v3-lead-email-submit"
+                  className="v3-btn-tactile v3-focus-ring inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--v3-btn-primary-bg)] px-7 py-2.5 text-base font-semibold text-[var(--v3-btn-primary-text)] shadow-sm transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-70 sm:w-auto md:min-h-[48px] md:py-3"
+                >
+                  <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    {status === "submitting" ? copy.submitBusy : copy.submitIdle}
+                  </span>
+                </button>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="v3-lead-whatsapp-direct"
+                  className="v3-btn-tactile v3-focus-ring inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-5 py-2.5 text-sm font-semibold text-[var(--v3-text)] transition-colors hover:bg-[var(--v3-pill-hover)] sm:w-auto md:min-h-[48px] md:py-3 md:text-base"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
               <p className="text-[11px] leading-snug text-[var(--v3-text-muted)] md:text-xs">
                 {copy.consent}
               </p>

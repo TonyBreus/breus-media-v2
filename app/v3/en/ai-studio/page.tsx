@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import { AI_STUDIO_MEDIA } from "@/data/v3/services/aiStudioData";
-import { aiStudioDataEn, aiStudioHeroItemsEn } from "@/data/v3/services/aiStudioDataEn";
+import {
+  aiStudioDataEn,
+  aiStudioHeroItemsEn,
+  aiStudioIndustryHubsEn,
+} from "@/data/v3/services/aiStudioDataEn";
 import { ServicePageTemplate } from "@/components/v3/ServicePageTemplate";
 import { ServiceJsonLd } from "@/components/v3/ServiceJsonLd";
 import { HeroBeforeAfterShowcase } from "@/components/v3/HeroBeforeAfterShowcase";
+import { AiStudioBenchmarks } from "@/components/v3/AiStudioBenchmarks";
+import { AiStudioIndustryHub } from "@/components/v3/AiStudioIndustryHub";
 
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://breus.media"
@@ -63,6 +69,14 @@ export default function V3AiStudioEnPage() {
             hintText="Drag Before / After curtain"
             switcherAriaLabel="Switch Before and After showcase niche"
             sliderAriaLabel="Before and After comparison slider"
+          />
+        }
+        tariffsSlot={<AiStudioBenchmarks locale="en" />}
+        scenariosSlot={
+          <AiStudioIndustryHub
+            heading={aiStudioDataEn.scenarios.heading}
+            hubs={aiStudioIndustryHubsEn}
+            locale="en"
           />
         }
       />

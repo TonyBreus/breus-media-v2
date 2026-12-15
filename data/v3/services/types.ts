@@ -166,8 +166,15 @@ export interface ServicePageData {
     description: string;
     priceCurrency?: string;
     lowPrice: string;
-    highPrice: string;
-    offerCount: string;
+    highPrice?: string;
+    offerCount?: string;
     areaServed: string[];
+    offerCatalog?: {
+      name: string;
+      items: {
+        name: string;
+        description: string;
+      }[];
+    };
   };
 }

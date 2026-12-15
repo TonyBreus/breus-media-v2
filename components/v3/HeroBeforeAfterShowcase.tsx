@@ -5,7 +5,7 @@ import { ChevronsLeftRight } from "lucide-react";
 
 export type HeroBeforeAfterNicheId =
   | "apartment"
-  | "glovo-menu"
+  | "food-menu"
   | "wine-brand"
   | "floorplan";
 

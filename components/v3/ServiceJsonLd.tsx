@@ -53,22 +53,42 @@ export function ServiceJsonLd({
       "@type": "AggregateOffer",
       priceCurrency: aggregateCurrency,
       lowPrice: data.schema.lowPrice,
-      highPrice: data.schema.highPrice,
-      offerCount: data.schema.offerCount,
-      offers: data.tariffs.plans.map((plan) => {
-        const parsedPrice = extractFirstNumericPrice(plan.price);
-        return {
-          "@type": "Offer",
-          name: plan.title,
-          ...(parsedPrice !== undefined ? { price: parsedPrice } : {}),
-          priceCurrency: detectPriceCurrency(
-            plan.price,
-            data.schema.priceCurrency
-          ),
-          description: plan.description,
-        };
-      }),
+      ...(data.schema.highPrice ? { highPrice: data.schema.highPrice } : {}),
+      ...(data.schema.offerCount ? { offerCount: data.schema.offerCount } : {}),
+      ...(data.tariffs.plans.length > 0
+        ? {
+            offers: data.tariffs.plans.map((plan) => {
+              const parsedPrice = extractFirstNumericPrice(plan.price);
+              return {
+                "@type": "Offer",
+                name: plan.title,
+                ...(parsedPrice !== undefined ? { price: parsedPrice } : {}),
+                priceCurrency: detectPriceCurrency(
+                  plan.price,
+                  data.schema.priceCurrency
+                ),
+                description: plan.description,
+              };
+            }),
+          }
+        : {}),
     },
+    ...(data.schema.offerCatalog
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: data.schema.offerCatalog.name,
+            itemListElement: data.schema.offerCatalog.items.map((item) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: item.name,
+                description: item.description,
+              },
+            })),
+          },
+        }
+      : {}),
   };
 
   const sourceFaq =

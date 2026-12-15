@@ -60,11 +60,15 @@ export function ServicePageTemplate({
   data,
   locale = "ru",
   heroVisualSlot,
+  tariffsSlot,
+  scenariosSlot,
   afterTariffsSlot,
 }: {
   data: ServicePageData;
   locale?: "ru" | "en";
   heroVisualSlot?: React.ReactNode;
+  tariffsSlot?: React.ReactNode;
+  scenariosSlot?: React.ReactNode;
   afterTariffsSlot?: React.ReactNode;
 }) {
   const ui = UI_COPY[locale];
@@ -74,9 +78,11 @@ export function ServicePageTemplate({
       : "grid-cols-1 md:grid-cols-3";
 
   const referencesTabLabel =
-    data.id === "aerial-real-estate"
-      ? ui.tabReferencesRealEstate
-      : ui.tabReferencesDefault;
+    data.id === "ai-studio"
+      ? data.underwater.heading
+      : data.id === "aerial-real-estate"
+        ? ui.tabReferencesRealEstate
+        : ui.tabReferencesDefault;
 
   const detailTabs: ServiceDetailsTabItem[] = [
     ...(data.interactiveSlot?.kind === "roi-calculator"
@@ -445,9 +451,10 @@ export function ServicePageTemplate({
         }`}
       >
         {/* 3. Priority Tariffs & Add-ons — IMMEDIATELY after Hero + Fact Strip */}
-        <section
-          id="tariffs"
-          aria-labelledby="v3-tariffs-heading"
+        {tariffsSlot ?? (
+          <section
+            id="tariffs"
+            aria-labelledby="v3-tariffs-heading"
           className="flex scroll-mt-20 flex-col gap-3"
         >
           <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
@@ -543,6 +550,7 @@ export function ServicePageTemplate({
             {data.tariffs.addonsLine}
           </p>
         </section>
+        )}
 
         {afterTariffsSlot ?? null}
 
@@ -618,8 +626,9 @@ export function ServicePageTemplate({
         ) : null}
 
         {/* 4. Compact Scenarios */}
-        <section
-          aria-labelledby="v3-scenarios-heading"
+        {scenariosSlot ?? (
+          <section
+            aria-labelledby="v3-scenarios-heading"
           className="flex flex-col gap-4"
         >
           <div className="w-full">
@@ -708,6 +717,7 @@ export function ServicePageTemplate({
             })}
           </div>
         </section>
+        )}
 
         {data.answerCapsules && data.answerCapsules.length > 0 ? (
           <section
@@ -753,8 +763,9 @@ export function ServicePageTemplate({
 
         {/* 6. Bottom Lead Form + 4 Compact Related Service Cards */}
         <section
+          id="lead-form"
           aria-label={ui.leadSectionAria}
-          className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12"
+          className="grid scroll-mt-24 grid-cols-1 items-stretch gap-5 lg:grid-cols-12"
         >
           <div className="flex lg:col-span-7 [&>*]:w-full">
             <ServiceLeadForm
