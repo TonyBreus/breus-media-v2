@@ -213,8 +213,9 @@ export const tours360DataEn: ServicePageData = {
           "Room categories, lobby, spa, and grounds for your hotel website, Google Maps, Booking.com gallery, and guest inquiries.",
         image: "/media/drone-service/webp/hotels-resorts-5.webp",
         imageAlt: "Mountain hotel with open terrace overlooking the Caucasus",
+        serviceId: "tours-360-hotels",
         whatsappTask: "360° tour for a hotel or glamping resort in Georgia",
-        actionLabel: "Discuss for hotels →",
+        actionLabel: "Explore section →",
       },
       {
         id: "restaurants",

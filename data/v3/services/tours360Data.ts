@@ -213,8 +213,9 @@ export const tours360Data: ServicePageData = {
           "Категории номеров, лобби, спа и территория — для сайта отеля, Google Карт, галереи Booking.com и ответов гостям в мессенджерах.",
         image: "/media/drone-service/webp/hotels-resorts-5.webp",
         imageAlt: "Горный отель с открытой террасой и видом на Кавказский хребет",
+        serviceId: "tours-360-hotels",
         whatsappTask: "360°-тур для отеля или глэмпинга в Грузии",
-        actionLabel: "Обсудить для отеля →",
+        actionLabel: "Открыть раздел →",
       },
       {
         id: "restaurants",

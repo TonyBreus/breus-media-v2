@@ -105,6 +105,16 @@ export const SITE_MAP_NODES: SiteMapNode[] = [
     whatsappTask: "360°-тур для квартиры или жилого комплекса",
   },
   {
+    id: "tours-360-hotels",
+    path: "/v3/tours-360/hotels",
+    level: 3,
+    branch: "production",
+    parentId: "tours-360",
+    isReady: true,
+    title: { ru: "360°-туры для отелей и глэмпингов", en: "360° Tours for Hotels & Glamping" },
+    whatsappTask: "360°-тур для отеля или глэмпинга в Грузии",
+  },
+  {
     id: "video",
     path: "/v3/video",
     level: 2,
