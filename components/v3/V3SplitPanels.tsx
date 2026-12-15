@@ -125,20 +125,20 @@ export function V3SplitPanels() {
   const renderSubCard = (card: V3PanelSubCard) => {
     const resolved = resolveServiceLink(card.nodeId, card.customWhatsappTask);
     const cardClass =
-      "v3-focus-ring v3-card-interactive group flex min-h-[34px] items-center justify-between gap-2 rounded-xl bg-white/14 px-3 py-1.5 text-left text-[#FAF8F4] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-white/22 sm:min-h-0 sm:flex-col sm:items-stretch sm:justify-between sm:rounded-2xl sm:px-3.5 sm:py-3";
+      "v3-focus-ring v3-card-interactive group flex min-h-[44px] flex-col items-stretch justify-between gap-1 rounded-xl bg-white/14 px-4 py-2.5 text-left text-[#F7F6F3] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-white/22 sm:min-h-0 sm:rounded-2xl sm:px-4 sm:py-3";
 
     const content = (
       <>
-        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 sm:flex-none sm:items-start">
-          <span className="truncate text-[12px] leading-snug font-semibold text-[#FAF8F4] sm:whitespace-normal sm:text-[13px]">
+        <div className="flex min-w-0 items-start justify-between gap-2">
+          <span className="truncate text-[14px] leading-snug font-semibold text-[#F7F6F3] sm:whitespace-normal">
             {card.title[lang]}
           </span>
           <ArrowUpRight
-            className="h-3.5 w-3.5 shrink-0 text-[#F2D27A] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:mt-0.5"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F7F6F3] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
         </div>
-        <span className="mt-1 hidden text-[11px] leading-snug text-[#FAF8F4]/78 sm:block">
+        <span className="mt-1 block text-[12px] leading-snug text-[#F7F6F3]/80">
           {card.subtitle[lang]}
         </span>
       </>
@@ -189,7 +189,7 @@ export function V3SplitPanels() {
         onFocusCapture={() => {
           if (!isDesktop) setMobileGaze(gazeOnTap);
         }}
-        className={`relative flex ${mobileMinHeightClass} flex-col justify-end overflow-hidden rounded-[22px] bg-[#15171C] shadow-[var(--v3-glass-shadow)] lg:h-full lg:min-h-0 lg:rounded-[28px] ${sideClass}`}
+        className={`relative flex ${mobileMinHeightClass} flex-col justify-end overflow-hidden rounded-[24px] bg-[#111214] shadow-[var(--v3-glass-shadow)] lg:h-full lg:min-h-0 lg:rounded-[28px] ${sideClass}`}
       >
         <img
           src={panel.image}
@@ -198,13 +198,13 @@ export function V3SplitPanels() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0C0E13]/92 via-[#0C0E13]/42 to-[#0C0E13]/14"
+          className="absolute inset-0 bg-gradient-to-t from-[#111214]/92 via-[#111214]/45 to-[#111214]/10"
         />
 
-        <div className="v3-on-photo relative z-10 flex flex-col justify-end p-3 sm:p-5 lg:p-7">
+        <div className="v3-on-photo relative z-10 flex flex-col justify-end p-5 sm:p-6 lg:p-8">
           <div className="flex flex-nowrap items-end justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-[10px] leading-tight font-semibold tracking-[0.14em] text-[#EAD7BE] uppercase sm:text-[11px]">
+              <p className="text-[11px] leading-tight font-semibold tracking-[0.12em] text-[#F7F6F3]/75 uppercase">
                 {panel.eyebrow[lang]}
               </p>
               <h2 className="mt-0.5 truncate text-[18px] leading-tight font-bold tracking-tight sm:mt-1 sm:text-[26px] lg:text-[28px]">
@@ -218,14 +218,14 @@ export function V3SplitPanels() {
                   href={microResolved.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="v3-focus-ring v3-btn-tactile inline-flex shrink-0 items-center rounded-full bg-white/14 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-[#F2D27A] backdrop-blur-md hover:bg-white/22 sm:px-3 sm:py-1.5 sm:text-[12px]"
+                  className="v3-focus-ring v3-btn-tactile inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[var(--v3-cta-bg)] px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-white transition-colors duration-150 hover:bg-[var(--v3-cta-bg-hover)]"
                 >
                   {panel.microLink.label[lang]}
                 </a>
               ) : (
                 <Link
                   href={microResolved.href}
-                  className="v3-focus-ring v3-btn-tactile inline-flex shrink-0 items-center rounded-full bg-white/14 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-[#F2D27A] backdrop-blur-md hover:bg-white/22 sm:px-3 sm:py-1.5 sm:text-[12px]"
+                  className="v3-focus-ring v3-btn-tactile inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[var(--v3-cta-bg)] px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-white transition-colors duration-150 hover:bg-[var(--v3-cta-bg-hover)]"
                 >
                   {panel.microLink.label[lang]}
                 </Link>
@@ -233,7 +233,7 @@ export function V3SplitPanels() {
             ) : null}
           </div>
 
-          <div className="mt-2 flex flex-col gap-1.5 sm:mt-4 sm:grid sm:grid-cols-3 sm:gap-2.5">
+          <div className="mt-4 flex flex-col gap-2 sm:grid sm:grid-cols-3 sm:gap-3">
             {panel.cards.map(renderSubCard)}
           </div>
         </div>
@@ -247,13 +247,13 @@ export function V3SplitPanels() {
       : "Korobchonok by Breus Media";
 
   return (
-    <main className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col px-3 pt-[58px] pb-3 md:px-8 md:pt-[84px] lg:min-h-0 lg:pb-6">
+    <main className="mx-auto flex w-full max-w-[1360px] flex-1 flex-col px-4 pt-[72px] pb-3 md:px-10 md:pt-[96px] lg:min-h-0 lg:pb-6">
       {/* Top Semantic Block */}
-      <div className="shrink-0 pb-2 lg:pb-5">
-        <p className="text-[11px] leading-[14px] font-medium tracking-[0.06em] text-[var(--v3-text-muted)] sm:text-[13px]">
+      <div className="shrink-0 pb-6 lg:pb-10">
+        <p className="text-[12px] leading-[16px] font-medium tracking-[0.06em] text-[var(--v3-text-muted)] sm:text-[13px]">
           {V3_HOME_COPY.eyebrow[lang]}
         </p>
-        <h1 className="mt-0.5 max-w-none text-[19px] leading-[1.14] font-bold tracking-[-0.025em] [text-wrap:balance] sm:text-[30px] lg:text-[34px] xl:text-[38px]">
+        <h1 className="mt-2 max-w-none text-[26px] leading-[1.15] font-bold tracking-[-0.025em] [text-wrap:balance] sm:text-[34px] lg:text-[44px] xl:text-[52px]">
           {V3_HOME_COPY.h1[lang]}
         </h1>
       </div>
@@ -271,11 +271,11 @@ export function V3SplitPanels() {
           "v3-split-panel-left",
           leftPanelRef,
           "up",
-          "min-h-[196px] sm:min-h-[245px]"
+          "min-h-[300px] sm:min-h-[320px]"
         )}
 
         {/* Mobile seam slot between top and bottom panels */}
-        <div className="mascot-seam-slot relative z-20 flex items-center justify-center py-0.5 lg:hidden">
+        <div className="mascot-seam-slot relative z-20 flex items-center justify-center py-3 lg:hidden">
           <KorobchonokModule
             gazeTarget={mascotGaze}
             ariaLabel={mascotAriaLabel}
@@ -295,7 +295,7 @@ export function V3SplitPanels() {
           "v3-split-panel-right",
           rightPanelRef,
           "down",
-          "min-h-[204px] sm:min-h-[250px]"
+          "min-h-[300px] sm:min-h-[320px]"
         )}
       </div>
     </main>
