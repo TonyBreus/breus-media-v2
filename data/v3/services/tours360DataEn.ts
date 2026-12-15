@@ -272,7 +272,7 @@ export const tours360DataEn: ServicePageData = {
         num: "02",
         title: "On-Site Capture",
         description:
-          "We shoot every viewpoint on an Insta360 X5 in HDR: typically 1–2 hours, or up to 3 hours for larger properties up to 25 points, without closing for the day.",
+          "We capture every viewpoint in 360° HDR: typically 1–2 hours, or up to 3 hours for larger properties up to 25 points, without closing for the day.",
       },
       {
         num: "03",

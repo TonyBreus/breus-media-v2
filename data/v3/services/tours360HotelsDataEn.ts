@@ -27,7 +27,7 @@ export const tours360HotelsFormatsDataEn: Tours360FormatsData = {
       summary:
         "Standalone tour across room categories and property zones with a direct WhatsApp booking button for commission-free reservations.",
       bullets: [
-        "Lightweight <iframe> embed for your hotel website plus a direct link for WhatsApp, Instagram, and email replies.",
+        "Lightweight embed code (iframe) for your hotel website plus a direct link for WhatsApp, Instagram, and email replies.",
         "Includes Year 1 cloud hosting, ready panorama archive, standalone build, and 1 revision round.",
         "After Year 1, renew cloud hosting (~100 ₾/year) or move the standalone build to your hotel's own server.",
       ],
@@ -55,7 +55,7 @@ export const tours360HotelsDataEn: ServicePageData = {
   hero: {
     title: "360° Virtual Tours for Hotels & Glamping in Georgia",
     subtitle:
-      "One shoot, three outputs: Google Maps Street View, an interactive website tour for direct bookings, and 2:1 spherical panoramas for your Booking.com gallery.",
+      "Guests explore your lobby, room categories, domes, and terraces before booking — one shoot for Google Maps, your website tour, plus compliant Booking.com and Airbnb files by package.",
     primaryCtaLabel: "",
     primaryWhatsappTask: "360° virtual tour for a hotel or glamping resort in Georgia",
     anchorCtaLabel: "",
@@ -67,7 +67,7 @@ export const tours360HotelsDataEn: ServicePageData = {
   tariffs: {
     heading: "Pricing for Hotels & Glamping",
     subheading:
-      "Fixed GEL packages in Tbilisi based on viewpoint count (room, lobby, terrace, spa). Regional travel is quoted upfront.",
+      "Fixed prices in GEL for Tbilisi based on viewpoint count (1 point = 1 room, cabin, or zone). Regional travel is quoted upfront.",
     plans: [
       {
         id: "start",
@@ -160,7 +160,7 @@ export const tours360HotelsDataEn: ServicePageData = {
       question:
         "Where can we publish the tour: website, Google Maps, Booking.com, and Airbnb?",
       answer:
-        "Your website gets an <iframe> embed with a WhatsApp button, and Google Maps links panoramas to your Street View profile. For Booking.com we deliver 2:1 360° panoramas under 8 MB; for Airbnb we export level 2D photos plus a direct link.",
+        "Your website gets an embed code (iframe) with a WhatsApp button, and Google Maps links panoramas to your Street View profile. For Booking.com we deliver 2:1 360° panoramas under 8 MB; for Airbnb we export level 2D photos plus a direct link.",
     },
     {
       question:
@@ -281,7 +281,7 @@ export const tours360HotelsDataEn: ServicePageData = {
     ],
   },
   process: {
-    heading: "4-Step Hotel Shoot Workflow",
+    heading: "4-Step Workflow",
     steps: [
       {
         num: "01",
@@ -291,7 +291,7 @@ export const tours360HotelsDataEn: ServicePageData = {
       },
       {
         num: "02",
-        title: "Insta360 X5 HDR Capture",
+        title: "On-Site 360° HDR Capture",
         description:
           "On-site capture takes 1–3 hours without closing the property: HDR preserves both warm interior details and bright window views.",
       },
@@ -299,13 +299,13 @@ export const tours360HotelsDataEn: ServicePageData = {
         num: "03",
         title: "Stitching, Leveling & Routes",
         description:
-          "We align verticals and exposure, link viewpoints into a clear category flow, add zone labels, a WhatsApp button, and info cards (Full Property).",
+          "We align verticals and exposure, link viewpoints into a clear category flow, add zone labels and a WhatsApp button, plus multiple routes and info cards (Full Property).",
       },
       {
         num: "04",
         title: "Google Maps & OTA Files",
         description:
-          "We publish to Google Maps, deliver the website <iframe> and standalone build, plus 2:1 panoramas under 8 MB for Booking.com and 2D stills for Airbnb.",
+          "We publish to Google Maps and/or deliver the website embed code (iframe), standalone build, plus 2:1 panoramas under 8 MB for Booking.com and 2D stills for Airbnb according to your chosen package. One revision round is included.",
       },
     ],
   },
@@ -331,7 +331,7 @@ export const tours360HotelsDataEn: ServicePageData = {
         summary:
           "Each platform enforces different technical rules — we prepare the exact compliant files upfront without false iframe claims.",
         bullets: [
-          "Hotel website: lightweight lazy-loaded <iframe> embed and direct link (Year 1 cloud hosting and standalone build included).",
+          "Hotel website: lightweight lazy-loaded embed code (iframe) and direct link (Year 1 cloud hosting and standalone build included).",
           "Google Maps (Street View): attached to your hotel Business Profile with no hosting fee; moderation and arrow display follow Google policies.",
           "Booking.com (no iframe): 2:1 spherical panoramas under 8 MB for your photo gallery, plus wide stills and a direct link.",
           "Airbnb (no iframe): crisp rectilinear 2D photos exported from panoramas plus a direct tour link to message guests after booking.",
@@ -370,7 +370,7 @@ export const tours360HotelsDataEn: ServicePageData = {
       {
         question: "What is the difference between Google Maps (Street View) and a website tour?",
         answer:
-          "Google Maps links panoramas to your hotel profile in Search with no recurring hosting fee (moderation and transition arrows follow Google rules). A dedicated web tour opens on your site via <iframe> or direct link with room labels, a WhatsApp button, and multi-route info cards in Full Property.",
+          "Google Maps links panoramas to your hotel profile in Search with no recurring hosting fee (moderation and transition arrows follow Google rules). A dedicated web tour opens on your site via embed code (iframe) or direct link with room labels, a WhatsApp button, and multi-route info cards in Full Property.",
       },
       {
         question: "What happens to the website tour after the first year?",
@@ -395,7 +395,7 @@ export const tours360HotelsDataEn: ServicePageData = {
     ],
   },
   leadForm: {
-    heading: "Get a 360° Tour Quote for Your Hotel",
+    heading: "Request a 360° Hotel & Glamping Quote",
     subheading:
       "Share your room types, key zones, and city — we'll recommend a package and quiet shoot window.",
     defaultTask: "360° virtual tour for a hotel or glamping resort in Georgia",
@@ -404,11 +404,11 @@ export const tours360HotelsDataEn: ServicePageData = {
     formatOptions: {
       label: "Where you need the 360° tour",
       items: [
-        "Google Maps + Website + OTA",
+        "Google Maps + Site + Booking / Airbnb",
         "Google Maps (Street View)",
         "Interactive Website Tour",
       ],
-      defaultItem: "Google Maps + Website + OTA",
+      defaultItem: "Google Maps + Site + Booking / Airbnb",
     },
   },
   related: {
