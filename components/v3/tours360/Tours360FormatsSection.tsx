@@ -46,10 +46,10 @@ export function Tours360FormatsSection({
           <article
             key={item.id}
             data-testid="tours360-format-card"
-            className="v3-glass-surface v3-card-interactive flex flex-col gap-2.5 rounded-[22px] border border-[#111214]/10 p-4 md:gap-3.5 md:p-5"
+            className="v3-surface-tone flex flex-col gap-2.5 rounded-[var(--v3-radius-card)] p-4 md:gap-3.5 md:p-5"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--v3-accent-gold-soft)]/35 px-2.5 py-0.5 text-[11px] font-bold tracking-wider uppercase text-[var(--v3-accent-gold-text)]">
+              <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--v3-bg)] px-2.5 py-0.5 text-[11px] font-bold tracking-wider uppercase text-[var(--v3-text-muted)]">
                 {item.eyebrow}
               </span>
               <h3 className="text-base leading-snug font-bold tracking-tight text-[var(--v3-text)] md:text-xl">
@@ -58,7 +58,7 @@ export function Tours360FormatsSection({
             </div>
 
             {item.badge ? (
-              <span className="inline-flex w-fit items-center rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--v3-text-muted)]">
+              <span className="inline-flex w-fit items-center rounded-full bg-[var(--v3-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--v3-text-muted)]">
                 {item.badge}
               </span>
             ) : null}

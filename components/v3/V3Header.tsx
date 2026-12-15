@@ -41,7 +41,15 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
 
   const { theme, toggleTheme, lang, setLang } = useV3Theme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [tbilisiTime, setTbilisiTime] = useState<string>("");
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const menuToggleRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -173,30 +181,30 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
     const label = entry.label[lang];
     const description = entry.description[lang];
     const linkClass =
-      "v3-menu-card v3-focus-ring group flex items-center gap-3 rounded-2xl p-3 text-left sm:p-3.5";
+      "v3-focus-ring group flex min-h-16 items-center gap-3 rounded-[var(--v3-radius-inner)] p-3 text-left transition-colors duration-150 hover:bg-[var(--v3-surface-1)]";
 
     const cardInner = (
       <>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] text-[var(--v3-text)] transition-colors duration-200 group-hover:border-[var(--v3-surface-border-strong)]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[var(--v3-surface-1)] text-[var(--v3-text)] transition-colors duration-150 group-hover:bg-[var(--v3-surface-raised)]">
           <V3MenuIllustration iconId={entry.iconId} className="h-7 w-7" />
         </span>
 
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[14px] leading-snug font-semibold text-[var(--v3-text)] sm:text-[15px]">
+            <span className="text-[15px] leading-[1.3] font-semibold tracking-[-0.01em] text-[var(--v3-text)]">
               {label}
             </span>
             {entry.brandBadges?.map((badgeId) => (
               <V3BrandBadge key={badgeId} badgeId={badgeId} />
             ))}
           </span>
-          <span className="mt-0.5 block text-[12px] leading-[1.35] text-[var(--v3-text-muted)]">
+          <span className="mt-0.5 block text-[13px] leading-[1.4] text-[var(--v3-text-muted)]">
             {description}
           </span>
         </span>
 
         <ArrowUpRight
-          className="h-4 w-4 shrink-0 text-[var(--v3-text-muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--v3-accent-gold)]"
+          className="h-4 w-4 shrink-0 text-[var(--v3-text-muted)] transition-transform duration-[180ms] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--v3-text)]"
           aria-hidden="true"
         />
       </>
@@ -239,39 +247,43 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
 
   return (
     <>
-      <header className="v3-glass-surface fixed inset-x-0 top-0 z-50 h-[52px] md:h-[68px]">
-        <div className="mx-auto flex h-full w-full max-w-[1320px] items-center justify-between gap-2 px-6 lg:px-10">
+      <header
+        data-scrolled={isScrolled || isMenuOpen}
+        className="v3-header fixed inset-x-0 top-0 z-50 h-[52px] md:h-[68px]"
+      >
+        <div className="mx-auto flex h-full w-full max-w-[1320px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10">
           {/* Left: Brand + 28px gap + Tbilisi clock (desktop) */}
           <div className="flex min-w-0 items-center gap-7">
             <Link
               href="/v3-preview"
-              className="v3-focus-ring whitespace-nowrap rounded-full px-1 py-1 text-[15px] font-semibold tracking-[0.12em] text-[var(--v3-text)] transition-opacity hover:opacity-75"
+              className="v3-focus-ring inline-flex h-10 items-center whitespace-nowrap rounded-full px-1 text-[14px] font-semibold tracking-[0.08em] text-[var(--v3-text)] transition-opacity duration-150 hover:opacity-70 sm:text-[15px] sm:tracking-[0.1em]"
             >
               {V3_CONTACTS.brand}
             </Link>
 
-            <span className="hidden items-center gap-1.5 text-[13px] font-medium text-[var(--v3-text-muted)] tabular-nums md:inline-flex">
+            <span className="hidden items-center gap-1.5 text-[13px] font-medium tracking-[0.005em] text-[var(--v3-text-muted)] tabular-nums md:inline-flex">
               <span>{cityLabel}</span>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="opacity-60">·</span>
               <time dateTime={tbilisiTime || undefined}>
                 {tbilisiTime || "--:--"}
               </time>
             </span>
           </div>
 
-          {/* Right: Discuss (internal pages only) + Theme + RU|EN + Menu/Close */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          {/* Right: Discuss (internal pages only) + Theme (desktop) + RU|EN + Menu/Close */}
+          <div className="flex items-center gap-1.5 md:gap-2">
             {isInternalPage ? (
               <a
                 href="#contact-form"
                 onClick={handleDiscussClick}
-                className="v3-focus-ring v3-btn-tactile hidden h-9 items-center rounded-full bg-[var(--v3-pill-bg)] px-3.5 text-[13px] font-medium whitespace-nowrap text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)] sm:inline-flex"
+                className="v3-focus-ring v3-btn-tactile inline-flex h-10 items-center rounded-full bg-[var(--v3-header-cta-bg)] px-3 text-[13px] font-semibold tracking-[-0.005em] whitespace-nowrap text-[var(--v3-header-cta-text)] transition-colors duration-150 hover:bg-[var(--v3-header-cta-hover)] max-[359px]:hidden sm:px-4 sm:text-[14px]"
               >
-                {copy.headerDiscuss[lang]}
+                <span className="sm:hidden">{lang === "en" ? "Book" : "Заявка"}</span>
+                <span className="hidden sm:inline">{copy.headerDiscuss[lang]}</span>
               </a>
             ) : null}
 
-            {/* Tactile Theme Switcher */}
+            {/* Tactile Theme Switcher (desktop header; moved to dialog top-row on mobile) */}
             <button
               type="button"
               onClick={toggleTheme}
@@ -285,13 +297,13 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
                   ? copy.themeToDark[lang]
                   : copy.themeToLight[lang]
               }
-              className="v3-focus-ring v3-btn-tactile inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[var(--v3-pill-bg)] text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)] md:h-9 md:w-9"
+              className="v3-focus-ring v3-btn-tactile hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[var(--v3-surface-1)] text-[var(--v3-text)] hover:bg-[var(--v3-surface-2)] md:inline-flex"
             >
               {theme === "light" ? (
                 <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
               ) : (
                 <Sun
-                  className="h-4 w-4 shrink-0 text-[var(--v3-accent-gold)]"
+                  className="h-4 w-4 shrink-0 text-[var(--v3-text)]"
                   aria-hidden="true"
                 />
               )}
@@ -301,15 +313,15 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
             <div
               role="group"
               aria-label={lang === "ru" ? "Выбор языка" : "Language"}
-              className="inline-flex h-8 items-center rounded-full bg-[var(--v3-pill-bg)] p-0.5 md:h-9"
+              className="inline-flex h-10 items-center rounded-full bg-[var(--v3-surface-1)] p-1"
             >
               <button
                 type="button"
                 onClick={() => handleLangSwitch("ru")}
                 aria-pressed={lang === "ru"}
-                className={`v3-focus-ring v3-btn-tactile cursor-pointer rounded-full px-2 py-1 text-[11px] font-semibold tracking-[0.04em] md:px-2.5 md:text-[12px] ${
+                className={`v3-focus-ring v3-btn-tactile inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 text-[12px] font-semibold tracking-[0.04em] sm:min-w-10 sm:px-2.5 ${
                   lang === "ru"
-                    ? "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)]"
+                    ? "bg-[var(--v3-header-cta-bg)] text-[var(--v3-header-cta-text)]"
                     : "text-[var(--v3-text-muted)] hover:text-[var(--v3-text)]"
                 }`}
               >
@@ -319,9 +331,9 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
                 type="button"
                 onClick={() => handleLangSwitch("en")}
                 aria-pressed={lang === "en"}
-                className={`v3-focus-ring v3-btn-tactile cursor-pointer rounded-full px-2 py-1 text-[11px] font-semibold tracking-[0.04em] md:px-2.5 md:text-[12px] ${
+                className={`v3-focus-ring v3-btn-tactile inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 text-[12px] font-semibold tracking-[0.04em] sm:min-w-10 sm:px-2.5 ${
                   lang === "en"
-                    ? "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)]"
+                    ? "bg-[var(--v3-header-cta-bg)] text-[var(--v3-header-cta-text)]"
                     : "text-[var(--v3-text-muted)] hover:text-[var(--v3-text)]"
                 }`}
               >
@@ -339,17 +351,17 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
               aria-label={
                 isMenuOpen ? copy.menuClose[lang] : copy.menuOpen[lang]
               }
-              className="v3-focus-ring v3-btn-tactile inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[var(--v3-pill-bg)] px-3 text-[12px] font-semibold whitespace-nowrap text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)] md:h-9 md:px-4 md:text-[13px]"
+              className="v3-focus-ring v3-btn-tactile inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[var(--v3-surface-1)] px-0 text-[14px] font-medium whitespace-nowrap text-[var(--v3-text)] hover:bg-[var(--v3-surface-2)] md:w-auto md:px-4"
             >
               {isMenuOpen ? (
                 <>
-                  <span>{copy.menuClose[lang]}</span>
-                  <X className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="sr-only md:not-sr-only">{copy.menuClose[lang]}</span>
+                  <X className="h-5 w-5 shrink-0 md:h-4 md:w-4" aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  <Menu className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{copy.menuOpen[lang]}</span>
+                  <Menu className="h-5 w-5 shrink-0 md:h-4 md:w-4" aria-hidden="true" />
+                  <span className="sr-only md:not-sr-only">{copy.menuOpen[lang]}</span>
                 </>
               )}
             </button>
@@ -371,7 +383,7 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
           aria-hidden="true"
           onClick={closeMenu}
           style={{ backgroundColor: "var(--v3-scrim)" }}
-          className="absolute inset-0 backdrop-blur-sm"
+          className="absolute inset-0 backdrop-blur-[8px]"
         />
 
         <div
@@ -380,35 +392,72 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
           role="dialog"
           aria-modal="true"
           aria-label={copy.menuOpen[lang]}
-          className={`v3-glass-strong fixed top-[60px] right-3 left-3 mx-auto max-h-[calc(100dvh-72px)] max-w-[940px] overflow-y-auto rounded-[24px] p-4 transition-transform duration-200 sm:rounded-[28px] sm:p-5 md:top-[80px] md:right-6 md:left-6 md:max-h-[calc(100dvh-100px)] md:p-7 ${
-            isMenuOpen ? "translate-y-0 scale-100" : "-translate-y-2 scale-[0.985]"
+          className={`fixed inset-x-0 top-[52px] bottom-0 mx-auto overflow-y-auto overscroll-contain rounded-none bg-[var(--v3-bg)] px-5 pt-4 pb-[max(24px,env(safe-area-inset-bottom))] transition-transform duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:inset-x-6 md:top-[76px] md:bottom-auto md:max-h-[calc(100dvh-100px)] md:max-w-[940px] md:rounded-[var(--v3-radius-media)] md:bg-[var(--v3-surface-raised)] md:p-7 md:shadow-[var(--v3-shadow-raised)] ${
+            isMenuOpen ? "translate-y-0" : "-translate-y-1"
           }`}
         >
+          {/* Mobile top-row: Tbilisi clock + Theme switcher */}
+          <div className="mb-4 flex items-center justify-between md:hidden">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-medium tracking-[0.005em] text-[var(--v3-text-muted)] tabular-nums">
+              <span>{cityLabel}</span>
+              <span aria-hidden="true" className="opacity-60">·</span>
+              <time dateTime={tbilisiTime || undefined}>
+                {tbilisiTime || "--:--"}
+              </time>
+            </span>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              tabIndex={isMenuOpen ? 0 : -1}
+              aria-label={
+                theme === "light"
+                  ? copy.themeToDark[lang]
+                  : copy.themeToLight[lang]
+              }
+              title={
+                theme === "light"
+                  ? copy.themeToDark[lang]
+                  : copy.themeToLight[lang]
+              }
+              className="v3-focus-ring v3-btn-tactile inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[var(--v3-surface-1)] text-[var(--v3-text)] hover:bg-[var(--v3-surface-2)]"
+            >
+              {theme === "light" ? (
+                <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Sun
+                  className="h-4 w-4 shrink-0 text-[var(--v3-text)]"
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+          </div>
+
           <nav
             aria-label={lang === "ru" ? "Разделы сайта" : "Site sections"}
             className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-7"
           >
             <div>
-              <p className="mb-2.5 px-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--v3-text-muted)] uppercase">
+              <p className="mb-3 px-1 text-[12px] font-semibold tracking-[0.06em] text-[var(--v3-text-muted)] uppercase">
                 {V3_MENU_COLUMNS.production.heading[lang]}
               </p>
-              <ul className="space-y-2.5">
+              <ul className="space-y-1">
                 {V3_MENU_COLUMNS.production.items.map(renderMenuEntry)}
               </ul>
             </div>
 
             <div>
-              <p className="mb-2.5 px-1 text-[11px] font-semibold tracking-[0.14em] text-[var(--v3-text-muted)] uppercase">
+              <p className="mb-3 px-1 text-[12px] font-semibold tracking-[0.06em] text-[var(--v3-text-muted)] uppercase">
                 {V3_MENU_COLUMNS.digital.heading[lang]}
               </p>
-              <ul className="space-y-2.5">
+              <ul className="space-y-1">
                 {V3_MENU_COLUMNS.digital.items.map(renderMenuEntry)}
               </ul>
             </div>
           </nav>
 
           {/* Bottom bar */}
-          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-4 py-3.5 md:mt-6 md:flex-row md:items-center md:justify-between">
+          <div className="mt-6 flex flex-col gap-3 rounded-[var(--v3-radius-card)] bg-[var(--v3-surface-1)] p-4 md:mt-8 md:flex-row md:items-center md:justify-between md:px-5">
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={portfolioLink.href}
@@ -416,7 +465,7 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
                 rel={portfolioLink.isExternal ? "noopener noreferrer" : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 tabIndex={isMenuOpen ? 0 : -1}
-                className="v3-focus-ring v3-btn-tactile rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-glass)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-glass-hover)]"
+                className="v3-focus-ring v3-btn-tactile inline-flex min-h-11 items-center rounded-full bg-[var(--v3-surface-raised)] px-4 text-[14px] font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-surface-2)]"
               >
                 {copy.menuFooterPortfolio[lang]}
               </a>
@@ -426,20 +475,20 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
                 rel={aboutLink.isExternal ? "noopener noreferrer" : undefined}
                 onClick={() => setIsMenuOpen(false)}
                 tabIndex={isMenuOpen ? 0 : -1}
-                className="v3-focus-ring v3-btn-tactile rounded-full border border-[var(--v3-surface-border)] bg-[var(--v3-glass)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-glass-hover)]"
+                className="v3-focus-ring v3-btn-tactile inline-flex min-h-11 items-center rounded-full bg-[var(--v3-surface-raised)] px-4 text-[14px] font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-surface-2)]"
               >
                 {copy.menuFooterAbout[lang]}
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-semibold text-[var(--v3-text)]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] font-semibold text-[var(--v3-text)]">
               <a
                 href={V3_CONTACTS.phoneHref}
                 onClick={() => setIsMenuOpen(false)}
                 tabIndex={isMenuOpen ? 0 : -1}
-                className="v3-focus-ring inline-flex items-center gap-1.5 rounded-full px-1.5 py-1 whitespace-nowrap tabular-nums transition-opacity hover:opacity-75"
+                className="v3-focus-ring inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 whitespace-nowrap tabular-nums transition-opacity hover:opacity-75"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--v3-accent-gold)]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[var(--v3-text-muted)]" aria-hidden="true" />
                 <span>{V3_CONTACTS.phoneDisplay}</span>
               </a>
 
@@ -454,9 +503,9 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}
                 tabIndex={isMenuOpen ? 0 : -1}
-                className="v3-focus-ring inline-flex items-center gap-1.5 rounded-full px-1.5 py-1 whitespace-nowrap transition-opacity hover:opacity-75"
+                className="v3-focus-ring inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 whitespace-nowrap transition-opacity hover:opacity-75"
               >
-                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#25D366]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
 
@@ -466,20 +515,11 @@ export function V3Header({ showDiscussButton }: V3HeaderProps) {
                 rel="noopener noreferrer"
                 onClick={() => setIsMenuOpen(false)}
                 tabIndex={isMenuOpen ? 0 : -1}
-                className="v3-focus-ring inline-flex items-center gap-1.5 rounded-full px-1.5 py-1 whitespace-nowrap transition-opacity hover:opacity-75"
+                className="v3-focus-ring inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 whitespace-nowrap transition-opacity hover:opacity-75"
               >
-                <Send className="h-3.5 w-3.5 shrink-0 text-[#229ED9]" aria-hidden="true" />
+                <Send className="h-4 w-4 shrink-0 text-[#229ED9]" aria-hidden="true" />
                 <span>Telegram</span>
               </a>
-
-              {/* Live Tbilisi clock on mobile inside bottom menu strip */}
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--v3-text-muted)] tabular-nums md:hidden">
-                <span>{cityLabel}</span>
-                <span aria-hidden="true">·</span>
-                <time dateTime={tbilisiTime || undefined}>
-                  {tbilisiTime || "--:--"}
-                </time>
-              </span>
             </div>
           </div>
         </div>

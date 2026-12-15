@@ -119,7 +119,7 @@ export function AiStudioBenchmarks({
         </div>
       </div>
 
-      <div className="v3-glass-surface overflow-hidden rounded-[22px] border border-[var(--v3-surface-border)]">
+      <div className="v3-surface-tone overflow-hidden rounded-[var(--v3-radius-card)]">
         <ul className="divide-y divide-[var(--v3-surface-border)]">
           {copy.rows.map((row) => (
             <li
@@ -129,7 +129,7 @@ export function AiStudioBenchmarks({
               <span className="text-sm leading-snug font-medium text-[var(--v3-text)] md:text-base">
                 {row.title}
               </span>
-              <span className="shrink-0 text-lg font-bold tabular-nums tracking-tight text-[#D95D39] md:text-xl">
+              <span className="shrink-0 text-lg font-bold tabular-nums tracking-tight text-[var(--v3-accent-figure)] md:text-xl">
                 {currency === "GEL" ? row.gel : row.usd}
               </span>
             </li>
@@ -139,7 +139,7 @@ export function AiStudioBenchmarks({
 
       <p
         data-testid="ai-pilot-note"
-        className="rounded-2xl border border-[#D95D39]/25 bg-[#D95D39]/[0.06] px-4 py-3 text-sm leading-relaxed font-medium text-[var(--v3-text)] md:px-5"
+        className="v3-surface-raised rounded-[var(--v3-radius-card)] px-4 py-3 text-sm leading-relaxed font-medium text-[var(--v3-text)] md:px-5"
       >
         {copy.pilotLine}
       </p>

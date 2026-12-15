@@ -112,14 +112,14 @@ export function ServicePageTemplate({
             {data.process.heading}
           </h2>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:gap-3.5 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
             {data.process.steps.map((step) => (
               <div
                 key={step.num}
-                className="v3-glass-surface v3-card-interactive flex flex-col gap-1.5 rounded-[22px] p-3.5 md:gap-2 md:p-5"
+                className="v3-surface-tone flex flex-col gap-2 rounded-[var(--v3-radius-card)] p-5 md:p-6"
               >
                 <div className="flex items-baseline gap-2.5">
-                  <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--v3-accent-gold-soft)]/35 px-2 py-0.5 text-xs font-bold tabular-nums text-[var(--v3-accent-gold-text)]">
+                  <span className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--v3-bg)] px-2 py-0.5 text-[12px] font-bold tabular-nums text-[var(--v3-text-muted)]">
                     {step.num}
                   </span>
                   <h3 className="text-[15px] leading-snug font-bold tracking-tight md:text-base">
@@ -152,7 +152,7 @@ export function ServicePageTemplate({
                   {data.captureZones.items.map((item) => (
                     <article
                       key={item.venueType}
-                      className="flex flex-col gap-1.5 rounded-[18px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-4"
+                      className="v3-surface-tone flex flex-col gap-1.5 rounded-[var(--v3-radius-card)] p-5 md:p-6"
                     >
                       <h3 className="text-base font-bold tracking-tight text-[var(--v3-text)]">
                         {item.venueType}
@@ -174,35 +174,35 @@ export function ServicePageTemplate({
       content: (
         <section
           aria-labelledby="v3-references-heading"
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-6 md:gap-8"
         >
           <div>
             <h2
               id="v3-references-heading"
-              className="text-xl font-bold tracking-tight md:text-2xl"
+              className="text-[22px] leading-[1.2] font-bold tracking-[-0.016em] md:text-[24px]"
             >
               {data.underwater.heading}
             </h2>
-            <p className="mt-1.5 text-base leading-relaxed text-[var(--v3-text-muted)] md:text-[17px]">
+            <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55] text-[var(--v3-text-muted)] md:text-[17px]">
               {data.underwater.subheading}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-2 md:grid-cols-2 md:gap-3">
             {data.underwater.references.map((ref) => (
               <details
                 key={ref.id}
-                className="v3-glass-surface group rounded-[20px] px-5 py-4"
+                className="v3-surface-tone v3-accordion group rounded-[var(--v3-radius-card)]"
               >
-                <summary className="v3-focus-ring flex cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-[var(--v3-text)]">
+                <summary className="v3-focus-ring flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-[inherit] px-5 py-4 text-[16px] leading-[1.4] font-semibold text-[var(--v3-text)] transition-colors duration-150 hover:bg-[var(--v3-surface-2)]">
                   <span>{ref.title}</span>
                   <ChevronDown
-                    className="h-4 w-4 shrink-0 text-[var(--v3-text-muted)] transition-transform duration-200 group-open:rotate-180"
+                    className="h-5 w-5 shrink-0 text-[var(--v3-text-muted)] transition-transform duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
                     aria-hidden="true"
                   />
                 </summary>
 
-                <div className="mt-3 space-y-3 border-t border-[var(--v3-surface-border)] pt-3 text-base leading-relaxed text-[var(--v3-text-muted)]">
+                <div className="space-y-3 px-5 pb-5 pt-0 text-base leading-relaxed text-[var(--v3-text-muted)]">
                   <p>{ref.summary}</p>
                   {ref.bullets ? (
                     <ul className="space-y-2">
@@ -218,7 +218,7 @@ export function ServicePageTemplate({
                     >
                       {ref.tags.map((tag) => (
                         <li key={tag}>
-                          <span className="inline-flex w-full items-center rounded-xl border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-3.5 py-2 text-sm font-semibold text-[var(--v3-text)]">
+                          <span className="inline-flex min-h-11 w-full items-center rounded-xl bg-[var(--v3-bg)] px-3.5 py-2 text-sm font-semibold text-[var(--v3-text)]">
                             {tag}
                           </span>
                         </li>
@@ -246,7 +246,7 @@ export function ServicePageTemplate({
                           ? localizeInternalHref(resolved.href, locale)
                           : resolved.href;
                         const cls =
-                          "v3-btn-tactile v3-focus-ring inline-flex items-center justify-between gap-2 rounded-xl bg-[var(--v3-pill-bg)] px-3 py-2 text-xs font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]";
+                          "v3-btn-tactile v3-focus-ring inline-flex min-h-12 items-center justify-between gap-2 rounded-xl bg-[var(--v3-pill-bg)] px-4 py-2 text-[14px] font-semibold text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]";
                         return (
                           <li key={item.label}>
                             {resolved.isExternal ? (
@@ -289,29 +289,29 @@ export function ServicePageTemplate({
       content: (
         <section
           aria-labelledby="v3-faq-heading"
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-6 md:gap-8"
         >
           <h2
             id="v3-faq-heading"
-            className="text-xl font-bold tracking-tight md:text-2xl"
+            className="text-[22px] leading-[1.2] font-bold tracking-[-0.016em] md:text-[24px]"
           >
             {data.underwater.faqHeading}
           </h2>
 
-          <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-2 md:gap-3 lg:grid-cols-2">
             {data.underwater.faq.map((item) => (
               <details
                 key={item.question}
-                className="v3-glass-surface group rounded-[20px] px-5 py-4"
+                className="v3-surface-tone v3-accordion group rounded-[var(--v3-radius-card)]"
               >
-                <summary className="v3-focus-ring flex cursor-pointer list-none items-center justify-between gap-3 text-base font-bold text-[var(--v3-text)]">
+                <summary className="v3-focus-ring flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-[inherit] px-5 py-4 text-[16px] leading-[1.4] font-semibold text-[var(--v3-text)] transition-colors duration-150 hover:bg-[var(--v3-surface-2)]">
                   <span>{item.question}</span>
                   <ChevronDown
-                    className="h-4 w-4 shrink-0 text-[var(--v3-text-muted)] transition-transform duration-200 group-open:rotate-180"
+                    className="h-5 w-5 shrink-0 text-[var(--v3-text-muted)] transition-transform duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="mt-3 border-t border-[var(--v3-surface-border)] pt-3 text-base leading-relaxed text-[var(--v3-text-muted)]">
+                <p className="px-5 pb-5 pt-0 text-base leading-relaxed text-[var(--v3-text-muted)]">
                   {item.answer}
                 </p>
               </details>
@@ -331,13 +331,13 @@ export function ServicePageTemplate({
           ? "aerial"
           : undefined
       }
-      className="pt-[52px] pb-20 text-base leading-relaxed md:pt-[68px] md:pb-20 md:text-[17px]"
+      className="pt-[52px] pb-24 text-base leading-relaxed md:pt-[68px] md:pb-32 md:text-[17px]"
     >
       {/* 1. Compact Intro Hero */}
-      <section className="mx-auto w-full max-w-[1320px] px-6 pt-4 pb-5 lg:px-10 md:pt-4 md:pb-5">
+      <section className="mx-auto w-full max-w-[1320px] px-5 pt-4 pb-10 sm:px-6 md:pt-6 md:pb-14 lg:px-10">
         <nav
           aria-label={ui.breadcrumbsAria}
-          className="mb-2.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--v3-text-muted)]"
+          className="mb-5 flex flex-wrap items-center gap-2 text-[13px] font-semibold tracking-[0.005em] text-[var(--v3-text-muted)]"
         >
           {data.breadcrumbs.map((crumb, idx) => (
             <React.Fragment key={crumb.label}>
@@ -345,7 +345,7 @@ export function ServicePageTemplate({
               {crumb.href ? (
                 <Link
                   href={crumb.href}
-                  className="v3-focus-ring rounded-full px-1 py-0.5 transition-colors hover:text-[var(--v3-text)]"
+                  className="v3-focus-ring inline-flex min-h-8 items-center rounded-full px-1 py-0.5 transition-colors hover:text-[var(--v3-text)]"
                 >
                   {crumb.label}
                 </Link>
@@ -356,22 +356,22 @@ export function ServicePageTemplate({
           ))}
         </nav>
 
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-          <div className="flex flex-col items-start gap-3.5 lg:col-span-6">
-            <h1 className="text-[32px] leading-[1.08] font-bold tracking-[-0.025em] sm:text-[42px] lg:text-[48px]">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="flex flex-col items-start gap-5 lg:col-span-6">
+            <h1 className="text-[34px] leading-[1.1] font-bold tracking-[-0.022em] sm:text-[44px] sm:leading-[1.07] lg:text-[52px] lg:leading-[1.05] lg:tracking-[-0.03em]">
               {data.hero.title}
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-[var(--v3-text-muted)] md:text-[18px]">
+            <p className="max-w-[34rem] text-[17px] leading-[1.55] text-[var(--v3-text-muted)] md:text-[19px] md:leading-[1.5]">
               {data.hero.subtitle}
             </p>
             {data.hero.primaryCtaLabel || data.hero.anchorCtaLabel ? (
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex w-full flex-col items-stretch gap-3 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                 {data.hero.primaryCtaLabel ? (
                   <a
                     href={buildWhatsAppHref(data.hero.primaryWhatsappTask, locale)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="v3-btn-tactile v3-focus-ring inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--v3-btn-primary-bg)] px-6 py-2.5 text-sm font-semibold text-[var(--v3-btn-primary-text)] hover:opacity-90 md:text-base"
+                    className="v3-btn-tactile v3-focus-ring inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[var(--v3-cta-bg)] px-7 py-2.5 text-sm font-semibold text-[var(--v3-cta-text)] hover:bg-[var(--v3-cta-bg-hover)] sm:w-auto md:min-h-[48px] md:text-base"
                   >
                     <MessageCircle
                       className="h-4 w-4 shrink-0"
@@ -385,10 +385,10 @@ export function ServicePageTemplate({
                   <a
                     href="#tariffs"
                     data-testid="aerial-hero-tariffs-cta"
-                    className={`v3-btn-tactile v3-focus-ring inline-flex min-h-[48px] items-center rounded-full px-6 py-3 text-sm font-semibold md:text-base ${
+                    className={`v3-btn-tactile v3-focus-ring inline-flex min-h-[52px] w-full items-center justify-center rounded-full px-7 py-3 text-sm font-semibold sm:w-auto md:min-h-[48px] md:text-base ${
                       data.hero.primaryCtaLabel
-                        ? "border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]"
-                        : "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)] shadow-sm hover:opacity-90"
+                        ? "bg-[var(--v3-surface-1)] text-[var(--v3-text)] hover:bg-[var(--v3-surface-2)]"
+                        : "bg-[var(--v3-cta-bg)] text-[var(--v3-cta-text)] hover:bg-[var(--v3-cta-bg-hover)]"
                     }`}
                   >
                     {data.hero.anchorCtaLabel}
@@ -400,13 +400,13 @@ export function ServicePageTemplate({
 
           <div className="lg:col-span-6">
             {heroVisualSlot ? (
-              <div className="aspect-[16/9] overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)]">
+              <div className="aspect-[16/9] overflow-hidden rounded-[var(--v3-radius-media)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)]">
                 {heroVisualSlot}
               </div>
             ) : data.heroSlides && data.heroSlides.length > 0 ? (
               <AerialHeroCarousel slides={data.heroSlides} locale={locale} />
             ) : (
-              <div className="aspect-[16/9] overflow-hidden rounded-[24px] border border-[var(--v3-surface-border)] shadow-[var(--v3-glass-shadow)]">
+              <div className="aspect-[16/9] overflow-hidden rounded-[var(--v3-radius-media)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)]">
                 <img
                   src={data.hero.image}
                   alt={data.hero.imageAlt}
@@ -436,7 +436,7 @@ export function ServicePageTemplate({
                     ·
                   </span>
                 ) : null}
-                <span className="text-xs font-semibold tracking-wide sm:text-sm">
+                <span className="text-[13px] font-semibold tracking-[0.01em] sm:text-sm">
                   {fact.label}
                 </span>
               </React.Fragment>
@@ -446,8 +446,8 @@ export function ServicePageTemplate({
       ) : null}
 
       <div
-        className={`mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-6 md:gap-10 lg:px-10 ${
-          data.facts.length > 0 ? "pt-7 md:pt-8" : "pt-2 md:pt-2"
+        className={`mx-auto flex w-full max-w-[1320px] flex-col gap-14 px-5 sm:px-6 md:gap-[72px] lg:gap-24 lg:px-10 ${
+          data.facts.length > 0 ? "pt-12 md:pt-16" : "pt-4 md:pt-6"
         }`}
       >
         {/* 3. Priority Tariffs & Add-ons — IMMEDIATELY after Hero + Fact Strip */}
@@ -455,54 +455,58 @@ export function ServicePageTemplate({
           <section
             id="tariffs"
             aria-labelledby="v3-tariffs-heading"
-          className="flex scroll-mt-20 flex-col gap-3"
-        >
+            className="flex scroll-mt-20 flex-col gap-6 md:gap-8"
+          >
           <div className="flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6">
             <h2
               id="v3-tariffs-heading"
-              className="shrink-0 text-2xl leading-tight font-bold tracking-tight md:text-[28px]"
+              className="shrink-0 text-[26px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[32px] md:tracking-[-0.024em]"
             >
               {data.tariffs.heading}
             </h2>
-            <p className="text-sm leading-snug text-[var(--v3-text-muted)] md:text-[15px]">
+            <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55] text-[var(--v3-text-muted)] md:text-[17px] lg:mt-0">
               {data.tariffs.subheading}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-3 md:gap-5">
             {data.tariffs.plans.map((plan) => (
               <article
                 key={plan.id}
-                className={`v3-card-interactive flex h-full flex-col justify-between gap-3 rounded-[22px] p-4 md:gap-3.5 md:p-5 ${
-                  plan.featured ? "v3-featured-card" : "v3-glass-surface"
+                className={`flex h-full flex-col justify-between gap-5 rounded-[var(--v3-radius-card)] p-5 md:p-7 ${
+                  plan.featured ? "v3-surface-raised" : "v3-surface-tone"
                 }`}
               >
                 <div className="flex flex-col gap-1.5">
                   <div className="flex items-baseline justify-between gap-2">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-bold tracking-tight md:text-[19px]">
+                      <h3 className="text-[18px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px]">
                         {plan.title}
                       </h3>
                       {plan.badge ? (
-                        <span className="inline-flex items-center rounded-full border border-[var(--v3-surface-border-strong)] bg-[var(--v3-accent-gold-soft)]/35 px-2 py-0.5 text-[11px] font-semibold text-[var(--v3-accent-gold-text)]">
+                        <span className="inline-flex items-center rounded-full bg-[var(--v3-text)] px-2.5 py-1 text-[11px] font-semibold tracking-[0.02em] text-[var(--v3-bg)]">
                           {plan.badge}
                         </span>
                       ) : null}
                     </div>
-                    <p className="shrink-0 whitespace-nowrap text-[22px] leading-none font-bold tracking-tight tabular-nums sm:text-[26px]">
+                    <p
+                      className={`shrink-0 whitespace-nowrap text-[24px] leading-none font-bold tracking-[-0.02em] tabular-nums sm:text-[28px] ${
+                        plan.featured ? "text-[var(--v3-accent-figure)]" : ""
+                      }`}
+                    >
                       {plan.price}
                     </p>
                   </div>
                   {plan.features && plan.features.length > 0 ? (
                     <>
-                      <p className="mt-1 text-sm leading-snug font-medium text-[var(--v3-text-muted)]">
+                      <p className="mt-1 text-[15px] leading-[1.55] font-medium text-[var(--v3-text-muted)]">
                         {plan.description}
                       </p>
-                      <ul className="mt-2 space-y-1.5 text-sm leading-snug text-[var(--v3-text)]/85">
+                      <ul className="mt-3 space-y-2 text-[15px] leading-[1.5] text-[var(--v3-text)]/85">
                         {plan.features.map((feature) => (
                           <li key={feature} className="flex items-start gap-2">
                             <span
-                              className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--v3-accent-gold-text)]"
+                              className="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-[var(--v3-text)]/35"
                               aria-hidden="true"
                             />
                             <span>{feature}</span>
@@ -511,7 +515,7 @@ export function ServicePageTemplate({
                       </ul>
                     </>
                   ) : (
-                    <p className="mt-1 text-[15px] leading-[1.48] text-[var(--v3-text-muted)]">
+                    <p className="mt-1 text-[15px] leading-[1.55] text-[var(--v3-text-muted)]">
                       {plan.description}
                     </p>
                   )}
@@ -522,10 +526,10 @@ export function ServicePageTemplate({
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`aerial-tariff-cta-${plan.id}`}
-                  className={`v3-btn-tactile v3-focus-ring mt-auto inline-flex min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-sm font-semibold hover:opacity-90 md:text-[15px] ${
+                  className={`v3-btn-tactile v3-focus-ring mt-auto inline-flex min-h-12 items-center justify-center rounded-full px-5 py-2.5 text-[15px] font-semibold ${
                     plan.featured
-                      ? "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)]"
-                      : "border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] text-[var(--v3-text)] hover:bg-[var(--v3-pill-hover)]"
+                      ? "bg-[var(--v3-cta-bg)] text-[var(--v3-cta-text)] hover:bg-[var(--v3-cta-bg-hover)]"
+                      : "bg-[var(--v3-btn-primary-bg)] text-[var(--v3-btn-primary-text)] hover:bg-[var(--v3-btn-primary-hover)]"
                   }`}
                 >
                   {plan.ctaLabel}
@@ -537,7 +541,7 @@ export function ServicePageTemplate({
           {data.tariffs.baseIncludedLine ? (
             <p
               data-testid="tariffs-base-included"
-              className="text-center text-xs leading-relaxed text-[var(--v3-text-muted)] md:text-sm"
+              className="mt-1 text-center text-[14px] leading-[1.55] text-[var(--v3-text-muted)] md:text-[15px]"
             >
               {data.tariffs.baseIncludedLine}
             </p>
@@ -545,7 +549,7 @@ export function ServicePageTemplate({
 
           <p
             data-testid="aerial-tariffs-addons"
-            className="text-center text-sm font-medium text-[var(--v3-text-muted)] tabular-nums md:text-[15px]"
+            className="mt-1 text-center text-[14px] leading-[1.55] font-medium text-[var(--v3-text-muted)] tabular-nums md:text-[15px]"
           >
             {data.tariffs.addonsLine}
           </p>
@@ -558,63 +562,63 @@ export function ServicePageTemplate({
           <section
             data-testid="service-proof-stats"
             aria-label={ui.proofStatsAria}
-            className="grid grid-cols-1 gap-2.5 md:grid-cols-3 md:gap-4"
+            className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5"
           >
             {data.proofStats.map((stat) => {
               const { badge, rest } = splitProofMetric(stat.metric);
               return (
                 <article
                   key={stat.category}
-                  className="flex items-start gap-3 rounded-[18px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-3.5 md:flex-col md:gap-2 md:rounded-[20px] md:p-5"
+                  className="v3-surface-tone flex items-start gap-3 rounded-[var(--v3-radius-card)] p-5 md:flex-col md:gap-2 md:p-7"
                 >
                   {badge ? (
                     <>
-                      <div className="min-w-[66px] shrink-0 rounded-xl border border-[var(--v3-surface-border)] bg-[var(--v3-pill-bg)] px-2.5 py-2 text-center text-lg leading-none font-bold tabular-nums text-[var(--v3-text)] md:hidden">
+                      <div className="min-w-[66px] shrink-0 rounded-xl bg-[var(--v3-bg)] px-2.5 py-2 text-center text-[20px] leading-none font-bold tracking-[-0.02em] tabular-nums text-[var(--v3-accent-figure)] md:hidden">
                         {badge}
                       </div>
                       <div className="flex min-w-0 flex-1 flex-col gap-1 md:hidden">
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
+                          <span className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[var(--v3-text-muted)]">
                             {stat.category}
                           </span>
-                          <span className="shrink-0 text-right text-[11px] italic text-[var(--v3-text-muted)]/85">
+                          <span className="shrink-0 text-right text-[12px] not-italic text-[var(--v3-text-muted)]">
                             {stat.source}
                           </span>
                         </div>
                         <p className="text-[15px] leading-snug font-bold tracking-tight text-[var(--v3-text)]">
                           {rest}
                         </p>
-                        <p className="text-[13px] leading-snug text-[var(--v3-text-muted)]">
+                        <p className="text-[14px] leading-[1.5] text-[var(--v3-text-muted)]">
                           {stat.description}
                         </p>
                       </div>
                       <div className="hidden md:flex md:h-full md:flex-col md:gap-2">
-                        <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
+                        <span className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[var(--v3-text-muted)]">
                           {stat.category}
                         </span>
-                        <p className="text-xl leading-snug font-bold tracking-tight tabular-nums text-[var(--v3-text)] md:text-[22px]">
+                        <p className="text-[24px] leading-[1.15] font-bold tracking-[-0.022em] tabular-nums text-[var(--v3-accent-figure)] md:text-[28px]">
                           {stat.metric}
                         </p>
                         <p className="text-sm leading-relaxed text-[var(--v3-text-muted)]">
                           {stat.description}
                         </p>
-                        <p className="mt-auto pt-1 text-xs italic text-[var(--v3-text-muted)]/85">
+                        <p className="mt-auto pt-1 text-[12px] not-italic text-[var(--v3-text-muted)]">
                           {stat.source}
                         </p>
                       </div>
                     </>
                   ) : (
                     <div className="flex h-full flex-col gap-2">
-                      <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
+                      <span className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[var(--v3-text-muted)]">
                         {stat.category}
                       </span>
-                      <p className="text-xl leading-snug font-bold tracking-tight tabular-nums text-[var(--v3-text)] md:text-[22px]">
+                      <p className="text-[24px] leading-[1.15] font-bold tracking-[-0.022em] tabular-nums text-[var(--v3-accent-figure)] md:text-[28px]">
                         {stat.metric}
                       </p>
                       <p className="text-sm leading-relaxed text-[var(--v3-text-muted)]">
                         {stat.description}
                       </p>
-                      <p className="mt-auto pt-1 text-xs italic text-[var(--v3-text-muted)]/85">
+                      <p className="mt-auto pt-1 text-[12px] not-italic text-[var(--v3-text-muted)]">
                         {stat.source}
                       </p>
                     </div>
@@ -629,23 +633,23 @@ export function ServicePageTemplate({
         {scenariosSlot ?? (
           <section
             aria-labelledby="v3-scenarios-heading"
-          className="flex flex-col gap-4"
-        >
+            className="flex flex-col gap-6 md:gap-8"
+          >
           <div className="w-full">
             <h2
               id="v3-scenarios-heading"
-              className="w-full text-2xl leading-tight font-bold tracking-[-0.02em] md:text-[26px] xl:text-[28px]"
+              className="w-full text-[26px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[32px] md:tracking-[-0.024em]"
             >
               {data.scenarios.heading}
             </h2>
             {data.scenarios.subheading ? (
-              <p className="mt-1.5 text-base leading-relaxed text-[var(--v3-text-muted)] md:text-[17px]">
+              <p className="mt-2 max-w-[62ch] text-[15px] leading-[1.55] text-[var(--v3-text-muted)] md:text-[17px]">
                 {data.scenarios.subheading}
               </p>
             ) : null}
           </div>
 
-          <div className={`grid gap-4 ${scenarioGridClass}`}>
+          <div className={`grid gap-3 md:gap-5 ${scenarioGridClass}`}>
             {data.scenarios.items.map((card) => {
               if (card.beforeImage) {
                 return (
@@ -671,14 +675,14 @@ export function ServicePageTemplate({
               const inner = (
                 <>
                   <div>
-                    <div className="aspect-[16/10] overflow-hidden rounded-[14px] bg-[var(--v3-pill-bg)]">
+                    <div className="aspect-[16/10] overflow-hidden rounded-[var(--v3-radius-inner)] bg-[var(--v3-pill-bg)]">
                       <img
                         src={card.image}
                         alt={card.imageAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                       />
                     </div>
-                    <h3 className="mt-3.5 text-lg font-bold tracking-tight">
+                    <h3 className="mt-4 text-[18px] leading-[1.3] font-semibold tracking-[-0.012em]">
                       {card.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--v3-text-muted)] md:text-base">
@@ -690,14 +694,18 @@ export function ServicePageTemplate({
                       </p>
                     ) : null}
                   </div>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[var(--v3-accent-gold-text)]">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--v3-text)]">
                     <span>{card.actionLabel}</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
                   </span>
                 </>
               );
 
               const cardClass =
-                "v3-glass-surface v3-card-interactive v3-focus-ring group flex flex-col justify-between rounded-[22px] p-3.5";
+                "v3-surface-tone v3-card-interactive v3-focus-ring group flex flex-col justify-between rounded-[var(--v3-radius-card)] p-4 md:p-5";
 
               return resolved.isExternal ? (
                 <a
@@ -727,12 +735,12 @@ export function ServicePageTemplate({
                 ? "v3-answer-capsules-heading"
                 : undefined
             }
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-6 md:gap-8"
           >
             {data.answerCapsulesTitle ? (
               <h2
                 id="v3-answer-capsules-heading"
-                className="text-2xl leading-tight font-bold tracking-tight md:text-[26px]"
+                className="text-[26px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[32px] md:tracking-[-0.024em]"
               >
                 {data.answerCapsulesTitle}
               </h2>
@@ -742,7 +750,7 @@ export function ServicePageTemplate({
               {data.answerCapsules.map((item) => (
                 <article
                   key={item.question}
-                  className="flex flex-col gap-2 rounded-[20px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-5"
+                  className="v3-surface-tone flex flex-col gap-2 rounded-[var(--v3-radius-card)] p-5 md:p-6"
                 >
                   <h3 className="text-base font-bold tracking-tight text-[var(--v3-text)] md:text-[17px]">
                     {item.question}
@@ -765,7 +773,7 @@ export function ServicePageTemplate({
         <section
           id="lead-form"
           aria-label={ui.leadSectionAria}
-          className="grid scroll-mt-24 grid-cols-1 items-stretch gap-5 lg:grid-cols-12"
+          className="grid scroll-mt-24 grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8"
         >
           <div className="flex lg:col-span-7 [&>*]:w-full">
             <ServiceLeadForm
@@ -789,22 +797,22 @@ export function ServicePageTemplate({
         </section>
 
         {/* 7. Concise Footer */}
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--v3-surface-border)] pt-5 text-xs text-[var(--v3-text-muted)]">
+        <footer className="grid grid-cols-1 gap-y-4 border-t border-[color-mix(in_srgb,var(--v3-text)_8%,transparent)] pt-10 pb-[max(48px,env(safe-area-inset-bottom))] text-[14px] leading-[1.45] text-[var(--v3-text-muted)] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-x-8 md:pt-12 md:pb-16">
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/v3-preview"
-              className="v3-focus-ring font-semibold text-[var(--v3-text)] hover:opacity-75"
+              className="v3-focus-ring inline-flex min-h-11 items-center text-[15px] font-semibold tracking-[0.1em] text-[var(--v3-text)] transition-opacity duration-150 hover:opacity-70"
             >
               BREUS MEDIA
             </Link>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" className="opacity-60">·</span>
             <span>{ui.footerLocation}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 font-medium">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-0">
             <a
               href={V3_CONTACTS.phoneHref}
-              className="v3-focus-ring tabular-nums transition-colors hover:text-[var(--v3-text)]"
+              className="v3-focus-ring inline-flex min-h-11 items-center text-[15px] font-semibold tabular-nums text-[var(--v3-text)] decoration-1 underline-offset-4 transition-colors duration-150 hover:underline"
             >
               {V3_CONTACTS.phoneDisplay}
             </a>
@@ -812,7 +820,7 @@ export function ServicePageTemplate({
               href={buildWhatsAppHref(data.leadForm.defaultTask, locale)}
               target="_blank"
               rel="noopener noreferrer"
-              className="v3-focus-ring transition-colors hover:text-[var(--v3-text)]"
+              className="v3-focus-ring inline-flex min-h-11 items-center text-[14px] font-medium text-[var(--v3-text-muted)] decoration-1 underline-offset-4 transition-colors duration-150 hover:text-[var(--v3-text)] hover:underline"
             >
               WhatsApp
             </a>
@@ -820,7 +828,7 @@ export function ServicePageTemplate({
               href={V3_CONTACTS.telegramHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="v3-focus-ring transition-colors hover:text-[var(--v3-text)]"
+              className="v3-focus-ring inline-flex min-h-11 items-center text-[14px] font-medium text-[var(--v3-text-muted)] decoration-1 underline-offset-4 transition-colors duration-150 hover:text-[var(--v3-text)] hover:underline"
             >
               Telegram
             </a>
