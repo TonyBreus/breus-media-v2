@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     url: "/v3/en/tours-360",
     images: [
       {
-        url: "/media/tours-360/demo-interior-1-poster.webp",
+        url: "/media/tours-360/demo-lounge-poster.webp",
         width: 1280,
         height: 720,
         alt: tours360DataEn.hero.imageAlt,
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: tours360DataEn.meta.title,
     description: tours360DataEn.meta.description,
-    images: ["/media/tours-360/demo-interior-1-poster.webp"],
+    images: ["/media/tours-360/demo-lounge-poster.webp"],
   },
   robots: {
     index: false,
@@ -60,10 +60,25 @@ export default function V3Tours360EnPage() {
         locale="en"
         heroVisualSlot={
           <HeroPanorama360
-            src="/media/tours-360/demo-interior-1.webp"
-            posterSrc="/media/tours-360/demo-interior-1-poster.webp"
             alt={tours360DataEn.hero.imageAlt}
             hintText="360° Demo · Drag to explore"
+            switcherAriaLabel="Switch 360° scenes"
+            scenes={[
+              {
+                id: "lounge",
+                label: "Lounge",
+                panoramaSrc: "/media/tours-360/demo-lounge.webp",
+                posterSrc: "/media/tours-360/demo-lounge-poster.webp",
+                initialYaw: 0,
+              },
+              {
+                id: "hotel",
+                label: "Hotel Suite",
+                panoramaSrc: "/media/tours-360/demo-hotel.webp",
+                posterSrc: "/media/tours-360/demo-hotel-poster.webp",
+                initialYaw: 75,
+              },
+            ]}
           />
         }
         afterTariffsSlot={

@@ -31,6 +31,7 @@ export interface ServiceTariffPlan {
   badge?: string;
   price: string;
   description: string;
+  features?: string[];
   featured?: boolean;
   whatsappTask: string;
   ctaLabel: string;
@@ -107,6 +108,7 @@ export interface ServicePageData {
     heading: string;
     subheading: string;
     plans: ServiceTariffPlan[];
+    baseIncludedLine?: string;
     addonsLine: string;
   };
   process: {

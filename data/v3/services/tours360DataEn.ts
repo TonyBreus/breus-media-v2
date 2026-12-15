@@ -53,11 +53,11 @@ export const tours360DataEn: ServicePageData = {
   hero: {
     title: "Interactive 360° Tours for Business in Georgia",
     subtitle:
-      "We capture your space in one visit — before opening, during quiet hours, or zone by zone without closing for the day. We publish to Google Maps and build an interactive web tour for your site and messengers.",
+      "One visit, two deliverables: Google Maps Street View and an interactive web tour for your site and WhatsApp.",
     primaryCtaLabel: "",
     primaryWhatsappTask: "Interactive 360° virtual tour for business in Georgia",
     anchorCtaLabel: "",
-    image: "/media/tours-360/demo-interior-1-poster.webp",
+    image: "/media/tours-360/demo-lounge-poster.webp",
     imageAlt: "Interactive 360° interior tour demo by Breus Media",
   },
   facts: [],
@@ -70,8 +70,12 @@ export const tours360DataEn: ServicePageData = {
         id: "start",
         title: "Start",
         price: "from 200 ₾",
-        description:
-          "Up to 6 points (apartment, cafe, studio). Choose Google Maps with transition checks or a website web tour (WhatsApp button, Year 1 cloud, archive, standalone build, 1 revision round). Ready in 24–48 hours.",
+        description: "Up to 6 points · apartment, cafe, studio",
+        features: [
+          "1 channel: Google Maps or web tour",
+          "All transition arrows verified",
+          "Ready in 24–48 hours",
+        ],
         whatsappTask: "Start 360° Tour package (from 200 ₾)",
         ctaLabel: "Choose Start →",
       },
@@ -80,8 +84,12 @@ export const tours360DataEn: ServicePageData = {
         title: "Standard",
         badge: "Best value",
         price: "from 400 ₾",
-        description:
-          "Up to 15 points (restaurant, clinic, showroom, villa). Both channels in one shoot: Google Maps + website web tour (embed code, link for MyHome.ge, SS.ge & WhatsApp, WhatsApp button, Year 1 cloud, archive, standalone build, 1 revision round). Ready in 48–72 hours.",
+        description: "Up to 15 points · restaurant, clinic, showroom, villa",
+        features: [
+          "Both channels in 1 shoot: Google Maps + web tour",
+          "Website embed + link for MyHome.ge & SS.ge",
+          "Ready in 48–72 hours",
+        ],
         featured: true,
         whatsappTask: "Standard 360° Tour package (from 400 ₾)",
         ctaLabel: "Choose Standard →",
@@ -90,12 +98,18 @@ export const tours360DataEn: ServicePageData = {
         id: "full-object",
         title: "Full Property",
         price: "from 700 ₾",
-        description:
-          "Up to 25 points (hotel, resort, multi-floor venue; 25+ quoted individually). Multiple routes, info cards & WhatsApp button, Google Maps + web tour + print QR code, Year 1 cloud, archive, standalone build & 1 revision round. Ready in 3–5 days.",
+        description: "Up to 25 points · hotel, resort, multi-floor (25+ custom)",
+        features: [
+          "Google Maps + web tour + print QR code",
+          "Multiple routes & interactive info cards",
+          "Ready in 3–5 days",
+        ],
         whatsappTask: "Full Property 360° Tour package (from 700 ₾)",
         ctaLabel: "Choose Full Property →",
       },
     ],
+    baseIncludedLine:
+      "Every web tour includes: in-tour WhatsApp button, Year 1 cloud hosting, panorama archive, standalone build, and 1 revision round.",
     addonsLine:
       "Extra point +25 ₾ · Multilingual RU/EN/KA labels +100 ₾ · Refresh up to 3 points from 150 ₾ · 360° aerial panorama from 80 ₾",
   },

@@ -1,13 +1,23 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+
+export interface HeroPanorama360Scene {
+  id: string;
+  label: string;
+  panoramaSrc: string;
+  posterSrc: string;
+  initialYaw?: number;
+}
 
 export interface HeroPanorama360Props {
-  src: string;
-  posterSrc: string;
+  scenes?: HeroPanorama360Scene[];
+  src?: string;
+  posterSrc?: string;
   alt: string;
   initialYawDeg?: number;
   hintText?: string;
+  switcherAriaLabel?: string;
 }
 
 const VERTEX_SHADER_SRC = `
@@ -85,20 +95,51 @@ function clampPitch(value: number): number {
 }
 
 export function HeroPanorama360({
+  scenes,
   src,
   posterSrc,
   alt,
   initialYawDeg = 0,
   hintText = "Демо 360° · Покрутите",
+  switcherAriaLabel = "Switch 360° scenes",
 }: HeroPanorama360Props) {
+  const resolvedScenes = useMemo<HeroPanorama360Scene[]>(() => {
+    if (scenes && scenes.length > 0) return scenes;
+    if (src && posterSrc) {
+      return [
+        {
+          id: "default",
+          label: "360°",
+          panoramaSrc: src,
+          posterSrc,
+          initialYaw: initialYawDeg,
+        },
+      ];
+    }
+    return [];
+  }, [scenes, src, posterSrc, initialYawDeg]);
+
+  const [activeSceneId, setActiveSceneId] = useState<string>(
+    () => resolvedScenes[0]?.id ?? ""
+  );
+
+  const activeScene =
+    resolvedScenes.find((scene) => scene.id === activeSceneId) ??
+    resolvedScenes[0];
+
+  const scenesKey = resolvedScenes.map((s) => s.panoramaSrc).join("|");
+  const resolvedScenesRef = useRef(resolvedScenes);
+  resolvedScenesRef.current = resolvedScenes;
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isReady, setIsReady] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
-  const initialYawRad = (initialYawDeg * Math.PI) / 180;
-  const yawRef = useRef(initialYawRad);
-  const targetYawRef = useRef(initialYawRad);
+  const firstYawRad =
+    ((activeScene?.initialYaw ?? initialYawDeg) * Math.PI) / 180;
+  const yawRef = useRef(firstYawRad);
+  const targetYawRef = useRef(firstYawRad);
   const pitchRef = useRef(0);
   const targetPitchRef = useRef(0);
   const draggingRef = useRef(false);
@@ -107,11 +148,23 @@ export function HeroPanorama360({
   const dragDistanceRef = useRef(0);
   const pauseUntilRef = useRef(0);
   const requestDrawRef = useRef<(() => void) | null>(null);
+  const currentSrcRef = useRef(activeScene?.panoramaSrc ?? "");
+  const switchSceneRef = useRef<((scene: HeroPanorama360Scene) => void) | null>(
+    null
+  );
 
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    const initialScene = resolvedScenesRef.current[0];
+    if (!container || !canvas || !initialScene) return;
+
+    currentSrcRef.current = initialScene.panoramaSrc;
+    const initYaw = ((initialScene.initialYaw ?? initialYawDeg) * Math.PI) / 180;
+    yawRef.current = initYaw;
+    targetYawRef.current = initYaw;
+    pitchRef.current = 0;
+    targetPitchRef.current = 0;
 
     const gl = (canvas.getContext("webgl", {
       alpha: false,
@@ -171,15 +224,10 @@ export function HeroPanorama360({
     const uPitch = gl.getUniformLocation(program, "u_pitch");
     const uAspect = gl.getUniformLocation(program, "u_aspect");
 
-    const texture = gl.createTexture();
-    if (!texture) {
-      gl.deleteBuffer(buffer);
-      gl.deleteProgram(program);
-      return;
-    }
+    const textureCache = new Map<string, WebGLTexture>();
+    const loadingSrcs = new Set<string>();
 
     let disposed = false;
-    let textureLoaded = false;
     let isInView = true;
     let isPageVisible = document.visibilityState !== "hidden";
     let rafId: number | null = null;
@@ -189,6 +237,9 @@ export function HeroPanorama360({
       "(prefers-reduced-motion: reduce)"
     );
     let prefersReduced = reducedMotionMq.matches;
+
+    const getActiveTexture = (): WebGLTexture | undefined =>
+      textureCache.get(currentSrcRef.current);
 
     const syncCanvasSize = () => {
       const rect = container.getBoundingClientRect();
@@ -203,7 +254,8 @@ export function HeroPanorama360({
     };
 
     const drawFrame = () => {
-      if (disposed || !textureLoaded) return;
+      const activeTexture = getActiveTexture();
+      if (disposed || !activeTexture) return;
       syncCanvasSize();
       gl.useProgram(program);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -211,7 +263,7 @@ export function HeroPanorama360({
       gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
       gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.bindTexture(gl.TEXTURE_2D, activeTexture);
       gl.uniform1i(uTex, 0);
       gl.uniform1f(uYaw, yawRef.current);
       gl.uniform1f(uPitch, pitchRef.current);
@@ -224,7 +276,7 @@ export function HeroPanorama360({
     };
 
     const scheduleTick = () => {
-      if (disposed || rafId !== null || !textureLoaded) return;
+      if (disposed || rafId !== null || !getActiveTexture()) return;
       if (!isInView || !isPageVisible) return;
       lastTimeMs = performance.now();
       rafId = window.requestAnimationFrame(tick);
@@ -239,7 +291,7 @@ export function HeroPanorama360({
 
     const tick = (nowMs: number) => {
       rafId = null;
-      if (disposed || !textureLoaded || !isInView || !isPageVisible) return;
+      if (disposed || !getActiveTexture() || !isInView || !isPageVisible) return;
 
       const dt = Math.min(0.1, Math.max(0, (nowMs - lastTimeMs) / 1000));
       lastTimeMs = nowMs;
@@ -276,44 +328,92 @@ export function HeroPanorama360({
     };
 
     requestDrawRef.current = () => {
-      if (!textureLoaded) return;
+      if (!getActiveTexture()) return;
       drawFrame();
       scheduleTick();
     };
 
-    const image = new Image();
-    image.decoding = "async";
-    image.onload = () => {
+    const loadSceneTexture = (url: string) => {
+      if (disposed || textureCache.has(url) || loadingSrcs.has(url)) return;
+      loadingSrcs.add(url);
+
+      const image = new Image();
+      image.decoding = "async";
+      image.onload = () => {
+        loadingSrcs.delete(url);
+        if (disposed) return;
+
+        const tex = gl.createTexture();
+        if (!tex) return;
+
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          image
+        );
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(
+          gl.TEXTURE_2D,
+          gl.TEXTURE_MIN_FILTER,
+          gl.LINEAR_MIPMAP_LINEAR
+        );
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+        textureCache.set(url, tex);
+
+        if (currentSrcRef.current === url) {
+          drawFrame();
+          setIsReady(true);
+          scheduleTick();
+        }
+
+        for (const scene of resolvedScenesRef.current) {
+          if (
+            scene.panoramaSrc !== url &&
+            !textureCache.has(scene.panoramaSrc) &&
+            !loadingSrcs.has(scene.panoramaSrc)
+          ) {
+            loadSceneTexture(scene.panoramaSrc);
+          }
+        }
+      };
+      image.onerror = () => {
+        loadingSrcs.delete(url);
+      };
+      image.src = url;
+    };
+
+    switchSceneRef.current = (scene: HeroPanorama360Scene) => {
       if (disposed) return;
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texImage2D(
-        gl.TEXTURE_2D,
-        0,
-        gl.RGBA,
-        gl.RGBA,
-        gl.UNSIGNED_BYTE,
-        image
-      );
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(
-        gl.TEXTURE_2D,
-        gl.TEXTURE_MIN_FILTER,
-        gl.LINEAR_MIPMAP_LINEAR
-      );
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      currentSrcRef.current = scene.panoramaSrc;
+      const nextYaw = ((scene.initialYaw ?? initialYawDeg) * Math.PI) / 180;
+      yawRef.current = nextYaw;
+      targetYawRef.current = nextYaw;
+      pitchRef.current = 0;
+      targetPitchRef.current = 0;
+      pauseUntilRef.current = performance.now() + 1500;
 
-      textureLoaded = true;
-      drawFrame();
-      setIsReady(true);
-      scheduleTick();
+      if (textureCache.has(scene.panoramaSrc)) {
+        drawFrame();
+        setIsReady(true);
+        scheduleTick();
+      } else {
+        setIsReady(false);
+        loadSceneTexture(scene.panoramaSrc);
+      }
     };
-    image.src = src;
+
+    loadSceneTexture(initialScene.panoramaSrc);
 
     const resizeObserver = new ResizeObserver(() => {
-      if (!textureLoaded) return;
+      if (!getActiveTexture()) return;
       drawFrame();
     });
     resizeObserver.observe(container);
@@ -354,19 +454,31 @@ export function HeroPanorama360({
     return () => {
       disposed = true;
       requestDrawRef.current = null;
+      switchSceneRef.current = null;
       stopTick();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       reducedMotionMq.removeEventListener("change", onReducedMotionChange);
-      gl.deleteTexture(texture);
+      textureCache.forEach((tex) => gl.deleteTexture(tex));
+      textureCache.clear();
+      loadingSrcs.clear();
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
     };
-  }, [src]);
+  }, [scenesKey, initialYawDeg]);
+
+  const handleSelectScene = (scene: HeroPanorama360Scene) => {
+    if (scene.id === activeScene?.id) return;
+    setActiveSceneId(scene.id);
+    switchSceneRef.current?.(scene);
+  };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
+    if ((e.target as HTMLElement | null)?.closest("[data-panorama-control]")) {
+      return;
+    }
     activePointerIdRef.current = e.pointerId;
     draggingRef.current = true;
     dragDistanceRef.current = 0;
@@ -445,13 +557,15 @@ export function HeroPanorama360({
       onKeyDown={handleKeyDown}
       className="v3-focus-ring relative aspect-[16/9] w-full cursor-grab overflow-hidden bg-[#111214] select-none active:cursor-grabbing"
     >
-      <img
-        src={posterSrc}
-        alt={alt}
-        fetchPriority="high"
-        draggable={false}
-        className="h-full w-full object-cover"
-      />
+      {activeScene ? (
+        <img
+          src={activeScene.posterSrc}
+          alt={alt}
+          fetchPriority="high"
+          draggable={false}
+          className="h-full w-full object-cover"
+        />
+      ) : null}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -459,10 +573,42 @@ export function HeroPanorama360({
           isReady ? "opacity-100" : "opacity-0"
         }`}
       />
+      {resolvedScenes.length > 1 ? (
+        <div
+          data-testid="panorama-scene-switcher"
+          data-panorama-control="true"
+          role="group"
+          aria-label={switcherAriaLabel}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-0.5 rounded-full border border-white/15 bg-[#111214]/75 p-0.5 backdrop-blur-sm sm:bottom-3 sm:left-3"
+        >
+          {resolvedScenes.map((scene) => {
+            const isActive = scene.id === activeScene?.id;
+            return (
+              <button
+                key={scene.id}
+                type="button"
+                data-panorama-control="true"
+                data-testid={`panorama-scene-btn-${scene.id}`}
+                aria-pressed={isActive}
+                onClick={() => handleSelectScene(scene)}
+                className={`v3-focus-ring cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors sm:px-3 sm:text-xs ${
+                  isActive
+                    ? "bg-white text-[#111214] shadow-xs"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                {scene.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
       <div
         data-testid="panorama-360-hint"
         aria-hidden={hasInteracted}
-        className={`pointer-events-none absolute right-3 bottom-3 rounded-full bg-[#111214]/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-opacity duration-300 ${
+        className={`pointer-events-none absolute right-2.5 bottom-2.5 rounded-full bg-[#111214]/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm transition-opacity duration-300 sm:right-3 sm:bottom-3 sm:px-3 sm:py-1.5 sm:text-xs ${
           hasInteracted ? "opacity-0" : "opacity-100"
         }`}
       >

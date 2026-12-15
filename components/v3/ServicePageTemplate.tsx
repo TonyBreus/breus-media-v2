@@ -300,7 +300,7 @@ export function ServicePageTemplate({
           ))}
         </nav>
 
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
           <div className="flex flex-col items-start gap-3.5 lg:col-span-6">
             <h1 className="text-[32px] leading-[1.08] font-bold tracking-[-0.025em] sm:text-[42px] lg:text-[48px]">
               {data.hero.title}
@@ -434,9 +434,28 @@ export function ServicePageTemplate({
                   <p className="text-[26px] leading-none font-bold tracking-tight tabular-nums md:text-[30px]">
                     {plan.price}
                   </p>
-                  <p className="mt-1 text-[15px] leading-[1.48] text-[var(--v3-text-muted)]">
-                    {plan.description}
-                  </p>
+                  {plan.features && plan.features.length > 0 ? (
+                    <>
+                      <p className="mt-1 text-sm leading-snug font-medium text-[var(--v3-text-muted)]">
+                        {plan.description}
+                      </p>
+                      <ul className="mt-2 space-y-1.5 text-sm leading-snug text-[var(--v3-text)]/85">
+                        {plan.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-2">
+                            <span
+                              className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--v3-accent-gold-text)]"
+                              aria-hidden="true"
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <p className="mt-1 text-[15px] leading-[1.48] text-[var(--v3-text-muted)]">
+                      {plan.description}
+                    </p>
+                  )}
                 </div>
 
                 <a
@@ -455,6 +474,15 @@ export function ServicePageTemplate({
               </article>
             ))}
           </div>
+
+          {data.tariffs.baseIncludedLine ? (
+            <p
+              data-testid="tariffs-base-included"
+              className="text-center text-xs leading-relaxed text-[var(--v3-text-muted)] md:text-sm"
+            >
+              {data.tariffs.baseIncludedLine}
+            </p>
+          ) : null}
 
           <p
             data-testid="aerial-tariffs-addons"
