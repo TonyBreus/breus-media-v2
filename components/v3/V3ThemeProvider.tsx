@@ -8,6 +8,8 @@ import React, {
   useLayoutEffect,
   useState,
 } from "react";
+import { usePathname } from "next/navigation";
+import { getRouteLocale } from "@/data/v3/localeRoutes";
 import type { V3Lang, V3ThemeMode } from "@/data/v3/siteMapConfig";
 
 const useIsomorphicLayoutEffect =
@@ -45,8 +47,11 @@ export function V3ThemeProvider({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+  const routeLocale = getRouteLocale(pathname);
+
   const [theme, setThemeState] = useState<V3ThemeMode>("light");
-  const [lang, setLangState] = useState<V3Lang>("ru");
+  const [lang, setLangState] = useState<V3Lang>(routeLocale ?? "ru");
 
   useIsomorphicLayoutEffect(() => {
     try {
@@ -58,14 +63,22 @@ export function V3ThemeProvider({
         document.documentElement.setAttribute("data-v3-theme", "light");
       }
 
-      const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
-      if (savedLang === "ru" || savedLang === "en") {
-        setLangState(savedLang);
+      if (!routeLocale) {
+        const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang === "ru" || savedLang === "en") {
+          setLangState(savedLang);
+        }
       }
     } catch {
       document.documentElement.setAttribute("data-v3-theme", "light");
     }
-  }, []);
+  }, [routeLocale]);
+
+  useEffect(() => {
+    if (routeLocale) {
+      setLangState(routeLocale);
+    }
+  }, [routeLocale]);
 
   const setTheme = useCallback((next: V3ThemeMode) => {
     setThemeState(next);

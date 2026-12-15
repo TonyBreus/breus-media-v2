@@ -2,6 +2,12 @@ import React from "react";
 import { V3_CONTACTS } from "@/data/v3/siteMapConfig";
 import type { ServicePageData } from "@/data/v3/services/types";
 
+function extractFirstNumericPrice(priceText: string): string | undefined {
+  const firstSegment = priceText.split(/[–—-]/)[0] ?? priceText;
+  const match = firstSegment.match(/\d+(?:[.,]\d+)?/);
+  return match ? match[0].replace(",", ".") : undefined;
+}
+
 export function ServiceJsonLd({
   data,
   locale = "ru",
@@ -17,10 +23,11 @@ export function ServiceJsonLd({
 
   const localBusinessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${baseUrl}/#organization`,
     name: "Breus Media",
     url: baseUrl,
+    email: "hello@breus.media",
     telephone: V3_CONTACTS.phoneDisplay,
     address: {
       "@type": "PostalAddress",
@@ -29,7 +36,11 @@ export function ServiceJsonLd({
     },
     areaServed: data.schema.areaServed,
     currenciesAccepted: "GEL",
-    sameAs: [V3_CONTACTS.telegramHref],
+    sameAs: [
+      "https://www.instagram.com/breusmedia",
+      "https://www.facebook.com/breusmedia",
+      V3_CONTACTS.telegramHref,
+    ],
   };
 
   const serviceSchema = {
@@ -50,29 +61,46 @@ export function ServiceJsonLd({
       lowPrice: data.schema.lowPrice,
       highPrice: data.schema.highPrice,
       offerCount: data.schema.offerCount,
-      offers: data.tariffs.plans.map((plan) => ({
-        "@type": "Offer",
-        name: plan.title,
-        price: plan.price.replace(/[^\d]/g, ""),
-        priceCurrency: "GEL",
-        description: plan.description,
-      })),
+      offers: data.tariffs.plans.map((plan) => {
+        const parsedPrice = extractFirstNumericPrice(plan.price);
+        return {
+          "@type": "Offer",
+          name: plan.title,
+          ...(parsedPrice !== undefined ? { price: parsedPrice } : {}),
+          priceCurrency: "GEL",
+          description: plan.description,
+        };
+      }),
     },
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage,
-    mainEntity: data.underwater.faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
+  const seenQuestions = new Set<string>();
+  const mergedFaq = [
+    ...(data.answerCapsules ?? []),
+    ...(data.underwater?.faq ?? []),
+  ].filter((item) => {
+    const normalized = item.question.trim().toLowerCase().replace(/\s+/g, " ");
+    if (!normalized || seenQuestions.has(normalized)) return false;
+    seenQuestions.add(normalized);
+    return true;
+  });
+
+  const faqSchema =
+    mergedFaq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage,
+          mainEntity: mergedFaq.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.answer,
+            },
+          })),
+        }
+      : null;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -95,10 +123,12 @@ export function ServiceJsonLd({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      {faqSchema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

@@ -28,24 +28,6 @@ export const metadata: Metadata = {
 };
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const rootOrganizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://breus.media/#organization",
-  name: "Breus Media",
-  url: "https://breus.media",
-  email: "hello@breus.media",
-  telephone: "+995501103183",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Тбилиси",
-    addressCountry: "GE",
-  },
-  sameAs: [
-    "https://www.instagram.com/breusmedia",
-    "https://www.facebook.com/breusmedia",
-  ],
-};
 
 import { headers } from "next/headers";
 
@@ -57,6 +39,26 @@ export default async function RootLayout({
   const headersList = await headers();
   const pathname = headersList.get("x-invoke-path") || "";
   const lang = pathname.includes("/en") ? "en" : "ru";
+
+  const rootOrganizationSchema = {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": "https://breus.media/#organization",
+    name: "Breus Media",
+    url: "https://breus.media",
+    email: "hello@breus.media",
+    telephone: "+995501103183",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Tbilisi",
+      addressCountry: "GE",
+    },
+    sameAs: [
+      "https://www.instagram.com/breusmedia",
+      "https://www.facebook.com/breusmedia",
+      "https://t.me/breus_anton",
+    ],
+  };
 
   return (
     <html lang={lang} className="scroll-smooth">

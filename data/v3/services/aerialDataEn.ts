@@ -146,6 +146,52 @@ export const aerialDataEn: ServicePageData = {
       },
     ],
   },
+  proofStats: [
+    {
+      category: "Real Estate",
+      metric: "52% of REALTORS® use drones",
+      description:
+        "Drone photography and video rank as the 3rd most popular real estate tech tool.",
+      source: "NAR, REALTOR® Technology Survey, 2025",
+    },
+    {
+      category: "Travel & Hospitality",
+      metric: "81% plan from screen",
+      description:
+        "Gen Z and Millennial travelers plan trips based on destinations seen on screen.",
+      source: "Expedia Group, Unpack '26, 2025",
+    },
+    {
+      category: "Construction",
+      metric: "+160% site-capture missions",
+      description:
+        "Year-over-year growth in autonomous drone and robotics construction site-capture missions.",
+      source: "DroneDeploy, 2026",
+    },
+  ],
+  answerCapsulesTitle: "Quick Answers on Aerial Filming",
+  answerCapsules: [
+    {
+      question: "How much does drone aerial filming cost in Georgia?",
+      answer:
+        "Breus Media packages start at from 200 ₾ (Essential Flight), from 350 ₾ (Flight & Edit), and from 700 ₾ (Full Package: 4K + FPV). Add-ons: vertical Reels from 150 ₾, 360° aerial panorama from 80 ₾.",
+    },
+    {
+      question: "Are commercial drone flights legal in Tbilisi and across Georgia?",
+      answer:
+        "Yes — all flights operate strictly under GCAA Open Category rules (up to 120 m altitude, VLOS). We run a 15-min airspace map check upfront; we do not file special-permit applications for restricted zones and instead offer a legal alternative.",
+    },
+    {
+      question: "What drones do you fly and what is included?",
+      answer:
+        "We fly DJI Air 3S (4K video and 48 MP stills) and DJI Avata 2 FPV for smooth fly-throughs. Essential Flight delivers raw files; edited packages include ready-to-publish video and stills with balanced exposure and natural light.",
+    },
+    {
+      question: "What is the turnaround time?",
+      answer:
+        "Essential Flight raw files and photos are delivered within 24 hours; Flight & Edit and Full Package: 4K + FPV are delivered within 1–3 business days via cloud link.",
+    },
+  ],
   underwater: {
     heading: "Regulations, Formats & FAQ",
     subheading:

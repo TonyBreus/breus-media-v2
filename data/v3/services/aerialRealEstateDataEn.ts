@@ -146,6 +146,53 @@ export const aerialRealEstateDataEn: ServicePageData = {
       },
     ],
   },
+  proofStats: [
+    {
+      category: "Real Estate",
+      metric: "52% of REALTORS® use drones",
+      description:
+        "Use drone photography and video to market residential and commercial listings.",
+      source: "NAR, REALTOR® Technology Survey, 2025",
+    },
+    {
+      category: "Online Buyers",
+      metric: "81% value listing photos",
+      description:
+        "Online home buyers rate listing photos as a very useful website feature.",
+      source: "NAR, Profile of Home Buyers and Sellers, 2025",
+    },
+    {
+      category: "Video Impact",
+      metric: "85% convinced by video",
+      description:
+        "Consumers say watching a video convinced them to buy a product or service.",
+      source: "Wyzowl, State of Video Marketing, 2026",
+    },
+  ],
+  answerCapsulesTitle: "Quick Answers on Real Estate Aerial Filming",
+  answerCapsules: [
+    {
+      question: "How much does real estate drone filming cost in Tbilisi?",
+      answer:
+        "Breus Media packages start at from 200 ₾ (Essential Flight), from 350 ₾ (Flight & Edit), and from 700 ₾ (Full Package: 4K + FPV exterior + interior). Add-ons: Reels from 150 ₾, 360° aerial panorama from 80 ₾.",
+    },
+    {
+      question: "What does aerial footage show remote buyers and investors?",
+      answer:
+        "A single flight reveals true plot boundaries, access roads, courtyard layout, floor-level views, and neighborhood infrastructure that ground photos cannot capture.",
+    },
+    {
+      question: "How do you handle flight rules over residential districts?",
+      answer:
+        "We fly strictly under GCAA Open Category (up to 120 m, VLOS, safe clearance) after a 15-min airspace check. We do not file special-permit applications for restricted zones — we suggest a legal vantage point nearby, indoor FPV, or a 360° tour.",
+    },
+    {
+      question:
+        "Can we combine 4K drone footage, Reels, and a 360° aerial panorama in one visit?",
+      answer:
+        "Yes — one site visit covers 4K video, listing photos for MyHome.ge / SS.ge, vertical Reels (from 150 ₾), and a 360° aerial panorama (from 80 ₾), delivered from 24 hours.",
+    },
+  ],
   underwater: {
     heading: "Regulations, Formats & Standards",
     subheading:
