@@ -1,7 +1,7 @@
 import type { ServicePageData } from "./types";
 
 const DESC_EN =
-  "4K exterior drone and smooth indoor FPV filming for restaurants, rooftop terraces, cafes, and Kakheti wineries in Tbilisi and Georgia. Fixed packages from 200 ₾, raw files in 24h, edited cuts from 1 day.";
+  "4K drone & indoor FPV filming for restaurants, terraces, cafes, and Kakheti wineries in Tbilisi. From 200 ₾, raw files in 24h, edited cuts in 24–48h.";
 
 export const aerialRestaurantsDataEn: ServicePageData = {
   id: "aerial-restaurants",
@@ -42,12 +42,12 @@ export const aerialRestaurantsDataEn: ServicePageData = {
       category: "Bookings",
       metric: "57% of guests",
       description:
-        "Book a table or place an order after watching photos and videos on the venue profile.",
+        "Book a table or place an order after viewing photos and videos on the venue profile.",
       source: "Cropink, 2025",
     },
     {
       category: "Google Maps",
-      metric: "×2.7 higher trust",
+      metric: "2.7× higher trust",
       description:
         "A complete profile on Google Search and Maps increases trust by 2.7× and lifts order intent by 50%.",
       source: "Google Business Profile",
@@ -118,7 +118,7 @@ export const aerialRestaurantsDataEn: ServicePageData = {
         description:
           "Connect the hotel grounds, pool deck, panoramic veranda, and main dining hall in one sequence for your website, Google Maps, and direct bookings.",
         resultNote:
-          "Deliverables: overview 4K film and photo and video library for listings.",
+          "Deliverables: 4K overview film plus a photo & video pack for listings.",
         image: "/media/drone-service/webp/hotels-resorts-5.webp",
         imageAlt:
           "Aerial view of a resort hotel with pool deck and restaurant veranda",
@@ -223,7 +223,7 @@ export const aerialRestaurantsDataEn: ServicePageData = {
       question:
         "How does indoor FPV filming work and what needs to be prepared?",
       answer:
-        "We fly a compact DJI Avata 2 with full propeller guards. Before takeoff, we walk the exact route with your manager (entrance, dining hall, bar, terrace). Set tables and turned-on interior lights are all we need.",
+        "Before takeoff, we walk the exact route with your manager (entrance, dining hall, bar, terrace) to check framing and lighting. Set tables and turned-on interior lights are all we need — no furniture moves required.",
     },
     {
       question:
@@ -253,7 +253,7 @@ export const aerialRestaurantsDataEn: ServicePageData = {
         title:
           "Ready-to-Upload Formats for Web, Social, Google Maps, Wolt & Glovo",
         summary:
-          "Every channel receives ready-to-publish photo and video library files with zero manual re-encoding.",
+          "Every channel receives ready-to-upload photos and video clips sorted by folder, with zero manual re-encoding.",
         bullets: [
           "4K MP4 (16:9, H.264/H.265) for hero website headers, investor decks, and in-venue screens.",
           "9:16 vertical edits for Instagram Reels, TikTok, and YouTube Shorts.",
@@ -305,9 +305,9 @@ export const aerialRestaurantsDataEn: ServicePageData = {
       },
       {
         question:
-          "Is indoor FPV drone filming safe inside the dining room and near the bar?",
+          "Is indoor FPV drone filming safe inside the dining room, near the bar and open kitchen?",
         answer:
-          "Yes. We fly a compact DJI Avata 2 with full propeller guards along a pre-walked path while the dining room is clear of guests.",
+          "Yes. We use a compact indoor FPV drone with full propeller guards, film during quiet hours with no guests along the flight path, and keep safe clearance from fixtures and open flames.",
       },
       {
         question:
