@@ -113,6 +113,82 @@ export const tours360DataEn: ServicePageData = {
     addonsLine:
       "Extra point +25 ₾ · Multilingual RU/EN/KA labels +100 ₾ · Refresh up to 3 points from 150 ₾ · 360° aerial panorama from 80 ₾",
   },
+  proofStats: [
+    {
+      category: "Real Estate",
+      metric: "+49% saves · +43% views",
+      description:
+        "Property listings featuring a 3D virtual tour and interactive floor plan.",
+      source: "Zillow 3D Home, 2026",
+    },
+    {
+      category: "Rentals & Remote Buyers",
+      metric: "81% want a virtual tour first",
+      description:
+        "Prefer exploring a property online before visiting; +14% lift in inquiry conversion.",
+      source: "Apartments.com, 2025",
+    },
+    {
+      category: "Hotels, Restaurants & Maps",
+      metric: "2× higher booking interest",
+      description:
+        "Hotel and restaurant listings with photos and a 360° tour on Google Maps; 41% of searches lead to a visit.",
+      source: "Google / Ipsos MediaCT",
+    },
+  ],
+  answerCapsulesTitle: "Quick Answers on 360° Tours",
+  answerCapsules: [
+    {
+      question: "How much does a 360° tour cost in Tbilisi?",
+      answer:
+        "Starting at 200 ₾ for up to 6 points, 400 ₾ for up to 15 points, and 700 ₾ for up to 25 points. Each additional shooting point is +25 ₾.",
+    },
+    {
+      question: "How fast is delivery and how long does filming take?",
+      answer:
+        "On-site capture takes 1–2 hours during quiet hours (up to 3 hours for larger venues). Delivery ranges from 24–48 hours to 3–5 business days depending on scope.",
+    },
+    {
+      question: "Where can I publish the 360° tour?",
+      answer:
+        "On Google Maps Street View, embedded on your website, or shared via direct link on MyHome.ge, SS.ge, and WhatsApp. For Booking.com we deliver 2:1 panoramas under 8 MB; for Airbnb — 2D stills plus a post-booking link.",
+    },
+    {
+      question: "Does it work for remote buyers and international guests?",
+      answer:
+        "Yes — remote guests and investors can walk through rooms and halls directly on their phone with no app required, qualifying interest upfront and filtering out unproductive visits.",
+    },
+  ],
+  captureZones: {
+    heading: "What We Capture by Venue Type",
+    items: [
+      {
+        venueType: "Apartments & Residential Complexes",
+        zones:
+          "entrance and courtyard, living-kitchen area, bedrooms, bathroom, balcony or terrace view, lobby, and parking.",
+      },
+      {
+        venueType: "Hotels & Glamping",
+        zones:
+          "reception and lobby, key room categories, breakfast area, terrace, pool, or cabin exterior view.",
+      },
+      {
+        venueType: "Restaurants & Bars",
+        zones:
+          "facade and entrance, main dining hall, bar counter, outdoor terrace, private dining rooms, and wine display.",
+      },
+      {
+        venueType: "Clinics & Showrooms",
+        zones:
+          "waiting lounge, reception and treatment rooms, product displays, fitting or demo areas.",
+      },
+      {
+        venueType: "Offices & Coworking Spaces",
+        zones:
+          "open-plan workspace, meeting rooms, lounge and coffee area, phone booths, and reception entrance.",
+      },
+    ],
+  },
   scenarios: {
     heading:
       "We film real estate, hotels, restaurants, clinics, showrooms, and offices across Georgia",

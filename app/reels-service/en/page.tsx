@@ -118,9 +118,9 @@ const breadcrumbJsonLd = {
 const jsonLdSchemas = [serviceJsonLd, faqJsonLd, breadcrumbJsonLd];
 
 type ReelsServicePageProps = {
-    searchParams?: {
+    searchParams?: Promise<{
         cards?: string | string[];
-    };
+    }>;
 };
 
 const resolveCardsPreset = (cardsParam: string | string[] | undefined): L2CardsLayoutPreset => {
@@ -128,8 +128,9 @@ const resolveCardsPreset = (cardsParam: string | string[] | undefined): L2CardsL
     return value === 'aggressive' ? 'aggressive' : 'soft';
 };
 
-export default function ReelsServicePageEn({ searchParams }: ReelsServicePageProps) {
-    const servicesLayoutPreset = resolveCardsPreset(searchParams?.cards);
+export default async function ReelsServicePageEn({ searchParams }: ReelsServicePageProps) {
+    const resolvedSearchParams = await searchParams;
+    const servicesLayoutPreset = resolveCardsPreset(resolvedSearchParams?.cards);
 
     return (
         <>

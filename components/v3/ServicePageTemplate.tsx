@@ -21,6 +21,7 @@ const UI_COPY = {
   ru: {
     breadcrumbsAria: "Хлебные крошки",
     factsAria: "Ключевые параметры",
+    proofStatsAria: "Исследования и статистика эффективности",
     detailsAria: "Подробности и ответы на вопросы",
     leadSectionAria: "Заявка и смежные услуги",
     tabRoi: "Калькулятор ROI",
@@ -32,6 +33,7 @@ const UI_COPY = {
   en: {
     breadcrumbsAria: "Breadcrumbs",
     factsAria: "Key parameters",
+    proofStatsAria: "Research and performance benchmarks",
     detailsAria: "Details and FAQ",
     leadSectionAria: "Request form and related services",
     tabRoi: "ROI Calculator",
@@ -116,6 +118,39 @@ export function ServicePageTemplate({
         </section>
       ),
     },
+    ...(data.captureZones && data.captureZones.items.length > 0
+      ? [
+          {
+            id: "capture-zones",
+            label: data.captureZones.heading,
+            content: (
+              <section
+                aria-labelledby="v3-capture-zones-heading"
+                className="flex flex-col gap-3"
+              >
+                <h2 id="v3-capture-zones-heading" className="sr-only">
+                  {data.captureZones.heading}
+                </h2>
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {data.captureZones.items.map((item) => (
+                    <article
+                      key={item.venueType}
+                      className="flex flex-col gap-1.5 rounded-[18px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-4"
+                    >
+                      <h3 className="text-base font-bold tracking-tight text-[var(--v3-text)]">
+                        {item.venueType}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[var(--v3-text-muted)]">
+                        {item.zones}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ),
+          },
+        ]
+      : []),
     {
       id: "references",
       label: referencesTabLabel,
@@ -494,6 +529,34 @@ export function ServicePageTemplate({
 
         {afterTariffsSlot ?? null}
 
+        {data.proofStats && data.proofStats.length > 0 ? (
+          <section
+            data-testid="service-proof-stats"
+            aria-label={ui.proofStatsAria}
+            className="grid grid-cols-1 gap-4 md:grid-cols-3"
+          >
+            {data.proofStats.map((stat) => (
+              <article
+                key={stat.category}
+                className="flex flex-col gap-2 rounded-[20px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-5"
+              >
+                <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v3-accent-gold-text)]">
+                  {stat.category}
+                </span>
+                <p className="text-xl leading-snug font-bold tracking-tight tabular-nums text-[var(--v3-text)] md:text-[22px]">
+                  {stat.metric}
+                </p>
+                <p className="text-sm leading-relaxed text-[var(--v3-text-muted)]">
+                  {stat.description}
+                </p>
+                <p className="mt-auto pt-1 text-xs italic text-[var(--v3-text-muted)]/85">
+                  {stat.source}
+                </p>
+              </article>
+            ))}
+          </section>
+        ) : null}
+
         {/* 4. Compact Scenarios */}
         <section
           aria-labelledby="v3-scenarios-heading"
@@ -575,6 +638,43 @@ export function ServicePageTemplate({
             })}
           </div>
         </section>
+
+        {data.answerCapsules && data.answerCapsules.length > 0 ? (
+          <section
+            data-testid="service-answer-capsules"
+            aria-labelledby={
+              data.answerCapsulesTitle
+                ? "v3-answer-capsules-heading"
+                : undefined
+            }
+            className="flex flex-col gap-4"
+          >
+            {data.answerCapsulesTitle ? (
+              <h2
+                id="v3-answer-capsules-heading"
+                className="text-2xl leading-tight font-bold tracking-tight md:text-[26px]"
+              >
+                {data.answerCapsulesTitle}
+              </h2>
+            ) : null}
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {data.answerCapsules.map((item) => (
+                <article
+                  key={item.question}
+                  className="flex flex-col gap-2 rounded-[20px] border border-[var(--v3-surface-border)] bg-[var(--v3-bg-elevated)]/90 p-5"
+                >
+                  <h3 className="text-base font-bold tracking-tight text-[var(--v3-text)] md:text-[17px]">
+                    {item.question}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--v3-text-muted)] md:text-[15px]">
+                    {item.answer}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* 5. Compact Tabbed Workspace (100% SSR HTML) */}
         <section aria-label={ui.detailsAria}>

@@ -71,6 +71,23 @@ export interface ServiceRelatedCard {
   whatsappTask: string;
 }
 
+export interface ProofStatItem {
+  category: string;
+  metric: string;
+  description: string;
+  source: string;
+}
+
+export interface AnswerCapsuleItem {
+  question: string;
+  answer: string;
+}
+
+export interface CaptureZoneItem {
+  venueType: string;
+  zones: string;
+}
+
 export type ServiceInteractiveSlotKind = "roi-calculator";
 
 export interface ServicePageData {
@@ -114,6 +131,13 @@ export interface ServicePageData {
   process: {
     heading: string;
     steps: ServiceProcessStep[];
+  };
+  proofStats?: ProofStatItem[];
+  answerCapsulesTitle?: string;
+  answerCapsules?: AnswerCapsuleItem[];
+  captureZones?: {
+    heading: string;
+    items: CaptureZoneItem[];
   };
   underwater: {
     heading: string;
