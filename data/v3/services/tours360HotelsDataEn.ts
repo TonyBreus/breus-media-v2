@@ -148,7 +148,7 @@ export const tours360HotelsDataEn: ServicePageData = {
       question:
         "How much does a 360° tour cost for a hotel or glamping site in Tbilisi and regions?",
       answer:
-        "Start (up to 6 points) is from 200 ₾, Standard (up to 15 points) from 400 ₾, and Full Property (up to 25 points) from 700 ₾ (25+ points quoted individually). Extra points are +25 ₾ each, and regional travel is agreed upfront.",
+        "Start (up to 6 points) is from 200 ₾, Standard (up to 15 points) from 400 ₾, and Full Property (up to 25 points) from 700 ₾ (25+ points quoted individually). Extra points are +25 ₾ each, and regional travel is quoted upfront.",
     },
     {
       question:
@@ -178,7 +178,7 @@ export const tours360HotelsDataEn: ServicePageData = {
           "entrance, bedroom layout, work desk, bathroom, and real window or balcony view — one representative unit per room category.",
       },
       {
-        venueType: "Suites & Panoramic Categories",
+        venueType: "Suites & Panoramic Rooms",
         zones:
           "living room, bedroom, floor-to-ceiling views, private terrace, or jacuzzi so guests upgrade before arrival.",
       },
@@ -341,11 +341,11 @@ export const tours360HotelsDataEn: ServicePageData = {
         id: "hosting-and-terms",
         title: "Hosting Terms, Archive & Georgian IE Contract",
         summary:
-          "You retain full control of your visual assets with zero lock-in to monthly subscriptions.",
+          "You keep full control of your panoramas and tour files with zero monthly subscription lock-in.",
         bullets: [
           "Every web tour includes the WhatsApp button, Year 1 cloud hosting, ready panorama archive, standalone build, and 1 revision round.",
           "After Year 1, renew cloud hosting (~100 ₾/year) or move the standalone build onto your hotel's own server.",
-          "Official Georgian sole-proprietor (IE) billing: contract, invoice, completion act, and full commercial usage rights.",
+          "Official Georgian sole-proprietor (IE) billing: service agreement, invoice, completion certificate, and full commercial usage rights.",
         ],
       },
       {
@@ -375,12 +375,12 @@ export const tours360HotelsDataEn: ServicePageData = {
       {
         question: "What happens to the website tour after the first year?",
         answer:
-          "Year 1 cloud hosting, the panorama archive, and a standalone build are included in your package. After Year 1, you can renew cloud hosting (~100 ₾/year) or move the standalone build to your hotel's own server with zero commissions.",
+          "Year 1 cloud hosting, the panorama archive, and a standalone build are included in your package. After Year 1, you can renew cloud hosting (~100 ₾/year) or move the standalone build to your hotel's own server at no ongoing cost.",
       },
       {
         question: "How should we prepare guest rooms, glamping domes, and the spa before arrival?",
         answer:
-          "About 15 minutes prior, verify rooms have completed housekeeping, all lights match in color temperature, curtains are open to show the view, and spa or dining areas are temporarily free of staff and guests.",
+          "About 15 minutes prior, make sure housekeeping is finished, all lights match in color temperature, curtains are open to show the view, and spa or dining areas are temporarily free of staff and guests.",
       },
       {
         question: "Can we add multilingual labels and a reception QR code?",
@@ -395,12 +395,12 @@ export const tours360HotelsDataEn: ServicePageData = {
     ],
   },
   leadForm: {
-    heading: "Request a 360° Tour Quote for Your Hotel or Glamping",
+    heading: "Get a 360° Tour Quote for Your Hotel",
     subheading:
-      "Share your room category count, shared facilities, and city or region in Georgia — we will recommend the package and book a quiet shoot window.",
+      "Share your room types, key zones, and city — we'll recommend a package and quiet shoot window.",
     defaultTask: "360° virtual tour for a hotel or glamping resort in Georgia",
     taskPlaceholder:
-      "For example: boutique hotel in Sololaki (4 room categories, lobby, terrace) or glamping in Kakheti",
+      "e.g. Boutique hotel in Sololaki: 4 room types, lobby, terrace",
     formatOptions: {
       label: "Where you need the 360° tour",
       items: [
