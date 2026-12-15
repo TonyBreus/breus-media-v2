@@ -33,7 +33,7 @@ export function getRouteLocale(
   if (normalized === "/v3/en" || normalized.startsWith("/v3/en/")) {
     return "en";
   }
-  if (V3_LOCALIZED_ROUTES.some((entry) => entry.ru === normalized)) {
+  if (normalized === "/v3" || normalized.startsWith("/v3/")) {
     return "ru";
   }
   return null;

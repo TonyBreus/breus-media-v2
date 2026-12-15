@@ -103,13 +103,15 @@ export function V3ThemeProvider({
     }
   }, []);
 
+  const effectiveLang: V3Lang = routeLocale ?? lang;
+
   return (
     <V3ThemeContext.Provider
       value={{
         theme,
         setTheme,
         toggleTheme,
-        lang,
+        lang: effectiveLang,
         setLang,
       }}
     >

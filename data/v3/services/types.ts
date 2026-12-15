@@ -162,6 +162,7 @@ export interface ServicePageData {
     serviceName: string;
     serviceType: string;
     description: string;
+    priceCurrency?: string;
     lowPrice: string;
     highPrice: string;
     offerCount: string;

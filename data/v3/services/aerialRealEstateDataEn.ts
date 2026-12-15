@@ -174,7 +174,7 @@ export const aerialRealEstateDataEn: ServicePageData = {
     {
       question: "How much does real estate drone filming cost in Tbilisi?",
       answer:
-        "Breus Media packages start at from 200 ₾ (Essential Flight), from 350 ₾ (Flight & Edit), and from 700 ₾ (Full Package: 4K + FPV exterior + interior). Add-ons: Reels from 150 ₾, 360° aerial panorama from 80 ₾.",
+        "Breus Media packages start from 200 ₾ (Essential Flight), from 350 ₾ (Flight & Edit), and from 700 ₾ (Full Package: 4K + FPV exterior + interior). Add-ons: Reels from 150 ₾, 360° aerial panorama from 80 ₾.",
     },
     {
       question: "What does aerial footage show remote buyers and investors?",
@@ -232,7 +232,7 @@ export const aerialRealEstateDataEn: ServicePageData = {
           "3. Film seamless exterior-to-interior FPV transitions in one smooth take where booked.",
           "4. Keep facade and interior tones natural — no oversaturated filters that mislead buyers.",
           "5. Save GPS waypoint coordinates for repeat flights as construction floors progress.",
-          "6. Deliver via a permanent cloud link with clean channel-based folders.",
+          "6. Deliver via a direct cloud link with clean channel-based folders.",
         ],
       },
       {
@@ -336,6 +336,14 @@ export const aerialRealEstateDataEn: ServicePageData = {
     lowPrice: "200",
     highPrice: "700",
     offerCount: "3",
-    areaServed: ["Tbilisi and Georgia"],
+    areaServed: [
+      "Tbilisi",
+      "Mtatsminda",
+      "Sololaki",
+      "Vake",
+      "Avlabari",
+      "Saburtalo",
+      "Georgia",
+    ],
   },
 };

@@ -1,11 +1,20 @@
 import React from "react";
-import { V3_CONTACTS } from "@/data/v3/siteMapConfig";
 import type { ServicePageData } from "@/data/v3/services/types";
 
 function extractFirstNumericPrice(priceText: string): string | undefined {
   const firstSegment = priceText.split(/[–—-]/)[0] ?? priceText;
-  const match = firstSegment.match(/\d+(?:[.,]\d+)?/);
-  return match ? match[0].replace(",", ".") : undefined;
+  const cleaned = firstSegment.replace(/(\d)[\s\u00A0,](?=\d{3}(?:\D|$))/g, "$1");
+  const match = cleaned.match(/\d+(?:\.\d+)?/);
+  return match ? match[0] : undefined;
+}
+
+function detectPriceCurrency(
+  priceText: string | undefined,
+  schemaCurrency?: string
+): string {
+  if (schemaCurrency) return schemaCurrency;
+  if (priceText && /(\$|\bUSD\b)/i.test(priceText)) return "USD";
+  return "GEL";
 }
 
 export function ServiceJsonLd({
@@ -21,27 +30,12 @@ export function ServiceJsonLd({
   const pageUrl = `${baseUrl}${data.canonicalPath}`;
   const inLanguage = locale === "en" ? "en" : "ru";
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ProfessionalService"],
-    "@id": `${baseUrl}/#organization`,
-    name: "Breus Media",
-    url: baseUrl,
-    email: "hello@breus.media",
-    telephone: V3_CONTACTS.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: locale === "en" ? "Tbilisi" : "Тбилиси",
-      addressCountry: "GE",
-    },
-    areaServed: data.schema.areaServed,
-    currenciesAccepted: "GEL",
-    sameAs: [
-      "https://www.instagram.com/breusmedia",
-      "https://www.facebook.com/breusmedia",
-      V3_CONTACTS.telegramHref,
-    ],
-  };
+  const aggregateCurrency =
+    data.schema.priceCurrency ??
+    (data.tariffs.plans.some((p) => /(\$|\bUSD\b)/i.test(p.price)) ||
+    /(\$|\bUSD\b)/i.test(data.schema.lowPrice)
+      ? "USD"
+      : "GEL");
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -57,7 +51,7 @@ export function ServiceJsonLd({
     areaServed: data.schema.areaServed,
     offers: {
       "@type": "AggregateOffer",
-      priceCurrency: "GEL",
+      priceCurrency: aggregateCurrency,
       lowPrice: data.schema.lowPrice,
       highPrice: data.schema.highPrice,
       offerCount: data.schema.offerCount,
@@ -67,18 +61,22 @@ export function ServiceJsonLd({
           "@type": "Offer",
           name: plan.title,
           ...(parsedPrice !== undefined ? { price: parsedPrice } : {}),
-          priceCurrency: "GEL",
+          priceCurrency: detectPriceCurrency(
+            plan.price,
+            data.schema.priceCurrency
+          ),
           description: plan.description,
         };
       }),
     },
   };
 
+  const sourceFaq =
+    data.underwater?.faq && data.underwater.faq.length > 0
+      ? data.underwater.faq
+      : (data.answerCapsules ?? []);
   const seenQuestions = new Set<string>();
-  const mergedFaq = [
-    ...(data.answerCapsules ?? []),
-    ...(data.underwater?.faq ?? []),
-  ].filter((item) => {
+  const mergedFaq = sourceFaq.filter((item) => {
     const normalized = item.question.trim().toLowerCase().replace(/\s+/g, " ");
     if (!normalized || seenQuestions.has(normalized)) return false;
     seenQuestions.add(normalized);
@@ -115,10 +113,6 @@ export function ServiceJsonLd({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}

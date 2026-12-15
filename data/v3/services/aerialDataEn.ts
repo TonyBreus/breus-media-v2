@@ -174,7 +174,7 @@ export const aerialDataEn: ServicePageData = {
     {
       question: "How much does drone aerial filming cost in Georgia?",
       answer:
-        "Breus Media packages start at from 200 ₾ (Essential Flight), from 350 ₾ (Flight & Edit), and from 700 ₾ (Full Package: 4K + FPV). Add-ons: vertical Reels from 150 ₾, 360° aerial panorama from 80 ₾.",
+        "Breus Media packages start from 200 ₾ (Essential Flight), from 350 ₾ (Flight & Edit), and from 700 ₾ (Full Package: 4K + FPV). Add-ons: vertical Reels from 150 ₾, 360° aerial panorama from 80 ₾.",
     },
     {
       question: "Are commercial drone flights legal in Tbilisi and across Georgia?",
@@ -189,7 +189,7 @@ export const aerialDataEn: ServicePageData = {
     {
       question: "What is the turnaround time?",
       answer:
-        "Essential Flight raw files and photos are delivered within 24 hours; Flight & Edit and Full Package: 4K + FPV are delivered within 1–3 business days via cloud link.",
+        "Essential Flight raw files and photos are delivered within 24 hours; Flight & Edit and Full Package: 4K + FPV are delivered from 1 day (typically 1–3 business days) via cloud link.",
     },
   ],
   underwater: {
@@ -276,7 +276,7 @@ export const aerialDataEn: ServicePageData = {
       {
         question: "What are the delivery turnaround times?",
         answer:
-          "Raw 4K clips and base aerial photos are delivered within 24 hours. Edited videos are ready from 1 day; rush 12-hour delivery is available (+50%).",
+          "Raw 4K clips and base aerial photos are delivered within 24 hours. Edited videos are ready from 1 day (typically 1–3 business days); rush 12-hour delivery is available (+50%).",
       },
       {
         question:

@@ -38,7 +38,7 @@ export default async function RootLayout({
 }>) {
   const headersList = await headers();
   const pathname = headersList.get("x-invoke-path") || "";
-  const lang = pathname.includes("/en") ? "en" : "ru";
+  const lang = /(^|\/)en(\/|$)/.test(pathname) ? "en" : "ru";
 
   const rootOrganizationSchema = {
     "@context": "https://schema.org",
@@ -47,12 +47,14 @@ export default async function RootLayout({
     name: "Breus Media",
     url: "https://breus.media",
     email: "hello@breus.media",
-    telephone: "+995501103183",
+    telephone: "+995 501 103 183",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Tbilisi",
       addressCountry: "GE",
     },
+    currenciesAccepted: "GEL, USD",
+    areaServed: ["Tbilisi", "Georgia"],
     sameAs: [
       "https://www.instagram.com/breusmedia",
       "https://www.facebook.com/breusmedia",
