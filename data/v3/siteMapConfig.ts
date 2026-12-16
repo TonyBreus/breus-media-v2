@@ -260,8 +260,8 @@ export const SITE_MAP_NODES: SiteMapNode[] = [
     level: 2,
     branch: "company",
     isReady: false,
-    title: { ru: "Об агентстве", en: "About Agency" },
-    whatsappTask: "Сотрудничество с агентством Breus Media",
+    title: { ru: "О студии", en: "About the studio" },
+    whatsappTask: "Сотрудничество со студией Breus Media",
   },
 ];
 
@@ -286,8 +286,9 @@ export function resolveServiceHref(
   }
   const taskName =
     customTaskTitle ??
-    node?.whatsappTask ??
-    (locale === "en" ? node?.title.en : node?.title.ru) ??
+    (locale === "en"
+      ? node?.title.en
+      : node?.whatsappTask ?? node?.title.ru) ??
     idOrPath;
   return buildWhatsAppHref(taskName, locale);
 }
@@ -491,8 +492,8 @@ export const V3_HOME_COPY = {
     en: "Selected works",
   },
   menuFooterAbout: {
-    ru: "Об агентстве",
-    en: "About agency",
+    ru: "О студии",
+    en: "About the studio",
   },
   floatingHint: {
     ru: "Остались вопросы?",

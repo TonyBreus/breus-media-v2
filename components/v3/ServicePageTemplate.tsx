@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, MessageCircle } from "lucide-react";
 import {
@@ -406,11 +407,14 @@ export function ServicePageTemplate({
             ) : data.heroSlides && data.heroSlides.length > 0 ? (
               <AerialHeroCarousel slides={data.heroSlides} locale={locale} />
             ) : (
-              <div className="aspect-[16/9] overflow-hidden rounded-[var(--v3-radius-media)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)]">
-                <img
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--v3-radius-media)] bg-[var(--v3-bg-elevated)] shadow-[var(--v3-glass-shadow)]">
+                <Image
                   src={data.hero.image}
                   alt={data.hero.imageAlt}
-                  className="h-full w-full object-cover"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
                 />
               </div>
             )}
@@ -478,7 +482,7 @@ export function ServicePageTemplate({
                 }`}
               >
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex flex-col items-start gap-1.5 xl:flex-row xl:items-baseline xl:justify-between xl:gap-2">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                       <h3 className="text-[18px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px]">
                         {plan.title}
@@ -490,7 +494,7 @@ export function ServicePageTemplate({
                       ) : null}
                     </div>
                     <p
-                      className={`shrink-0 whitespace-nowrap text-[24px] leading-none font-bold tracking-[-0.02em] tabular-nums sm:text-[28px] ${
+                      className={`whitespace-nowrap text-[24px] leading-none font-bold tracking-[-0.02em] tabular-nums sm:text-[28px] xl:shrink-0 ${
                         plan.featured ? "text-[var(--v3-accent-figure)]" : ""
                       }`}
                     >
@@ -675,11 +679,13 @@ export function ServicePageTemplate({
               const inner = (
                 <>
                   <div>
-                    <div className="aspect-[16/10] overflow-hidden rounded-[var(--v3-radius-inner)] bg-[var(--v3-pill-bg)]">
-                      <img
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--v3-radius-inner)] bg-[var(--v3-pill-bg)]">
+                      <Image
                         src={card.image}
                         alt={card.imageAlt}
-                        className="h-full w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                        fill
+                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                       />
                     </div>
                     <h3 className="mt-4 text-[18px] leading-[1.3] font-semibold tracking-[-0.012em]">

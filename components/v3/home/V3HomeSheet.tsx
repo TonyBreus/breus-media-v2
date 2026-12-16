@@ -155,7 +155,7 @@ export function V3HomeSheet({
             onClick={onClose}
             tabIndex={isOpen ? 0 : -1}
             aria-label={ui.close[locale]}
-            className="v3-focus-ring inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#111214]/12 bg-white text-[#111214] transition-colors hover:bg-[#111214] hover:text-white"
+            className="v3-focus-ring inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#111214]/12 bg-white text-[#111214] transition-colors hover:bg-[#111214] hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

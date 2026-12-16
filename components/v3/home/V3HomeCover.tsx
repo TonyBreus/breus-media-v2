@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import type { HomeDirectionCover } from "@/data/v3/homeData";
 
 const TONE_CLASSES: Record<HomeDirectionCover["fallbackTone"], string> = {
@@ -11,22 +12,25 @@ const TONE_CLASSES: Record<HomeDirectionCover["fallbackTone"], string> = {
 export function V3HomeCover({
   cover,
   alt,
+  priority = false,
   className = "",
 }: {
   cover: HomeDirectionCover;
   alt: string;
+  priority?: boolean;
   className?: string;
 }) {
   return (
     <div
       className={`relative h-full w-full overflow-hidden ${TONE_CLASSES[cover.fallbackTone]} ${className}`}
     >
-      <img
+      <Image
         src={cover.src}
         alt={alt}
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:scale-[1.035]"
+        fill
+        sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+        priority={priority}
+        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:scale-[1.035]"
       />
     </div>
   );

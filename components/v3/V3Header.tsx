@@ -49,7 +49,8 @@ export function V3Header(_props: V3HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { lang, setLang } = useV3Theme();
-  const locale: HomeLocale = lang;
+  const routeLocale = getRouteLocale(pathname);
+  const locale: HomeLocale = routeLocale ?? lang;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [expandedItemId, setExpandedItemId] = useState<string | null>(null);
@@ -81,12 +82,25 @@ export function V3Header(_props: V3HeaderProps) {
     setExpandedItemId(null);
   }, [pathname]);
 
+  const ruTargetPath = getLocalizedPath(pathname, "ru");
+  const enTargetPath = getLocalizedPath(pathname, "en");
+
   const handleLangSwitch = useCallback(
-    (target: HomeLocale) => {
-      setLang(target);
+    (e: React.MouseEvent<HTMLAnchorElement>, target: HomeLocale) => {
       const targetPath = getLocalizedPath(pathname, target);
-      if (targetPath && targetPath !== pathname) {
-        router.push(targetPath);
+      if (!targetPath) {
+        e.preventDefault();
+        return;
+      }
+      setLang(target);
+      if (targetPath === pathname) {
+        e.preventDefault();
+        return;
+      }
+      const suffix = `${window.location.search}${window.location.hash}`;
+      if (suffix) {
+        e.preventDefault();
+        router.push(`${targetPath}${suffix}`);
       }
     },
     [pathname, router, setLang]
@@ -125,7 +139,7 @@ export function V3Header(_props: V3HeaderProps) {
           )
         );
       }
-      return nodes.filter((el) => el.getClientRects().length > 0);
+      return nodes.filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
     };
 
     const focusTimer = window.setTimeout(() => {
@@ -246,6 +260,7 @@ export function V3Header(_props: V3HeaderProps) {
           <div
             id={`v3-menu-sub-${item.id}`}
             data-open={isExpanded}
+            inert={!isExpanded || undefined}
             className="v3-menu-accordion"
           >
             <div className="v3-menu-accordion-inner">
@@ -268,7 +283,7 @@ export function V3Header(_props: V3HeaderProps) {
                               locale
                             );
                         const childClass =
-                          "v3-focus-ring flex min-h-9 items-center justify-between gap-2 rounded-lg py-1.5 pr-1 text-[14.5px] font-medium text-[var(--v3-text)] transition-colors hover:text-[#C24E2A] md:text-[14px]";
+                          "v3-focus-ring flex min-h-11 items-center justify-between gap-2 rounded-lg py-1.5 pr-1 text-[14.5px] font-medium text-[var(--v3-text)] transition-colors hover:text-[#C24E2A] md:text-[14px]";
                         const childContent = (
                           <>
                             <span className="flex min-w-0 items-center gap-2">
@@ -449,30 +464,34 @@ export function V3Header(_props: V3HeaderProps) {
                 aria-label={locale === "ru" ? "Выбор языка" : "Language"}
                 className="inline-flex h-9 items-center rounded-full bg-[var(--v3-surface-1)] p-0.5 md:h-10 md:p-1"
               >
-                <button
-                  type="button"
-                  onClick={() => handleLangSwitch("ru")}
-                  aria-pressed={locale === "ru"}
-                  className={`v3-focus-ring inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 text-[12px] font-semibold tracking-[0.04em] transition-colors sm:min-w-9 sm:px-2.5 ${
+                <Link
+                  href={ruTargetPath ?? "/v3-preview"}
+                  hrefLang="ru"
+                  lang="ru"
+                  aria-current={locale === "ru" ? "true" : undefined}
+                  onClick={(e) => handleLangSwitch(e, "ru")}
+                  className={`v3-focus-ring relative inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 text-[12px] font-semibold tracking-[0.04em] transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 sm:min-w-9 sm:px-2.5 ${
                     locale === "ru"
                       ? "bg-[var(--v3-header-cta-bg)] text-[var(--v3-header-cta-text)]"
                       : "text-[var(--v3-text-muted)] hover:text-[var(--v3-text)]"
                   }`}
                 >
                   RU
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleLangSwitch("en")}
-                  aria-pressed={locale === "en"}
-                  className={`v3-focus-ring inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 text-[12px] font-semibold tracking-[0.04em] transition-colors sm:min-w-9 sm:px-2.5 ${
+                </Link>
+                <Link
+                  href={enTargetPath ?? "/v3-preview/en"}
+                  hrefLang="en"
+                  lang="en"
+                  aria-current={locale === "en" ? "true" : undefined}
+                  onClick={(e) => handleLangSwitch(e, "en")}
+                  className={`v3-focus-ring relative inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-full px-2 text-[12px] font-semibold tracking-[0.04em] transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 sm:min-w-9 sm:px-2.5 ${
                     locale === "en"
                       ? "bg-[var(--v3-header-cta-bg)] text-[var(--v3-header-cta-text)]"
                       : "text-[var(--v3-text-muted)] hover:text-[var(--v3-text)]"
                   }`}
                 >
                   EN
-                </button>
+                </Link>
               </div>
 
               {/* Menu / Close button */}
@@ -487,7 +506,7 @@ export function V3Header(_props: V3HeaderProps) {
                     ? ui.nav.menuClose[locale]
                     : ui.nav.menuOpen[locale]
                 }
-                className="v3-focus-ring inline-flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--v3-surface-1)] px-3.5 text-[13.5px] font-semibold whitespace-nowrap text-[var(--v3-text)] transition-colors hover:bg-[var(--v3-surface-2)] md:h-10 md:px-4 md:text-[14px]"
+                className="v3-focus-ring inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--v3-surface-1)] px-3.5 text-[13.5px] font-semibold whitespace-nowrap text-[var(--v3-text)] transition-colors hover:bg-[var(--v3-surface-2)] md:h-10 md:px-4 md:text-[14px]"
               >
                 {isMenuOpen ? (
                   <>

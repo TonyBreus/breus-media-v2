@@ -383,7 +383,6 @@ details[open] > *:not(summary) {
   box-shadow: none;
   outline: 2px solid var(--v3-focus);
   outline-offset: 3px;
-  border-radius: inherit;
 }
 
 /* Split panels choreography on desktop */
@@ -682,7 +681,8 @@ details > summary::-webkit-details-marker {
 /* ==========================================================================
    v3.2 Golden Hybrid Homepage & Apple 2-Column Menu
    ========================================================================== */
-.v3-root:has([data-v3-skin="home"]),
+.v3-root.v3-root:has([data-v3-skin="home"]),
+:root[data-v3-theme] .v3-root:has([data-v3-skin="home"]),
 [data-v3-skin="home"] {
   --v3-bg: #F7F6F3;
   --v3-surface-1: #EFEDE8;
@@ -706,7 +706,8 @@ details > summary::-webkit-details-marker {
   box-shadow: 0 24px 56px -20px rgba(17, 18, 20, 0.16);
 }
 
-.v3-root[data-v3-theme="dark"]:not(:has([data-v3-skin="home"])) .v3-apple-menu-panel {
+.v3-root[data-v3-theme="dark"]:not(:has([data-v3-skin="home"])) .v3-apple-menu-panel,
+:root[data-v3-theme="dark"] .v3-root:not(:has([data-v3-skin="home"])) .v3-apple-menu-panel {
   background-color: rgba(18, 21, 29, 0.94);
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.56);

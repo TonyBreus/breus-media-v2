@@ -159,11 +159,9 @@ export function ServiceLeadForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (singleAction) {
+    if (singleAction && channel === "WhatsApp") {
       setStatus("success");
-      if (channel === "WhatsApp") {
-        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      }
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       return;
     }
 
@@ -255,7 +253,7 @@ export function ServiceLeadForm({
           />
         </div>
 
-        <div className="grid grid-cols-2 items-end gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:items-end sm:gap-4">
           <div className="flex flex-col gap-1 md:gap-1.5">
             <label
               htmlFor="v3-lead-name"
@@ -329,7 +327,7 @@ export function ServiceLeadForm({
             {copy.preferredChannel}
           </span>
           <div
-            className="grid h-11 grid-cols-3 gap-1 rounded-full bg-[var(--v3-surface-1)] p-1 sm:max-w-[360px] md:h-12"
+            className="grid h-[52px] grid-cols-3 gap-1 rounded-full bg-[var(--v3-surface-1)] p-1 sm:max-w-[360px] md:h-12"
             role="group"
             aria-label={copy.preferredChannel}
           >
@@ -339,7 +337,7 @@ export function ServiceLeadForm({
                 type="button"
                 onClick={() => setChannel(item)}
                 aria-pressed={channel === item}
-                className={`v3-focus-ring h-9 cursor-pointer rounded-full text-center text-[13px] font-semibold transition-colors duration-150 md:h-10 md:text-[14px] ${
+                className={`v3-focus-ring h-11 cursor-pointer rounded-full text-center text-[13px] font-semibold transition-colors duration-150 md:h-10 md:text-[14px] ${
                   channel === item
                     ? "bg-[var(--v3-header-cta-bg)] text-[var(--v3-header-cta-text)]"
                     : "text-[var(--v3-text-muted)] hover:text-[var(--v3-text)]"
@@ -372,6 +370,7 @@ export function ServiceLeadForm({
           {singleAction ? (
             <button
               type="submit"
+              disabled={status === "submitting"}
               data-testid="v3-lead-primary-submit"
               className="v3-btn-tactile v3-focus-ring inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--v3-cta-bg)] px-6 text-[15px] font-semibold tracking-[-0.005em] text-[var(--v3-cta-text)] transition-[background-color,transform] duration-150 hover:bg-[var(--v3-cta-bg-hover)] active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:w-auto md:px-7 md:text-[16px]"
             >
@@ -381,7 +380,9 @@ export function ServiceLeadForm({
                   <span>{singleAction.whatsappLabel}</span>
                 </>
               ) : (
-                <span>{singleAction.otherLabel}</span>
+                <span>
+                  {status === "submitting" ? copy.submitBusy : singleAction.otherLabel}
+                </span>
               )}
             </button>
           ) : (

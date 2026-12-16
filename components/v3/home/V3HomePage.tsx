@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { localizeInternalHref } from "@/data/v3/localeRoutes";
 import { V3_CONTACTS, buildWhatsAppHref } from "@/data/v3/siteMapConfig";
@@ -12,15 +10,20 @@ import {
   type HomeLocale,
 } from "@/data/v3/homeData";
 import { V3HomeCover } from "./V3HomeCover";
-import { V3HomeSheet } from "./V3HomeSheet";
+import {
+  V3HomeSheetProvider,
+  V3HomeSheetTrigger,
+} from "./V3HomeSheetController";
 import { V3HomeStudioMaps } from "./V3HomeStudioMaps";
 
 function CardInner({
   item,
   locale,
+  priority = false,
 }: {
   item: HomeDirectionItem;
   locale: HomeLocale;
+  priority?: boolean;
 }) {
   const hasChildren = Boolean(item.children && item.children.length > 0);
   const countLabel = hasChildren
@@ -31,7 +34,11 @@ function CardInner({
     <>
       {/* Media layer */}
       <div className="relative h-full w-full overflow-hidden md:aspect-[16/10] md:h-auto md:shrink-0">
-        <V3HomeCover cover={item.cover} alt={item.cover.alt[locale]} />
+        <V3HomeCover
+          cover={item.cover}
+          alt={item.cover.alt[locale]}
+          priority={priority}
+        />
 
         {/* Mobile multi-layer dark gradient over photo */}
         <div
@@ -88,20 +95,17 @@ function CardInner({
 }
 
 export function V3HomePage({ locale }: { locale: HomeLocale }) {
-  const [activeSheetId, setActiveSheetId] = useState<string | null>(null);
   const copy = HOME_UI_COPY;
-  const expandableItems = HOME_ALL_ITEMS.filter(
-    (item) => item.children && item.children.length > 0
-  );
 
   const cardShellClass =
     "v3-focus-ring group relative block aspect-[16/10] min-h-[222px] w-full overflow-hidden rounded-[16px] bg-[#111214] text-left md:flex md:aspect-auto md:min-h-0 md:flex-col md:rounded-[20px] md:border md:border-[#111214]/[0.06] md:bg-white md:shadow-[0_1px_2px_rgba(17,18,20,0.04)] md:transition-[transform,box-shadow] md:duration-300 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:hover:-translate-y-1 md:hover:shadow-[0_24px_48px_-24px_rgba(17,18,20,0.22)]";
 
   return (
-    <main
-      data-v3-skin="home"
-      className="min-h-screen bg-[#F7F6F3] text-[#111214]"
-    >
+    <V3HomeSheetProvider locale={locale}>
+      <main
+        data-v3-skin="home"
+        className="min-h-screen bg-[#F7F6F3] text-[#111214]"
+      >
       <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-10">
         {/* 1. Compact Hero: only one H1, no subline, no buttons, no status legend */}
         <section className="pt-[calc(52px+24px)] pb-[18px] md:pt-[calc(68px+46px)] md:pb-[32px]">
@@ -117,23 +121,28 @@ export function V3HomePage({ locale }: { locale: HomeLocale }) {
           className="scroll-mt-[68px] pb-14 md:scroll-mt-[84px] md:pb-20"
         >
           <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-            {HOME_ALL_ITEMS.map((item) => {
+            {HOME_ALL_ITEMS.map((item, index) => {
               const hasChildren = Boolean(
                 item.children && item.children.length > 0
               );
+              const priority = index < 3;
 
               if (hasChildren) {
                 return (
-                  <button
+                  <div
                     key={item.id}
-                    type="button"
-                    onClick={() => setActiveSheetId(item.id)}
-                    aria-haspopup="dialog"
-                    aria-expanded={activeSheetId === item.id}
                     className={`${cardShellClass} cursor-pointer`}
                   >
-                    <CardInner item={item} locale={locale} />
-                  </button>
+                    <CardInner
+                      item={item}
+                      locale={locale}
+                      priority={priority}
+                    />
+                    <V3HomeSheetTrigger
+                      itemId={item.id}
+                      label={item.title[locale]}
+                    />
+                  </div>
                 );
               }
 
@@ -144,7 +153,11 @@ export function V3HomePage({ locale }: { locale: HomeLocale }) {
                     href={localizeInternalHref(item.href, locale)}
                     className={cardShellClass}
                   >
-                    <CardInner item={item} locale={locale} />
+                    <CardInner
+                      item={item}
+                      locale={locale}
+                      priority={priority}
+                    />
                   </Link>
                 );
               }
@@ -157,7 +170,11 @@ export function V3HomePage({ locale }: { locale: HomeLocale }) {
                   rel="noopener noreferrer"
                   className={cardShellClass}
                 >
-                  <CardInner item={item} locale={locale} />
+                  <CardInner
+                    item={item}
+                    locale={locale}
+                    priority={priority}
+                  />
                 </a>
               );
             })}
@@ -316,14 +333,7 @@ export function V3HomePage({ locale }: { locale: HomeLocale }) {
           © 2026 {copy.brand} · {copy.footer.location[locale]}
         </footer>
       </div>
-
-      {/* Universal Drawer / Sheet for directions with children */}
-      <V3HomeSheet
-        activeItemId={activeSheetId}
-        onClose={() => setActiveSheetId(null)}
-        locale={locale}
-        items={expandableItems}
-      />
-    </main>
+      </main>
+    </V3HomeSheetProvider>
   );
 }

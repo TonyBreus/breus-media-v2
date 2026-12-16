@@ -28,8 +28,13 @@ export function ServiceJsonLd({
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL || "https://breus.media"
   ).replace(/\/$/, "");
-  const pageUrl = `${baseUrl}${data.canonicalPath}`;
+  const pageUrl = `${baseUrl}${localizeInternalHref(data.canonicalPath, locale)}`;
   const inLanguage = locale === "en" ? "en" : "ru";
+
+  const normalizedLowPrice = extractFirstNumericPrice(data.schema.lowPrice);
+  const normalizedHighPrice = data.schema.highPrice
+    ? extractFirstNumericPrice(data.schema.highPrice)
+    : undefined;
 
   const aggregateCurrency =
     data.schema.priceCurrency ??
@@ -53,8 +58,8 @@ export function ServiceJsonLd({
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: aggregateCurrency,
-      lowPrice: data.schema.lowPrice,
-      ...(data.schema.highPrice ? { highPrice: data.schema.highPrice } : {}),
+      ...(normalizedLowPrice !== undefined ? { lowPrice: normalizedLowPrice } : {}),
+      ...(normalizedHighPrice !== undefined ? { highPrice: normalizedHighPrice } : {}),
       ...(data.schema.offerCount ? { offerCount: data.schema.offerCount } : {}),
       ...(data.tariffs.plans.length > 0
         ? {
