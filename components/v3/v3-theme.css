@@ -678,3 +678,111 @@ details > summary::-webkit-details-marker {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   v3.2 Golden Hybrid Homepage & Apple 2-Column Menu
+   ========================================================================== */
+.v3-root:has([data-v3-skin="home"]),
+[data-v3-skin="home"] {
+  --v3-bg: #F7F6F3;
+  --v3-surface-1: #EFEDE8;
+  --v3-surface-2: #E6E3DC;
+  --v3-surface-raised: #FFFFFF;
+  --v3-text: #111214;
+  --v3-text-muted: #5C5F66;
+  --v3-header-cta-bg: #111214;
+  --v3-header-cta-hover: #2A2C31;
+  --v3-header-cta-text: #FFFFFF;
+  --v3-cta-bg: #C24E2A;
+  --v3-cta-bg-hover: #A9411F;
+  --v3-cta-text: #FFFFFF;
+}
+
+.v3-apple-menu-panel {
+  background-color: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: saturate(180%) blur(26px);
+  backdrop-filter: saturate(180%) blur(26px);
+  border-bottom: 1px solid rgba(17, 18, 20, 0.08);
+  box-shadow: 0 24px 56px -20px rgba(17, 18, 20, 0.16);
+}
+
+.v3-root[data-v3-theme="dark"]:not(:has([data-v3-skin="home"])) .v3-apple-menu-panel {
+  background-color: rgba(18, 21, 29, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.56);
+}
+
+.v3-home-mobile-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 16, 0.38) 0%,
+    rgba(10, 12, 16, 0.02) 32%,
+    rgba(10, 12, 16, 0.46) 56%,
+    rgba(10, 12, 16, 0.92) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .v3-root .v3-home-card-title {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.22;
+  }
+
+  .v3-home-card-desc {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 13px;
+    line-height: 1.38;
+  }
+
+  .v3-home-card-arrow {
+    color: #FFFFFF;
+  }
+
+  .v3-home-card-pill {
+    background-color: rgba(15, 18, 24, 0.58);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (min-width: 768px) {
+  .v3-root .v3-home-card-title {
+    color: #111214;
+  }
+
+  .v3-home-card-pill {
+    background-color: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: #111214;
+    border: 1px solid rgba(17, 18, 20, 0.08);
+  }
+}
+
+.v3-root .v3-home-contact-heading {
+  color: #FFFFFF;
+}
+
+.v3-menu-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--v3-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.v3-menu-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.v3-menu-accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-menu-accordion {
+    transition: none !important;
+  }
+}

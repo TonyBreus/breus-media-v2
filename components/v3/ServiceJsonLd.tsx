@@ -1,5 +1,6 @@
 import React from "react";
 import type { ServicePageData } from "@/data/v3/services/types";
+import { localizeInternalHref } from "@/data/v3/localeRoutes";
 
 function extractFirstNumericPrice(priceText: string): string | undefined {
   const firstSegment = priceText.split(/[–—-]/)[0] ?? priceText;
@@ -127,7 +128,9 @@ export function ServiceJsonLd({
       "@type": "ListItem",
       position: index + 1,
       name: crumb.label,
-      item: crumb.href ? `${baseUrl}${crumb.href}` : pageUrl,
+      item: crumb.href
+        ? `${baseUrl}${localizeInternalHref(crumb.href, locale)}`
+        : pageUrl,
     })),
   };
 

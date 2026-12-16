@@ -344,7 +344,7 @@ export function ServicePageTemplate({
               {idx > 0 ? <span aria-hidden="true">/</span> : null}
               {crumb.href ? (
                 <Link
-                  href={crumb.href}
+                  href={localizeInternalHref(crumb.href, locale)}
                   className="v3-focus-ring inline-flex min-h-8 items-center rounded-full px-1 py-0.5 transition-colors hover:text-[var(--v3-text)]"
                 >
                   {crumb.label}
@@ -800,7 +800,7 @@ export function ServicePageTemplate({
         <footer className="grid grid-cols-1 gap-y-4 border-t border-[color-mix(in_srgb,var(--v3-text)_8%,transparent)] pt-10 pb-[max(48px,env(safe-area-inset-bottom))] text-[14px] leading-[1.45] text-[var(--v3-text-muted)] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-x-8 md:pt-12 md:pb-16">
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              href="/v3-preview"
+              href={localizeInternalHref("/v3-preview", locale)}
               className="v3-focus-ring inline-flex min-h-11 items-center text-[15px] font-semibold tracking-[0.1em] text-[var(--v3-text)] transition-opacity duration-150 hover:opacity-70"
             >
               BREUS MEDIA

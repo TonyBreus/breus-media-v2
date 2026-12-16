@@ -25,6 +25,8 @@ export const V3_CONTACTS = {
   brand: "BREUS MEDIA",
   phoneDisplay: "+995 501 103 183",
   phoneHref: "tel:+995501103183",
+  email: "hello@breus.media",
+  emailHref: "mailto:hello@breus.media",
   whatsappBase: "https://wa.me/995501103183",
   telegramHref: "https://t.me/breus_anton",
   city: {
